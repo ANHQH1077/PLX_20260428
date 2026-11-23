@@ -196,6 +196,18 @@
     <Compile Include="FrmAutoCheck.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmBienBanMau_Add.Designer.vb">
+      <DependentUpon>FrmBienBanMau_Add.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmBienBanMau_Add.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmBienBanMau_QL.Designer.vb">
+      <DependentUpon>FrmBienBanMau_QL.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmBienBanMau_QL.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmCardInput.Designer.vb">
       <DependentUpon>FrmCardInput.vb</DependentUpon>
     </Compile>
@@ -673,6 +685,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmAutoCheck.resx">
       <DependentUpon>FrmAutoCheck.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmBienBanMau_Add.resx">
+      <DependentUpon>FrmBienBanMau_Add.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmBienBanMau_QL.resx">
+      <DependentUpon>FrmBienBanMau_QL.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmCardInput.resx">
       <DependentUpon>FrmCardInput.vb</DependentUpon>

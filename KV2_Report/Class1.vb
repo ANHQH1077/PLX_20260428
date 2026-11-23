@@ -18,6 +18,9 @@ Public Class Class1
         InBaoCao(p_datatable, p_ReportCode)
     End Sub
 
+    Public Sub clsRptBienBanMau(ByVal p_LoaiVC As String, ByVal p_SoTichKe As String, ByVal p_NgayTichKe As String, ByVal p_SoBienBan As String)
+        mdlRptBienBanMau(p_LoaiVC, p_SoTichKe, p_NgayTichKe, p_SoBienBan)
+    End Sub
 
     Public Sub clsmdlTichKeMau(ByVal p_SoTichKe As String, ByVal p_NgayThang As String)
         mdlTichKeMau(p_SoTichKe, p_NgayThang)

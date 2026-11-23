@@ -1,9 +1,10 @@
-﻿using System.Data;
-using System.Text.Json.Serialization;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System;
+using System.Data;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json.Serialization;
+using static WebApi.Module;
 
 
 namespace WebApi
@@ -58,9 +59,8 @@ namespace WebApi
                     {
                         responsedt.Status = 200;
                         responsedt.Error = "OK";
-
-                       
-
+                        responsedt.token =Module.createtoken();
+                        responsedt.expried = Globals.g_TimeExpried;
                     }
                 }
             }

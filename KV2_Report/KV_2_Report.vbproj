@@ -193,6 +193,14 @@
     <Compile Include="dtBienBanGiaoNhanSub3.vb">
       <DependentUpon>dtBienBanGiaoNhanSub3.xsd</DependentUpon>
     </Compile>
+    <Compile Include="dtBienBanMau.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dtBienBanMau.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="dtBienBanMau.vb">
+      <DependentUpon>dtBienBanMau.xsd</DependentUpon>
+    </Compile>
     <Compile Include="dtLietKeBienBanGiaoNhan.vb">
       <DependentUpon>dtLietKeBienBanGiaoNhan.xsd</DependentUpon>
     </Compile>
@@ -366,6 +374,12 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>RpDataset.xsd</DependentUpon>
     </Compile>
+    <Compile Include="rptBaoCaoBienBanMauBo.Designer.vb">
+      <DependentUpon>rptBaoCaoBienBanMauBo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="rptBaoCaoBienBanMauBo.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="rptBienBan.Designer.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -408,6 +422,18 @@
       <DependentUpon>RptBienBanGiaoNhan_Sub3.vb</DependentUpon>
     </Compile>
     <Compile Include="RptBienBanGiaoNhan_Sub3.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rptBienBanMauBo.Designer.vb">
+      <DependentUpon>rptBienBanMauBo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="rptBienBanMauBo.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rptBienBanMauThuy.Designer.vb">
+      <DependentUpon>rptBienBanMauThuy.vb</DependentUpon>
+    </Compile>
+    <Compile Include="rptBienBanMauThuy.vb">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="RptBM_05_04.Designer.vb">
@@ -915,6 +941,9 @@
       <DependentUpon>KV2_TicKeMau.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\licenses.licx" />
+    <EmbeddedResource Include="rptBaoCaoBienBanMauBo.resx">
+      <DependentUpon>rptBaoCaoBienBanMauBo.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="rptBienBanDoBe.resx">
       <DependentUpon>rptBienBanDoBe.vb</DependentUpon>
     </EmbeddedResource>
@@ -935,6 +964,12 @@
     <EmbeddedResource Include="RptBienBanGiaoNhan_Sub3.resx">
       <DependentUpon>RptBienBanGiaoNhan_Sub3.vb</DependentUpon>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptBienBanMauBo.resx">
+      <DependentUpon>rptBienBanMauBo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptBienBanMauThuy.resx">
+      <DependentUpon>rptBienBanMauThuy.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="RptBM_05_04.resx">
       <DependentUpon>RptBM_05_04.vb</DependentUpon>
@@ -1195,6 +1230,17 @@
     </None>
     <None Include="dtBienBanGiaoNhanSub3.xss">
       <DependentUpon>dtBienBanGiaoNhanSub3.xsd</DependentUpon>
+    </None>
+    <None Include="dtBienBanMau.xsc">
+      <DependentUpon>dtBienBanMau.xsd</DependentUpon>
+    </None>
+    <None Include="dtBienBanMau.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dtBienBanMau.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="dtBienBanMau.xss">
+      <DependentUpon>dtBienBanMau.xsd</DependentUpon>
     </None>
     <None Include="dtHoaNghiem.xsc">
       <DependentUpon>dtHoaNghiem.xsd</DependentUpon>

@@ -588,4 +588,25 @@
         End If
     End Function
 
+    Public Sub InBienBanMau(ByVal p_SoBienban As String, ByVal p_NgayXuat As String, ByVal p_SoTichKe As String, ByVal p_LoaiVC As String)
+        'Dim p_CertNo As String = ""
+        'Dim p_FormRequestCode As String
+        'Dim p_SQL As String = ""
+        'Dim p_Table As DataTable
+        Dim p_RptBienBanMau As New ReportSetup.Class1(g_Config_XMLDatatable, _
+                                                                 g_Company_Code, _
+                                                                 g_WareHouse, g_Services, "", "", "", g_Company_Host, _
+                                                                 g_Company_DBName, g_UserName, g_LicenceHost, g_DBUser, _
+                                                                 g_DBPass, g_CompanyAPI)
+        'p_SQL = "select CertNo, FormRequestCode    from tblPhuongTien_Cert  where MaPhuongTien ='" & p_maPhuongTien & "' and NgayXuat ='" & p_NgayXuat & "' and SoTichKe ='" & p_SoTichKe & "'"
+        'p_Table = GetDataTable(p_SQL, p_SQL)
+        'If Not p_Table Is Nothing Then
+        '    If p_Table.Rows.Count > 0 Then
+        
+        p_RptBienBanMau.clsInBienBanMau(p_SoBienban, p_LoaiVC, p_SoTichKe, p_NgayXuat)
+
+
+        '    End If
+        'End If
+    End Sub
 End Module

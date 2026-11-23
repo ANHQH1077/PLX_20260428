@@ -2103,6 +2103,64 @@ Module Module2
         Dim p_Table As DataTable
         Try
 
+
+            p_Error = ""
+            p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblHangHoa_TieuChuan' AND xtype='U') " & _
+                 "  begin CREATE TABLE [dbo].[tblHangHoa_TieuChuan]([ID] [int] IDENTITY(1,1) NOT NULL,[MaHangHoa] [varchar](50) NULL, [TenHangHoa] [nvarchar](250) NULL, [TieuChuan] [nvarchar](250) NULL,  " & _
+                     "CONSTRAINT [tblHangHoa_TieuChuan01] PRIMARY KEY CLUSTERED " & _
+                    "([ID] ASC)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]) end;"
+            If g_Services.Sys_Execute(p_SQL, _
+                                      p_Error) = False Then
+
+            End If
+
+
+            p_Error = ""
+            p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblBienBanMau' AND xtype='U') " & _
+                 "  begin CREATE TABLE [dbo].[tblBienBanMau]([ID] [int] IDENTITY(1,1) NOT NULL," & _
+             "[SoTichKe] [varchar](50) NULL,[SoBienBan] [varchar](100) NULL,[NgayTichKe] [date] NULL,[MaPhuongTien] [varchar](50) NULL," & _
+            "[MaKhachHang] [varchar](50) NULL,[TenKhachHang] [nvarchar](350) NULL,[MaHangHoa] [varchar](50) NULL," & _
+            "[TenHangHoa] [nvarchar](550) NULL,[SoNiem] [varchar](150) NULL,[SoNiem1] [varchar](150) NULL,[SoNiemHNTT] [varchar](150) NULL,[BeXuat] [varchar](50) NULL,[CrDate] [datetime] default getdate()," & _
+            "[CrUser] [varchar](150) NULL,[LoaiVC] [varchar](50) NULL,  Client varchar(10) )end;"
+            If g_Services.Sys_Execute(p_SQL, _
+                                      p_Error) = False Then
+
+            End If
+
+
+            p_Error = ""
+            p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblBienBanMau_Huy' AND xtype='U') " & _
+                 "  begin CREATE TABLE [dbo].[tblBienBanMau_Huy]([ID] [int] NOT NULL," & _
+             "[SoTichKe] [varchar](50) NULL,[SoBienBan] [varchar](100) NULL,[NgayTichKe] [date] NULL,[MaPhuongTien] [varchar](50) NULL," & _
+            "[MaKhachHang] [varchar](50) NULL,[TenKhachHang] [nvarchar](350) NULL,[MaHangHoa] [varchar](50) NULL," & _
+            "[TenHangHoa] [nvarchar](550) NULL,[SoNiem] [varchar](150) NULL,[SoNiem1] [varchar](150) NULL,[SoNiemHNTT] [varchar](150) NULL,[BeXuat] [varchar](50) NULL,[CrDate] [datetime] default getdate()," & _
+            "[CrUser] [varchar](150) NULL,[LoaiVC] [varchar](50) NULL), CancelDate datetime default getdate(), CancelUser varchar(100) end;"
+            If g_Services.Sys_Execute(p_SQL, _
+                                      p_Error) = False Then
+
+            End If
+
+
+            p_Error = ""
+            p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblBienBanMauBoNum' AND xtype='U') " & _
+                 "  begin CREATE TABLE [dbo].[tblBienBanMauBoNum]([ID] [int] IDENTITY(1,1) NOT NULL,[CrDate] [datetime] NOT NULL, 	[CrUser] [varchar](250) NULL," & _
+                     "CONSTRAINT [tblBienBanMauBoNum01] PRIMARY KEY CLUSTERED " & _
+                    "([ID] ASC)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]) end;"
+            If g_Services.Sys_Execute(p_SQL, _
+                                      p_Error) = False Then
+
+            End If
+            p_Error = ""
+            p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblBienBanMauThuyNum' AND xtype='U') " & _
+                 "  begin CREATE TABLE [dbo].[tblBienBanMauThuyNum]([ID] [int] IDENTITY(1,1) NOT NULL,[CrDate] [datetime] NOT NULL, 	[CrUser] [varchar](250) NULL," & _
+                     "CONSTRAINT [tblBienBanMauThuyNum01] PRIMARY KEY CLUSTERED " & _
+                    "([ID] ASC)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]) end;"
+            If g_Services.Sys_Execute(p_SQL, _
+                                      p_Error) = False Then
+
+            End If
+
+
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblTank_Cert' AND xtype='U') " & _
                  "  begin CREATE TABLE [dbo].[tblTank_Cert]([NgayKTNhap] [datetime] NULL,	[GioKTNhap] [time](7) NULL,	[ThoiGianOnDinh] [int] NULL, " & _
@@ -2145,6 +2203,7 @@ Module Module2
                                       p_Error) = False Then
 
             End If
+
 
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblHeSoGianNo' AND xtype='U') " & _
@@ -2345,13 +2404,13 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                         p_Error) = False Then
 
-                End If
+            End If
 
 
-                '===============================================
+            '===============================================
 
-                '20250317
-                'Exit Sub
+            '20250317
+            'Exit Sub
 
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblLogToSap' AND xtype='U') " & _
@@ -2363,7 +2422,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -2372,7 +2431,7 @@ Module Module2
                 " if not exists (select 1 from SYS_CONFIG   where  upper( KEYCODE )='NHIETDO_TIME' )  " & _
                     " begin  INSERT INTO SYS_CONFIG (KEYCODE, KEYVALUE,[DESC]) VALUES('NHIETDO_TIME',30, N'Số phút cần kiểm tra nhập bổ sung nhiệt độ PTien') End end ;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
 
 
@@ -2381,20 +2440,20 @@ Module Module2
                     "  begin alter table tblConfig  add Plant_DB nvarchar(50) end;"
 
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
             p_Error = ""
             p_SQL = " if  COL_LENGTH('tbllenhxuate5','ThongTinTDH') is null " & _
                "  begin alter table  tbllenhxuate5 add ThongTinTDH nvarchar(20)  " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = ""
             p_SQL = " if  COL_LENGTH('tbllenhxuate5','trangthai') is null " & _
                "  begin alter table  tbllenhxuate5 add trangthai nvarchar(20)  " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
 
             p_Error = "" '
@@ -2402,7 +2461,7 @@ Module Module2
                "  begin alter table  tblLenhXuatChiTietE5 add ThongTinTDH nvarchar(20)  " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
 
             p_Error = "" '
@@ -2410,20 +2469,20 @@ Module Module2
                "  begin alter table  tblChiTietPhuongTien add LTT_CM  decimal(15,2), NHAP_MM decimal(15,2) , DUONGSINH decimal(15,2)  " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tblChiTietPhuongTien_Hist','LTT_CM') is null " & _
                "  begin alter table  tblChiTietPhuongTien_Hist add LTT_CM  decimal(15,2), NHAP_MM decimal(15,2) , DUONGSINH decimal(15,2)  " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tblChiTietPhuongTien','ID') is null " & _
                "  begin alter table  tblChiTietPhuongTien add [ID] [decimal](18, 0) IDENTITY(1,1) NOT NULL  " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
 
             p_Error = "" '
@@ -2431,14 +2490,14 @@ Module Module2
                "  begin alter table  tblPhuongTien add REG_NO nvarchar(20) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tblPhuongTien_Hist','REG_NO') is null " & _
                "  begin alter table  tblPhuongTien_Hist add REG_NO nvarchar(20) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = ""
             p_SQL = "create VIEW [dbo].[FPT_tblChiTietPhuongTien_V1] AS " & _
@@ -2446,7 +2505,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
             p_Error = ""
             p_SQL = "CREATE VIEW [dbo].[FPT_tblPhuongTien_V1] AS " & _
                                 "SELECT        dbo.tblPhuongTien.MaPhuongTien, dbo.tblPhuongTien.LaiXe, dbo.tblTu.TuText, dbo.tblPhuongTien.SoNgan, dbo.tblPhuongTien.NgayBatDau, dbo.tblPhuongTien.NgayHieuLuc, dbo.tblPhuongTien.Status, CONVERT(date, " & _
@@ -2458,22 +2517,22 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                         p_Error) = False Then
 
-                End If
+            End If
 
-                'p_Error = ""
-                'p_SQL = "CREATE PROCEDURE ZZPhuongTien_To_SAP  @p_MaPhuongTien nvarchar(100) AS BEGIN " & _
-                ' "select aa.*," & _
-                '   "(select top 1 HoVaTen from tblPhuongTien_LaiXe abc where MaPhuongTien  =aa.[MaPhuongTien] " & _
-                '    "and convert(date,getdate())  > =  convert(date,isnull(FromDate,getdate()-1)) and  " & _
-                '    "convert(date,getdate())  < =  convert(date,isnull(ToDate ,getdate()+1))) as DIRVER 	from  [FPT_tblPhuongTien_V] aa " & _
-                '     "where MaPhuongTien = @p_MaPhuongTien;" & _
-                ' "select * from  tblChiTietPhuongTien  where   MaPhuongTien = @p_MaPhuongTien;End"
-                'If g_Services.Sys_Execute(p_SQL, _
-                '                          p_Error) = False Then
+            'p_Error = ""
+            'p_SQL = "CREATE PROCEDURE ZZPhuongTien_To_SAP  @p_MaPhuongTien nvarchar(100) AS BEGIN " & _
+            ' "select aa.*," & _
+            '   "(select top 1 HoVaTen from tblPhuongTien_LaiXe abc where MaPhuongTien  =aa.[MaPhuongTien] " & _
+            '    "and convert(date,getdate())  > =  convert(date,isnull(FromDate,getdate()-1)) and  " & _
+            '    "convert(date,getdate())  < =  convert(date,isnull(ToDate ,getdate()+1))) as DIRVER 	from  [FPT_tblPhuongTien_V] aa " & _
+            '     "where MaPhuongTien = @p_MaPhuongTien;" & _
+            ' "select * from  tblChiTietPhuongTien  where   MaPhuongTien = @p_MaPhuongTien;End"
+            'If g_Services.Sys_Execute(p_SQL, _
+            '                          p_Error) = False Then
 
-                'End If
+            'End If
 
-                '=================================================
+            '=================================================
 
 
             p_Error = "" '
@@ -2481,7 +2540,7 @@ Module Module2
                "  begin alter table  tblLenhXuatChiTietE5 add NhietDoXe decimal(5,2) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
 
             p_Error = "" '
@@ -2489,7 +2548,7 @@ Module Module2
                "  begin alter table  ztblTankLineImp add NhomBeXuat nvarchar(20) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
 
             p_Error = "" '
@@ -2497,7 +2556,7 @@ Module Module2
                "  begin alter table  ztblTankBatchs add SDA_Amount nvarchar(20) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
 
             p_Error = "" '
@@ -2505,21 +2564,21 @@ Module Module2
                "  begin alter table  tblLenhXuatE5 add NhomBeXuat nvarchar(20) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tblLenhXuatE5','NhomBeAPP') is null " & _
                "  begin alter table  tblLenhXuatE5 add NhomBeAPP nvarchar(20), NhomBeAPPU nvarchar(100), NhomBeAPPD datetime" & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('SYS_USER','NhomBeAPP') is null " & _
                "  begin alter table  SYS_USER add NhomBeAPP nvarchar(20) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
 
 
@@ -2529,34 +2588,34 @@ Module Module2
                "  begin alter table  tblLenhXuat_HangHoaE5 add NhomBeXuat nvarchar(20) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tblLenhXuatChiTietE5','NhomBeXuat') is null " & _
                "  begin alter table  tblLenhXuatChiTietE5 add NhomBeXuat nvarchar(20), BeXuat nvarchar(20) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('SYS_USER','NhomBeXuat') is null " & _
                "  begin alter table  SYS_USER add NhomBeXuat nvarchar(2), BeXuat nvarchar(2) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tblLenhXuatE5','TK_SynDate') is null " & _
                "  begin alter table  tblLenhXuatE5 add TK_SynDate datetime, R_KWMENG2 int " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = ""
             p_SQL = " if  COL_LENGTH('tblLenhXuat_HangHoaE5','Z001_PER') is null " & _
                "  begin alter table tblLenhXuat_HangHoaE5 add  Z001_PER decimal(18,3) , Z003_PER decimal(18,3) , Z009_PER decimal(18,3)     end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
 
             p_Error = ""
@@ -2564,7 +2623,7 @@ Module Module2
                "  begin alter table tblLEnhXuatE5 add PriceSynDate datetime, LXLoai nvarchar(200), LXPhieu nvarchar(200), SO_POType nvarchar(100) " & _
                     ",Prcing  datetime, DOCT nvarchar(100)   end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblSO_PO_Type' AND xtype='U') " & _
@@ -2577,7 +2636,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_SQL = "select a.object_id  from sys.all_columns b, sys.all_objects a  where  a.object_id = b.object_id " & _
                      "and UPPER (a.Name) = upper('FPT_tblLenhXuat_HangHoaE5_New_V') and upper(b.name) = upper('QCI_L15')"
@@ -2593,10 +2652,10 @@ Module Module2
                 If g_Services.Sys_Execute(p_SQL, _
                                           p_Error) = False Then
 
-                    End If
                 End If
+            End If
 
-                'Bo sung nhombexuat
+            'Bo sung nhombexuat
             p_SQL = "select a.object_id  from sys.all_columns b, sys.all_objects a  where  a.object_id = b.object_id " & _
                      "and UPPER (a.Name) = upper('FPT_tblLenhXuatE5_New_V') and upper(b.name) = upper('NhomBeXuat')"
             If ObjectCheckExists(p_SQL) = False Then
@@ -2635,9 +2694,9 @@ Module Module2
                 If g_Services.Sys_Execute(p_SQL, _
                                           p_Error) = False Then
 
-                    End If
-
                 End If
+
+            End If
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblCongToNhomBe' AND xtype='U')" & _
                  "  begin Create table tblCongToNhomBe(ID int IDENTITY(1,1) NOT NULL,MeterId	nvarchar(10),Valid_from	DateTime,Valid_to	DateTime,Bexuat	nvarchar(20),TankGroup	nvarchar(10)," & _
@@ -2647,7 +2706,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblCongToNhomBe_Hist' AND xtype='U')" & _
@@ -2658,7 +2717,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -2670,7 +2729,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -2683,7 +2742,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -2694,7 +2753,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblTankGroup_HIST' AND xtype='U')" & _
@@ -2704,7 +2763,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_SQL = "create view tblTankGroup_V as SELECT a.id,a.Name_nd,a.Product_nd,b.TenHangHoa,a.TankGroup " & _
                           ",a.FromDate,a.ToDate,a.CreateUser ,a.CreateDate,a.UpdateUser,a.UpdateDate,a.ID_SAP " & _
@@ -2712,13 +2771,13 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_SQL = "create view tblTankGroupList_V as select 'TD' as Code, N'Tập đoàn' as GrpName union all  select 'KH' as Code, N'Khách hàng' as GrpName;"
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_SQL = "create view  tblCongToNhomBe_V as select  MeterId,Valid_from,Valid_to,Bexuat," & _
                     "TankGroup,TankGroup_Name,MaHangHoa,TenHangHoa,Push_TDH,Push_XTTD,User_Push_TDH," & _
@@ -2727,7 +2786,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
 
@@ -2736,7 +2795,7 @@ Module Module2
                "  begin alter table  SYS_USER add Excel_Rpt nvarchar(2) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
 
 
@@ -2745,21 +2804,21 @@ Module Module2
                "  begin alter table  tbllenhxuate5 add NOTE_SMO nvarchar(100) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tbllenhxuate5','SO_CHUYEN') is null " & _
                "  begin alter table  tbllenhxuate5 add SO_CHUYEN int " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tbllenhxuate5','LOAI_KH') is null " & _
                "  begin alter table  tbllenhxuate5 add LOAI_KH nvarchar(2) " & _
                    "  end;"
             If g_Services.Sys_Execute(p_SQL, p_Error) = False Then
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tbllenhxuate5','NOTE_LX') is null " & _
@@ -2769,7 +2828,7 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('ztblTankLineImp','BAREM_HEIGHT') is null " & _
@@ -2779,7 +2838,7 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tblPhuongTien_LaiXe','UpdUser') is null " & _
                "  begin alter table  tblPhuongTien_LaiXe add UpdUser [nvarchar](150) NULL,  UpdDate Datetime null" & _
@@ -2788,11 +2847,11 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
 
 
 
-                '=========20250327======================================================================================================
+            '=========20250327======================================================================================================
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblATGConfig' AND xtype='U')" & _
                  "  begin CREATE TABLE [dbo].[tblATGConfig]([ID] int IDENTITY(1,1) NOT NULL,ProdLevel nvarchar(100), ProdTemp nvarchar(100), Datetime nvarchar(100)" & _
@@ -2802,7 +2861,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                   p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblTichke_Hist' AND xtype='U')" & _
@@ -2819,7 +2878,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblTime' AND xtype='U')" & _
@@ -2833,7 +2892,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblTankMapSAP' AND xtype='U')" & _
@@ -2846,7 +2905,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblToKhaiTaiXuat' AND xtype='U')" & _
@@ -2859,7 +2918,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                   p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tblKhachHang','CHECK_TD') is null " & _
@@ -2870,7 +2929,7 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('ztblTankLineImp','WaterHeight') is null " & _
@@ -2881,7 +2940,7 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
 
 
             p_Error = "" '
@@ -2893,7 +2952,7 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
 
             p_Error = "" '
 
@@ -2906,7 +2965,7 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
 
 
 
@@ -2920,7 +2979,7 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
 
 
             p_Error = "" '
@@ -2933,7 +2992,7 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
 
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tblDonGia','UpdateDate') is null " & _
@@ -2943,7 +3002,7 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
             p_Error = "" '
             p_SQL = " if  COL_LENGTH('tblDonGia_EX','UpdateDate') is null " & _
                     "  begin alter table  tblDonGia_EX add UpdateDate DateTime" & _
@@ -2952,7 +3011,7 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
 
 
             p_Error = "" '
@@ -2965,7 +3024,7 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
 
             p_Error = "" 'tblLenhXuate5
 
@@ -2977,7 +3036,7 @@ Module Module2
                                       p_Error) = False Then
 
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -2989,7 +3048,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -3001,7 +3060,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
 
@@ -3012,10 +3071,10 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
-                'KBETR
-                ''============20200924 
+            'KBETR
+            ''============20200924 
             p_Error = ""
 
             p_SQL = " if  COL_LENGTH('tblDonGia_ex','DonGiaPer') is null " & _
@@ -3025,8 +3084,8 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
-                'tblLenhXuat_HangHoae5
+            End If
+            'tblLenhXuat_HangHoae5
             p_Error = ""
 
             p_SQL = " if  COL_LENGTH('tblLenhXuat_HangHoae5','TongSoTien') is null " & _
@@ -3036,8 +3095,8 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
-                'tblDO_Item_Material
+            End If
+            'tblDO_Item_Material
             p_Error = ""
 
             p_SQL = " if  COL_LENGTH('tblDO_Item_Material','TongSoTien') is null " & _
@@ -3061,7 +3120,7 @@ Module Module2
                                       p_Error) = False Then
 
             End If
-                'tblChungTuLine
+            'tblChungTuLine
             p_Error = ""
 
             p_SQL = " if  COL_LENGTH('tblChungTuLine','TongSoTien') is null " & _
@@ -3071,8 +3130,8 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
-                '============================================================================
+            End If
+            '============================================================================
 
             p_Error = ""
 
@@ -3083,7 +3142,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -3094,7 +3153,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
 
@@ -3104,9 +3163,9 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
-                '20210803   Tao bang dung cho B12=================================
+            '20210803   Tao bang dung cho B12=================================
             p_Error = ""
 
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblLenhXuatE5Ext' AND xtype='U')" & _
@@ -3125,7 +3184,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
 
@@ -3136,11 +3195,11 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
-                '======================================================================
+            '======================================================================
 
-                'select * from sys.all_objects  where upper(name) =upper('ThongTinBBGN_SAP')
+            'select * from sys.all_objects  where upper(name) =upper('ThongTinBBGN_SAP')
             p_Error = ""
 
             p_SQL = " create PROCEDURE [dbo].[ThongTinBBGN_SAP_UPD] @p_User nvarchar(100),@p_Solenh nvarchar(50) AS BEGIN " & _
@@ -3157,7 +3216,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -3173,7 +3232,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -3189,7 +3248,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
 
@@ -3208,7 +3267,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -3222,14 +3281,14 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
-                ''Tao them field,  table
-                ''SYS_USER
-                '20200221
-                ' 
-                'alter table  tblLenhXuatE5 add PriceGroupDO1 nvarchar(100)
+            ''Tao them field,  table
+            ''SYS_USER
+            '20200221
+            ' 
+            'alter table  tblLenhXuatE5 add PriceGroupDO1 nvarchar(100)
             p_Error = ""
 
             p_SQL = " if  COL_LENGTH('tblLenhXuatE5','PriceGroupDO1') is null " & _
@@ -3238,7 +3297,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -3249,7 +3308,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
 
@@ -3259,7 +3318,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
 
@@ -3271,7 +3330,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
 
@@ -3281,7 +3340,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -3293,7 +3352,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -3304,7 +3363,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -3315,9 +3374,9 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
             p_Error = ""
-                '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
+            '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
             p_SQL = " if  COL_LENGTH('tblChungTu','KeyCode') is null " & _
                  "  begin alter table tblChungTu add KeyCode nvarchar(200), ChietKhau decimal(10,4) , MaTraCuu nvarchar(200), " & _
                     "  MauSoHoaDon  nvarchar(200), KyHieuHoaDon  nvarchar(200), NgayVanDon datetime, SoVanDon nvarchar(500) end;"
@@ -3325,9 +3384,9 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
-                'Tao table Ty gia
+            'Tao table Ty gia
             p_Error = ""
 
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblTyGia' AND xtype='U')" & _
@@ -3342,7 +3401,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
             p_SQL = " if  COL_LENGTH('tblChungTu','TienThueGTGT') is null " & _
@@ -3353,52 +3412,52 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
-                '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
+            '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
             p_SQL = " if  COL_LENGTH('tblLenhXuatE5','DO1_SoLenh') is null " & _
                     "  begin alter table  tblLenhXuatE5 add DO1_SoLenh nvarchar(200), DO1_MaKhach nvarchar(2000) end;"
 
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
-                '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
+            '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
             p_SQL = " if  COL_LENGTH('ztblTankBarem','SyncDate') is null " & _
                     "  begin alter table ztblTankBarem  add SyncDate datetime end;"
 
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
-                '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
+            '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
             p_SQL = " if  COL_LENGTH('ztblTankBarem','SyncUser') is null " & _
                     "  begin alter table ztblTankBarem  add SyncUser nvarchar(50) end;"
 
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
-                '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
+            '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
             p_SQL = " if  COL_LENGTH('tblConfig','CompanyName') is null " & _
                     "  begin alter table tblConfig  add CompanyName nvarchar(500) end;"
 
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
-                '=============================================
+            End If
+            '=============================================
 
-                'select * into tblChungTuHuy from tblChungTu where 1=0 
+            'select * into tblChungTuHuy from tblChungTu where 1=0 
             p_Error = ""
 
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblChungTuHuy' AND xtype='U')" & _
@@ -3406,7 +3465,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
 
@@ -3420,8 +3479,8 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
-                '====================================================
+            End If
+            '====================================================
 
 
 
@@ -3434,8 +3493,8 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
-                '====================================================
+            End If
+            '====================================================
             p_Error = ""
 
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblStructureView' AND xtype='U')" & _
@@ -3445,9 +3504,9 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
+            End If
 
-                '====================================================
+            '====================================================
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblThongTinHoaDonDT' AND xtype='U')" & _
                " begin  CREATE TABLE [dbo].[tblThongTinHoaDonDT]([ID] [int] NOT NULL," & _
@@ -3461,10 +3520,10 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
+            End If
 
 
-                '====================================================
+            '====================================================
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblHDDT_Messages' AND xtype='U')" & _
                " begin  CREATE TABLE [dbo].[tblHDDT_Messages]([ID] [int] IDENTITY(1,1) NOT NULL,[Code] [nvarchar](500) NULL, " & _
@@ -3475,10 +3534,10 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
+            End If
 
 
-                '====================================================
+            '====================================================
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblGiaoNhan_HangHoa' AND xtype='U')" & _
                " begin  CREATE TABLE [dbo].[tblGiaoNhan_HangHoa]([ID] [int] IDENTITY(1,1) NOT NULL," & _
@@ -3489,26 +3548,26 @@ Module Module2
                         " ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]) ON [PRIMARY] " & _
                         " ALTER TABLE [dbo].[tblGiaoNhan_HangHoa] ADD  CONSTRAINT [DF_tblGiaoNhan_HangHoa_CreateDate] " & _
                           " DEFAULT (getdate()) FOR [CreateDate] end ;"
-                'p_SQL = p_SQL & "CREATE VIEW [dbo].[tblGiaoNhan_HangHoa_V] AS  " & _
-                '                    " SELECT        a.ID, a.MaTuyenDuong, b.DGDiemDen, a.MaHangHoa, c.TenHangHoa, a.Status, 'N' AS CHECKUPD " & _
-                '                    " FROM            dbo.tblGiaoNhan_HangHoa AS a INNER JOIN " & _
-                '                    " dbo.tblGiaoNhan AS b ON a.MaTuyenDuong = b.MaTuyenDuong INNER JOIN " & _
-                '                    " dbo.tblHangHoa AS c ON a.MaHangHoa = c.MaHangHoa;"
+            'p_SQL = p_SQL & "CREATE VIEW [dbo].[tblGiaoNhan_HangHoa_V] AS  " & _
+            '                    " SELECT        a.ID, a.MaTuyenDuong, b.DGDiemDen, a.MaHangHoa, c.TenHangHoa, a.Status, 'N' AS CHECKUPD " & _
+            '                    " FROM            dbo.tblGiaoNhan_HangHoa AS a INNER JOIN " & _
+            '                    " dbo.tblGiaoNhan AS b ON a.MaTuyenDuong = b.MaTuyenDuong INNER JOIN " & _
+            '                    " dbo.tblHangHoa AS c ON a.MaHangHoa = c.MaHangHoa;"
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
-                '====================================================
+            End If
+            '====================================================
             p_Error = ""
-                '  p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblGiaoNhan_HangHoa_V' AND xtype='U')"
-                '" begin  CREATE TABLE [dbo].[tblGiaoNhan_HangHoa]([ID] [int] IDENTITY(1,1) NOT NULL," & _
-                '          " [MaTuyenDuong] [nvarchar](50) NOT NULL,[MaHangHoa] [nvarchar](50) NOT NULL," & _
-                '          " [Status] [nvarchar](50) NULL,[CreateDate] [datetime] NULL," & _
-                '          " [CreateUser] [nvarchar](50) NULL, CONSTRAINT [PK_tblGiaoNhan_HangHoa] PRIMARY KEY CLUSTERED  " & _
-                '         " ([ID] ASC)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, " & _
-                '         " ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]) ON [PRIMARY] " & _
-                '         " ALTER TABLE [dbo].[tblGiaoNhan_HangHoa] ADD  CONSTRAINT [DF_tblGiaoNhan_HangHoa_CreateDate] " & _
-                '           " DEFAULT (getdate()) FOR [CreateDate]; end "
+            '  p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblGiaoNhan_HangHoa_V' AND xtype='U')"
+            '" begin  CREATE TABLE [dbo].[tblGiaoNhan_HangHoa]([ID] [int] IDENTITY(1,1) NOT NULL," & _
+            '          " [MaTuyenDuong] [nvarchar](50) NOT NULL,[MaHangHoa] [nvarchar](50) NOT NULL," & _
+            '          " [Status] [nvarchar](50) NULL,[CreateDate] [datetime] NULL," & _
+            '          " [CreateUser] [nvarchar](50) NULL, CONSTRAINT [PK_tblGiaoNhan_HangHoa] PRIMARY KEY CLUSTERED  " & _
+            '         " ([ID] ASC)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, " & _
+            '         " ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]) ON [PRIMARY] " & _
+            '         " ALTER TABLE [dbo].[tblGiaoNhan_HangHoa] ADD  CONSTRAINT [DF_tblGiaoNhan_HangHoa_CreateDate] " & _
+            '           " DEFAULT (getdate()) FOR [CreateDate]; end "
             p_SQL = " CREATE VIEW [dbo].[tblGiaoNhan_HangHoa_V] AS  " & _
                                 " SELECT        a.ID, a.MaTuyenDuong, b.DGDiemDen, a.MaHangHoa, c.TenHangHoa, a.Status, 'N' AS CHECKUPD " & _
                                 " FROM            dbo.tblGiaoNhan_HangHoa AS a INNER JOIN " & _
@@ -3517,7 +3576,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -3538,7 +3597,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
+            End If
 
 
 
@@ -3560,9 +3619,9 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
-                '====================================================
-                '====================================================
+            End If
+            '====================================================
+            '====================================================
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblHoaDonDienTuKey' AND xtype='U') " & _
                " begin CREATE TABLE [dbo].[tblHoaDonDienTuKey]([KeyCode] [uniqueidentifier] NOT NULL," & _
@@ -3573,8 +3632,8 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
-                '====================================================
+            End If
+            '====================================================
 
             p_Error = ""
 
@@ -3588,9 +3647,9 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
-                'anhqh 20190411
-                'Tao them 2 bang luu thong tin phan quyen bao cao cho KV2
+            End If
+            'anhqh 20190411
+            'Tao them 2 bang luu thong tin phan quyen bao cao cho KV2
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='SYS_CONFIG_RPT_GROUP' AND xtype='U') begin" & _
                  " create table SYS_CONFIG_RPT_GROUP (Code nvarchar(50) not null, Name nvarchar(500) " & _
@@ -3604,7 +3663,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                     p_Error) = False Then
 
-                End If
+            End If
 
 
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblNhietDo' AND xtype='U') begin" & _
@@ -3619,11 +3678,11 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
 
-                '20190520
-                'them bang luu thong tin Danh mục bể TBĐMTĐ chuyển sang đo tay
+            '20190520
+            'them bang luu thong tin Danh mục bể TBĐMTĐ chuyển sang đo tay
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='zTankListATG_AM' AND xtype='U') begin" & _
                     " CREATE TABLE [dbo].[zTankListATG_AM]([ID] [int] IDENTITY(1,1) NOT NULL," & _
                      "[TankCode] [nvarchar](50) NULL,	[CrDate] [datetime] NULL  DEFAULT (getdate())," & _
@@ -3638,7 +3697,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                      p_Error) = False Then
 
-                End If
+            End If
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='zTankListATG_AM_HIST' AND xtype='U') begin  " & _
                     "CREATE TABLE [dbo].[zTankListATG_AM_HIST]( [ID] [int] NULL," & _
                          " [TankCode] [nvarchar](50) NULL,[CrDate] [datetime] NULL,[CrUser] [nvarchar](50) NULL," & _
@@ -3650,169 +3709,169 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                      p_Error) = False Then
 
-                End If
-                '============================================================
-                '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
+            End If
+            '============================================================
+            '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
             p_SQL = " if  COL_LENGTH('ztblTankBarem','SyncUser') is null " & _
                     "  begin alter table ztblTankBarem  add SyncUser nvarchar(50) end;"
             p_Error = ""
             If g_Services.Sys_Execute(p_SQL, _
                                         p_Error) = False Then
 
-                End If
-                '20190411
-                'anhqh
-                'Them truong de phan quyen theo bao cao
+            End If
+            '20190411
+            'anhqh
+            'Them truong de phan quyen theo bao cao
             p_SQL = " if  COL_LENGTH('SYS_USER','ReportGroup') is null " & _
                   "  begin alter table SYS_USER  add ReportGroup nvarchar(2000) end;"
             p_Error = ""
             If g_Services.Sys_Execute(p_SQL, _
                                         p_Error) = False Then
 
-                End If
+            End If
 
-                'anhqh
-                '20171116
-                'tam bo di
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblNhietDo' AND xtype='U') begin" & _
-                '    " CREATE TABLE [dbo].[tblNhietDo](" & _
-                '        " [ID] [int] IDENTITY(1,1) NOT NULL, [NhietDo] [decimal](10, 3) NULL, " & _
-                '        "[Createby] [nvarchar](200) NULL,[UpdatedBy] [nvarchar](200) NULL," & _
-                '    " [CrDate]  [datetime] NULL,[CreateDate] [datetime] NULL,[UpdateDate] [datetime] NULL," & _
-                '       "CONSTRAINT [PK_tblNhietDo] PRIMARY KEY CLUSTERED (	[ID] ASC " & _
-                '       ")WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] ) ON [PRIMARY] " & _
-                '       "  end; "
-
-
-
-
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblPhuongTien_Infor' AND xtype='U')  " & _
-                '            " begin  CREATE TABLE [dbo].[tblPhuongTien_Infor](" & _
-                '             " [ID] [int] IDENTITY(1,1) NOT NULL,	[MaPhuongTien] [nvarchar](50) NULL, " & _
-                '             " [NoiDung] [nvarchar](500) NULL,	[FromDate] [datetime] NULL, " & _
-                '             " [ToDate] [datetime] NULL,	[sType] [nvarchar](5) NULL, " & _
-                '                " CONSTRAINT [PK_tblPhuongTien_Infor] PRIMARY KEY CLUSTERED  (	[ID] ASC " & _
-                '                " )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, " & _
-                '                " ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]) ON [PRIMARY]  end;"
-
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblPhuongTien_LaiXe' AND xtype='U')  " & _
-                '            "begin  CREATE TABLE [dbo].[tblPhuongTien_LaiXe](" & _
-                '         " [ID] [int] IDENTITY(1,1) NOT NULL,	[MaPhuongTien] [nvarchar](50) NULL, " & _
-                '         " [HoVaTen] [nvarchar](500) NULL,	[NoiDung] [nvarchar](500) NULL," & _
-                '            " [FromDate] [datetime] NULL,	[ToDate] [datetime] NULL,[sType] [nvarchar](5) NULL,[sDefault] [nvarchar](5) NULL," & _
-                '                " CONSTRAINT [PK_tblPhuongTien_LaiXe] PRIMARY KEY CLUSTERED " & _
-                '                "(	[ID] ASC)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, " & _
-                '                " ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] ) ON [PRIMARY]  end;"
-
-
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblPhuongTien_TaiTrong' AND xtype='U')  " & _
-                '        " begin CREATE TABLE [dbo].[tblPhuongTien_TaiTrong]([MaPhuongTien] [nvarchar](50) NULL, [ID] [int] IDENTITY(1,1) NOT NULL,  [TuNgay] [datetime] NULL,   " & _
-                '             " [DenNgay] [datetime] NULL,[TaiTrong] [numeric](18, 0) NULL,[Createby] [nvarchar](50) NULL, [UpdatedBy] [nvarchar](50) NULL," & _
-                '             "[CreateDate] [datetime] NULL,[UpdateDate] [datetime] NULL, CONSTRAINT [PK_tblPhuongTien_TaiTrong] PRIMARY KEY CLUSTERED " & _
-                '            " (	[ID] ASC)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, " & _
-                '            " ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] ) ON [PRIMARY]   end;"
-
-
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='SYS_TABLEID_NEW' AND xtype='U')  " & _
-                '                    " begin CREATE TABLE [dbo].[SYS_TABLEID_NEW]( " & _
-                '                     "[TableID] [nvarchar](50) NULL, " & _
-                '                     "[CrdDate] [date] NULL, " & _
-                '                     "[SoLenh] [nvarchar](50) NULL, " & _
-                '                     "[ID] [int] IDENTITY(1,1) NOT NULL, " & _
-                '                        "CONSTRAINT [PK_SYS_TABLEID_NEW] PRIMARY KEY CLUSTERED  " & _
-                '                        "(	[ID] ASC)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, " & _
-                '                        "ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] ) ON [PRIMARY]   end;"
-
-                ''anhqh
-                ''20170926
-                ''Them bang luu Purchasing Org
-
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE upper(name)=upper('tblKhachHang_Org') AND xtype='U')  " & _
-                '                    " begin CREATE TABLE [tblKhachHang_Org]([Purchasing_Org] [nvarchar](50) NOT NULL," & _
-                '                     "[Desciption] [nvarchar](500) NOT NULL) ON [PRIMARY]   end;"
-
-
-                ''anhqh
-                ''2011116
-                ''Them bang luu lich su thay doi phuong tien
-
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE upper(name)=upper('tblPhuongTien_Hist') AND xtype='U')  " & _
-                '                    " begin " & _
-                '                    " CREATE TABLE [dbo].[tblPhuongTien_Hist]([MaPhuongTien] [nvarchar](10)  NULL," & _
-                '                     " [LaiXe] [nvarchar](30) NULL,[SoNgan] [int] NULL,[NgayBatDau] [nvarchar](10) NULL, " & _
-                '                     " [NgayHieuLuc] [nvarchar](10) NULL,[Status] [char](2) NULL,[SyncDate] [datetime] NULL, " & _
-                '                     " [iweight] [int] NULL,[Createby] [nvarchar](30) NULL,[UpdatedBy] [nvarchar](30) NULL," & _
-                '                     " [CreateDate] [datetime] NULL,[UpdateDate] [datetime] NULL,UpdStatus [nvarchar](5))  " & _
-                '                    " end;"
+            'anhqh
+            '20171116
+            'tam bo di
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblNhietDo' AND xtype='U') begin" & _
+            '    " CREATE TABLE [dbo].[tblNhietDo](" & _
+            '        " [ID] [int] IDENTITY(1,1) NOT NULL, [NhietDo] [decimal](10, 3) NULL, " & _
+            '        "[Createby] [nvarchar](200) NULL,[UpdatedBy] [nvarchar](200) NULL," & _
+            '    " [CrDate]  [datetime] NULL,[CreateDate] [datetime] NULL,[UpdateDate] [datetime] NULL," & _
+            '       "CONSTRAINT [PK_tblNhietDo] PRIMARY KEY CLUSTERED (	[ID] ASC " & _
+            '       ")WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] ) ON [PRIMARY] " & _
+            '       "  end; "
 
 
 
-                ''anhqh
-                ''20170926
-                ''Them bang luu tblProjects va tblProject_Details
 
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE upper(name)=upper('tblProjects') AND xtype='U')  " & _
-                '                    " begin CREATE TABLE [tblProjects]([Auart] [nvarchar](50) NULL,[Guebg] [nvarchar](50) NULL," & _
-                '                     "[Gueen] [nvarchar](50) NULL,[Inco1] [nvarchar](50) NULL,[Kunnr] [nvarchar](50) NULL," & _
-                '                     "[Matnr] [nvarchar](50) NULL,[Meins] [nvarchar](50) NULL,[Posnr] [nvarchar](50) NULL," & _
-                '                     "[Spart] [nvarchar](50) NULL,[Vbeln] [nvarchar](50) NOT NULL,[Vbtyp] [nvarchar](50) NULL," & _
-                '                     "[Vkorg] [nvarchar](50) NULL,[Vtweg] [nvarchar](50) NULL," & _
-                '                        "CONSTRAINT [PK_tblProjects] PRIMARY KEY CLUSTERED " & _
-                '                        "([Vbeln] ASC)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, " & _
-                '                    "ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]) ON [PRIMARY] end;"
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblPhuongTien_Infor' AND xtype='U')  " & _
+            '            " begin  CREATE TABLE [dbo].[tblPhuongTien_Infor](" & _
+            '             " [ID] [int] IDENTITY(1,1) NOT NULL,	[MaPhuongTien] [nvarchar](50) NULL, " & _
+            '             " [NoiDung] [nvarchar](500) NULL,	[FromDate] [datetime] NULL, " & _
+            '             " [ToDate] [datetime] NULL,	[sType] [nvarchar](5) NULL, " & _
+            '                " CONSTRAINT [PK_tblPhuongTien_Infor] PRIMARY KEY CLUSTERED  (	[ID] ASC " & _
+            '                " )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, " & _
+            '                " ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]) ON [PRIMARY]  end;"
 
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE upper(name)=upper('tblProject_Details') AND xtype='U')  " & _
-                '                   " begin CREATE TABLE [tblProject_Details]([Auart] [nvarchar](50) NULL,[Guebg] [nvarchar](50) NULL," & _
-                '                    "[Gueen] [nvarchar](50) NULL,[Inco1] [nvarchar](50) NULL,[Kunnr] [nvarchar](50) NULL," & _
-                '                    "[Matnr] [nvarchar](50) NULL,[Meins] [nvarchar](50) NULL,[Posnr] [nvarchar](50) NULL," & _
-                '                    "[Spart] [nvarchar](50) NULL,[Vbeln] [nvarchar](50) NOT NULL,[Vbtyp] [nvarchar](50) NULL," & _
-                '                    "[Vkorg] [nvarchar](50) NULL,[Vtweg] [nvarchar](50) NULL)  ON [PRIMARY] end;"
-
-                ''anhqh
-                ''20170313
-                ''Them bang luu chi tiet gia tri thuc xuat, du xuat day len SAP theo hang hoa 
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblHangHoa_SoLuongSAP' AND xtype='U') begin" & _
-                '     " create table tblHangHoa_SoLuongSAP (MaHangHoa nvarchar(50), TONGDUXUAT int,TONGDUXUAT_THUY	int) end; "
-                ''anhqh
-                ''20170313
-                ''Them bang luu chi tiet gia tri thuc xuat, du xuat day len SAP theo hang hoa 
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblKhachHang_SoLuongSAP' AND xtype='U') begin" & _
-                '     " create table tblKhachHang_SoLuongSAP (MaKhachHang nvarchar(50), TONGDUXUAT int,TONGDUXUAT_THUY	int) end; "
-                ''===========================================
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblPhuongTien_LaiXe' AND xtype='U')  " & _
+            '            "begin  CREATE TABLE [dbo].[tblPhuongTien_LaiXe](" & _
+            '         " [ID] [int] IDENTITY(1,1) NOT NULL,	[MaPhuongTien] [nvarchar](50) NULL, " & _
+            '         " [HoVaTen] [nvarchar](500) NULL,	[NoiDung] [nvarchar](500) NULL," & _
+            '            " [FromDate] [datetime] NULL,	[ToDate] [datetime] NULL,[sType] [nvarchar](5) NULL,[sDefault] [nvarchar](5) NULL," & _
+            '                " CONSTRAINT [PK_tblPhuongTien_LaiXe] PRIMARY KEY CLUSTERED " & _
+            '                "(	[ID] ASC)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, " & _
+            '                " ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] ) ON [PRIMARY]  end;"
 
 
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblTankActive_Arm_Hist' AND xtype='U')  " & _
-                '                    " begin CREATE TABLE [dbo].[tblTankActive_Arm_Hist]( " & _
-                '                    " [MeterId] [varchar](50) NULL, " & _
-                '                    "  [LoadingSite] [nvarchar](50) NULL, " & _
-                '                     " [ArmNo] [int] NULL, " & _
-                '                     " [ProductCode] [nvarchar](50) NULL, " & _
-                '                     " [Name_ND] [nvarchar](50) NULL, " & _
-                '                     " [CrdDate] [datetime] NULL, " & _
-                '                     " [UserName] [nvarchar](50) NULL, " & _
-                '                     " [RecordDel] [nvarchar](10) NULL, " & _
-                '                     " [Dens] [decimal](18, 4) NULL, ArmNo_Table int ) ON [PRIMARY]   end;"
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblPhuongTien_TaiTrong' AND xtype='U')  " & _
+            '        " begin CREATE TABLE [dbo].[tblPhuongTien_TaiTrong]([MaPhuongTien] [nvarchar](50) NULL, [ID] [int] IDENTITY(1,1) NOT NULL,  [TuNgay] [datetime] NULL,   " & _
+            '             " [DenNgay] [datetime] NULL,[TaiTrong] [numeric](18, 0) NULL,[Createby] [nvarchar](50) NULL, [UpdatedBy] [nvarchar](50) NULL," & _
+            '             "[CreateDate] [datetime] NULL,[UpdateDate] [datetime] NULL, CONSTRAINT [PK_tblPhuongTien_TaiTrong] PRIMARY KEY CLUSTERED " & _
+            '            " (	[ID] ASC)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, " & _
+            '            " ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] ) ON [PRIMARY]   end;"
 
 
-                'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblBatchSlog' AND xtype='U')  "
-                'p_SQL = p_SQL & "begin CREATE TABLE [dbo].[tblBatchSlog](" & _
-                '             "[ID] [int] IDENTITY(1,1) NOT NULL," & _
-                '             "[BatchCode] [nvarchar](50) NULL," & _
-                '             "[SlogValue] [nvarchar](50) NULL," & _
-                '             "CONSTRAINT [PK_tblBatchSlog] PRIMARY KEY CLUSTERED " & _
-                '            "([ID] ASC)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, " & _
-                '            "ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]) ON [PRIMARY] end;"
-                'p_SQL = p_SQL & " IF  EXISTS (SELECT * FROM sysobjects WHERE name='tblBatchSlog' AND xtype='U')  " & _
-                '         "CREATE UNIQUE NONCLUSTERED INDEX [BatchSlog_Ind] ON [dbo].[tblBatchSlog] " & _
-                '            "(	[BatchCode] ASC,[SlogValue] ASC " & _
-                '            ")WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]"
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='SYS_TABLEID_NEW' AND xtype='U')  " & _
+            '                    " begin CREATE TABLE [dbo].[SYS_TABLEID_NEW]( " & _
+            '                     "[TableID] [nvarchar](50) NULL, " & _
+            '                     "[CrdDate] [date] NULL, " & _
+            '                     "[SoLenh] [nvarchar](50) NULL, " & _
+            '                     "[ID] [int] IDENTITY(1,1) NOT NULL, " & _
+            '                        "CONSTRAINT [PK_SYS_TABLEID_NEW] PRIMARY KEY CLUSTERED  " & _
+            '                        "(	[ID] ASC)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, " & _
+            '                        "ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] ) ON [PRIMARY]   end;"
 
-                'If g_Services.Sys_Execute(p_SQL, _
-                '                             p_Error) = False Then
+            ''anhqh
+            ''20170926
+            ''Them bang luu Purchasing Org
 
-                'End If
-                '20190416
-                'Bang luu lich su login
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE upper(name)=upper('tblKhachHang_Org') AND xtype='U')  " & _
+            '                    " begin CREATE TABLE [tblKhachHang_Org]([Purchasing_Org] [nvarchar](50) NOT NULL," & _
+            '                     "[Desciption] [nvarchar](500) NOT NULL) ON [PRIMARY]   end;"
+
+
+            ''anhqh
+            ''2011116
+            ''Them bang luu lich su thay doi phuong tien
+
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE upper(name)=upper('tblPhuongTien_Hist') AND xtype='U')  " & _
+            '                    " begin " & _
+            '                    " CREATE TABLE [dbo].[tblPhuongTien_Hist]([MaPhuongTien] [nvarchar](10)  NULL," & _
+            '                     " [LaiXe] [nvarchar](30) NULL,[SoNgan] [int] NULL,[NgayBatDau] [nvarchar](10) NULL, " & _
+            '                     " [NgayHieuLuc] [nvarchar](10) NULL,[Status] [char](2) NULL,[SyncDate] [datetime] NULL, " & _
+            '                     " [iweight] [int] NULL,[Createby] [nvarchar](30) NULL,[UpdatedBy] [nvarchar](30) NULL," & _
+            '                     " [CreateDate] [datetime] NULL,[UpdateDate] [datetime] NULL,UpdStatus [nvarchar](5))  " & _
+            '                    " end;"
+
+
+
+            ''anhqh
+            ''20170926
+            ''Them bang luu tblProjects va tblProject_Details
+
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE upper(name)=upper('tblProjects') AND xtype='U')  " & _
+            '                    " begin CREATE TABLE [tblProjects]([Auart] [nvarchar](50) NULL,[Guebg] [nvarchar](50) NULL," & _
+            '                     "[Gueen] [nvarchar](50) NULL,[Inco1] [nvarchar](50) NULL,[Kunnr] [nvarchar](50) NULL," & _
+            '                     "[Matnr] [nvarchar](50) NULL,[Meins] [nvarchar](50) NULL,[Posnr] [nvarchar](50) NULL," & _
+            '                     "[Spart] [nvarchar](50) NULL,[Vbeln] [nvarchar](50) NOT NULL,[Vbtyp] [nvarchar](50) NULL," & _
+            '                     "[Vkorg] [nvarchar](50) NULL,[Vtweg] [nvarchar](50) NULL," & _
+            '                        "CONSTRAINT [PK_tblProjects] PRIMARY KEY CLUSTERED " & _
+            '                        "([Vbeln] ASC)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, " & _
+            '                    "ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]) ON [PRIMARY] end;"
+
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE upper(name)=upper('tblProject_Details') AND xtype='U')  " & _
+            '                   " begin CREATE TABLE [tblProject_Details]([Auart] [nvarchar](50) NULL,[Guebg] [nvarchar](50) NULL," & _
+            '                    "[Gueen] [nvarchar](50) NULL,[Inco1] [nvarchar](50) NULL,[Kunnr] [nvarchar](50) NULL," & _
+            '                    "[Matnr] [nvarchar](50) NULL,[Meins] [nvarchar](50) NULL,[Posnr] [nvarchar](50) NULL," & _
+            '                    "[Spart] [nvarchar](50) NULL,[Vbeln] [nvarchar](50) NOT NULL,[Vbtyp] [nvarchar](50) NULL," & _
+            '                    "[Vkorg] [nvarchar](50) NULL,[Vtweg] [nvarchar](50) NULL)  ON [PRIMARY] end;"
+
+            ''anhqh
+            ''20170313
+            ''Them bang luu chi tiet gia tri thuc xuat, du xuat day len SAP theo hang hoa 
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblHangHoa_SoLuongSAP' AND xtype='U') begin" & _
+            '     " create table tblHangHoa_SoLuongSAP (MaHangHoa nvarchar(50), TONGDUXUAT int,TONGDUXUAT_THUY	int) end; "
+            ''anhqh
+            ''20170313
+            ''Them bang luu chi tiet gia tri thuc xuat, du xuat day len SAP theo hang hoa 
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblKhachHang_SoLuongSAP' AND xtype='U') begin" & _
+            '     " create table tblKhachHang_SoLuongSAP (MaKhachHang nvarchar(50), TONGDUXUAT int,TONGDUXUAT_THUY	int) end; "
+            ''===========================================
+
+
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblTankActive_Arm_Hist' AND xtype='U')  " & _
+            '                    " begin CREATE TABLE [dbo].[tblTankActive_Arm_Hist]( " & _
+            '                    " [MeterId] [varchar](50) NULL, " & _
+            '                    "  [LoadingSite] [nvarchar](50) NULL, " & _
+            '                     " [ArmNo] [int] NULL, " & _
+            '                     " [ProductCode] [nvarchar](50) NULL, " & _
+            '                     " [Name_ND] [nvarchar](50) NULL, " & _
+            '                     " [CrdDate] [datetime] NULL, " & _
+            '                     " [UserName] [nvarchar](50) NULL, " & _
+            '                     " [RecordDel] [nvarchar](10) NULL, " & _
+            '                     " [Dens] [decimal](18, 4) NULL, ArmNo_Table int ) ON [PRIMARY]   end;"
+
+
+            'p_SQL = p_SQL & " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblBatchSlog' AND xtype='U')  "
+            'p_SQL = p_SQL & "begin CREATE TABLE [dbo].[tblBatchSlog](" & _
+            '             "[ID] [int] IDENTITY(1,1) NOT NULL," & _
+            '             "[BatchCode] [nvarchar](50) NULL," & _
+            '             "[SlogValue] [nvarchar](50) NULL," & _
+            '             "CONSTRAINT [PK_tblBatchSlog] PRIMARY KEY CLUSTERED " & _
+            '            "([ID] ASC)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, " & _
+            '            "ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]) ON [PRIMARY] end;"
+            'p_SQL = p_SQL & " IF  EXISTS (SELECT * FROM sysobjects WHERE name='tblBatchSlog' AND xtype='U')  " & _
+            '         "CREATE UNIQUE NONCLUSTERED INDEX [BatchSlog_Ind] ON [dbo].[tblBatchSlog] " & _
+            '            "(	[BatchCode] ASC,[SlogValue] ASC " & _
+            '            ")WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]"
+
+            'If g_Services.Sys_Execute(p_SQL, _
+            '                             p_Error) = False Then
+
+            'End If
+            '20190416
+            'Bang luu lich su login
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='SYS_USER_Login' AND xtype='U')  "
             p_SQL = p_SQL & "begin "
@@ -3830,7 +3889,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
 
 
@@ -3846,12 +3905,12 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
-                'anhqh
-                '20180320
-                'them bang lay them bang gia phi van tai  tblDonGia_Ex
+            'anhqh
+            '20180320
+            'them bang lay them bang gia phi van tai  tblDonGia_Ex
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblDonGia_Ex' AND xtype='U')  "
             p_SQL = p_SQL & "begin "
             p_SQL = p_SQL & " CREATE TABLE [dbo].[tblDonGia_Ex](	[IID] [int] IDENTITY(1,1) NOT NULL," & _
@@ -3869,10 +3928,10 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                         p_Error) = False Then
 
-                End If
-                'anhqh
-                '20180320   
-                'them bang lay them bang luu ma tra cuu hoa don dien tu  tblHoaDonDienTu
+            End If
+            'anhqh
+            '20180320   
+            'them bang lay them bang luu ma tra cuu hoa don dien tu  tblHoaDonDienTu
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblHoaDonDienTu' AND xtype='U')  "
             p_SQL = p_SQL & "begin "
@@ -3886,7 +3945,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                         p_Error) = False Then
 
-                End If
+            End If
 
 
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblPhuongTien_Hist' AND xtype='U')  "
@@ -3900,12 +3959,12 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
 
-                'anhqh
-                '20180123
-                'bang tạm lưu thông tin giá trị line đẩy lên sap nội dung pha chế
+            'anhqh
+            '20180123
+            'bang tạm lưu thông tin giá trị line đẩy lên sap nội dung pha chế
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblLenhXuatE5_ToSAP' AND xtype='U')  "
             p_SQL = p_SQL & "begin "
             p_SQL = p_SQL & " CREATE TABLE [dbo].[tblLenhXuatE5_ToSAP](SoLenh nvarchar(50), TableID nvarchar(50), MaLenh nvarchar(20)" & _
@@ -3917,11 +3976,11 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
-                'anhqh
-                '20180601
-                'Them bang luu log chay services FPTAPIERR
+            'anhqh
+            '20180601
+            'Them bang luu log chay services FPTAPIERR
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='FPTAPIERR' AND xtype='U')  "
             p_SQL = p_SQL & "begin "
@@ -3931,12 +3990,12 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
 
-                'anhqh
-                '20180601
-                'Them bang luu log chay services FPTAPIERR
+            'anhqh
+            '20180601
+            'Them bang luu log chay services FPTAPIERR
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='FPTSapToHTTG' AND xtype='U')  "
             p_SQL = p_SQL & "begin "
@@ -3946,11 +4005,11 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
 
 
-                ''Tao view
+            ''Tao view
             p_Error = ""
             p_SQL = ""
 
@@ -3963,10 +4022,10 @@ Module Module2
                 If p_Table.Rows.Count > 0 Then
                     If p_Table.Rows(0).Item(0).ToString.Trim <> "" Then
                         p_Error = "T"
-                        End If
-
                     End If
+
                 End If
+            End If
             If p_Error = "F" Then
                 p_Error = ""
                 p_SQL = "   ALTER VIEW [dbo].[SYS_FUNCTION_V] AS " & _
@@ -3975,8 +4034,8 @@ Module Module2
                 If g_Services.Sys_Execute(p_SQL, _
                                              p_Error) = False Then
 
-                    End If
                 End If
+            End If
 
 
 
@@ -3987,17 +4046,17 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
-                '20190520
-                'Them View
+            '20190520
+            'Them View
             p_Error = ""
             p_SQL = "CREATE VIEW [dbo].[zTankListATG_AM_V] AS SELECT     ID, TankCode, Product, CrDate, CrUser, UpdDate," & _
                     "UpdUser, FromDate, ToDate, 'N' AS CHECKUPD FROM         dbo.zTankListATG_AM  "
             If g_Services.Sys_Execute(p_SQL, _
                                        p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
             p_SQL = "CREATE view  [dbo].[zTankListATG_AM_Hist_v] as select a.*, b.TenHangHoa, 'N' as CHECKUPD  " & _
@@ -4005,9 +4064,9 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 
-                End If
+            End If
 
-                ''=====================================================================
+            ''=====================================================================
 
             p_Error = ""
             p_SQL = " create view  tblChiTietPhuongTien_Hist_V as " & _
@@ -4016,7 +4075,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                                    p_Error) = False Then
 
-                End If
+            End If
 
 
 
@@ -4031,12 +4090,12 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                                    p_Error) = False Then
 
-                End If
+            End If
 
 
-                '20190411
-                'anhqh
-                'Tao view cho line phan quyen bao cao
+            '20190411
+            'anhqh
+            'Tao view cho line phan quyen bao cao
             p_Error = ""
             p_SQL = "create view FPT_SYS_CONFIG_RPT_GROUP1_v as  " & _
                         " select a.Row_id, a.Code, a.ReportCode, b.ReportName, a.fromdate, a.ToDate, a.sDesc, 'N' as CHECKUPD " & _
@@ -4044,7 +4103,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                                    p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
             p_SQL = "create view FPT_SYS_CONFIG_RPT_GROUP_V as  " & _
@@ -4052,7 +4111,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                                    p_Error) = False Then
 
-                End If
+            End If
 
 
 
@@ -4064,7 +4123,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
             p_SQL = " create view FPT_tblPhuongTien_Infor_V as " & _
@@ -4073,7 +4132,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
             p_Error = ""
             p_SQL = " create view  FPT_tblPhuongTien_LaiXe_V as " & _
@@ -4083,9 +4142,9 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
-                'anhqh
-                '20181010 sua lai View
+            End If
+            'anhqh
+            '20181010 sua lai View
             p_Error = ""
             p_SQL = " if  COL_LENGTH('FPT_tblPhuongTien_LaiXe_V','Dem') is null " & _
                    "  begin alter table tblLenhXuatE5  add AppDesc nvarchar(1000) end;"
@@ -4099,7 +4158,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
 
 
@@ -4111,7 +4170,7 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
 
             p_Error = ""
@@ -4127,13 +4186,13 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
 
 
-                ''Tao them field
+            ''Tao them field
             p_Error = ""
-                '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
+            '  p_SQL = "IF OBJECT_ID ('FPT_tblApprove_Mess_V', 'V') IS  NULL " & _
             p_SQL = " if  COL_LENGTH('tblLenhXuatE5','AppDesc') is null " & _
                     "  begin alter table tblLenhXuatE5  add AppDesc nvarchar(1000) end;"
 
@@ -4144,9 +4203,9 @@ Module Module2
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuatE5','QCI_KG') is null " & _
                     "  begin alter table tblLenhXuatE5  add QCI_KG decimal(18,2) , QCI_NhietDo decimal(5,2) end;"
 
-                'anhqh
-                '20190808  tblTankActive
-                'Them truogn quan ly phê duyệt cho KV2 với các bể xuất đầu ngày
+            'anhqh
+            '20190808  tblTankActive
+            'Them truogn quan ly phê duyệt cho KV2 với các bể xuất đầu ngày
             p_SQL = p_SQL & " if  COL_LENGTH('SYS_USER','Tank_App') is null " & _
                  "  begin alter table SYS_USER  add Tank_App nvarchar(10) end;"
             p_SQL = p_SQL & " if  COL_LENGTH('tblTankActive','Tank_App') is null " & _
@@ -4201,7 +4260,7 @@ Module Module2
 
             p_SQL = p_SQL & " if  COL_LENGTH('SYS_USER','Terminal') is null " & _
                  "  begin alter table SYS_USER  add Terminal nvarchar(50) end;"
-                '
+            '
 
             p_SQL = p_SQL & " if  COL_LENGTH('SYS_CONFIG_RPT','RptAdmin') is null " & _
                  "  begin alter table SYS_CONFIG_RPT  add RptAdmin nvarchar(50) end;"
@@ -4232,55 +4291,55 @@ Module Module2
             p_SQL = p_SQL & " if  COL_LENGTH('tblTankActive','FromDate') is null " & _
               "  begin alter table tblTankActive  add FromDate datetime end;"
 
-                'anhqh
-                '20170115===========================
-                '
+            'anhqh
+            '20170115===========================
+            '
             p_SQL = p_SQL & " if  COL_LENGTH('tblChungTu','txtDaiSoHoaDon') is null " & _
               "  begin alter table tblChungTu  add txtDaiSoHoaDon	nvarchar(500), dtBillingDate	datetime, dtNgayHoaDon	datetime, txtSoDO  nvarchar(500)  end;"
 
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuatE5','XuatHangGui') is null " & _
               "  begin alter table tblLenhXuatE5  add XuatHangGui	nvarchar(500)  end;"
-                '====================================
-                '20170215=======================
+            '====================================
+            '20170215=======================
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuatE5','Ngay_TKTX') is null " & _
              "  begin alter table tblLenhXuatE5  add So_TKTN	nvarchar(500) ,So_TKTX	nvarchar(500)  ,Ngay_TKTX Datetime   end;"
-                '===============================================
+            '===============================================
 
-                '20170518=======================
+            '20170518=======================
             p_SQL = p_SQL & " if  COL_LENGTH('tblChungTu','Ngay_TKTX') is null " & _
              "  begin alter table tblChungTu  add Ngay_TKTX Datetime   end;"
-                '===============================================
+            '===============================================
 
 
-                '20170518=======================
+            '20170518=======================
             p_SQL = p_SQL & " if  COL_LENGTH('tblKhachHang','TenVietTat') is null " & _
              "  begin alter table tblKhachHang  add TenVietTat nvarchar(500)    end;"
-                '===============================================
-                '20170627
-                '
+            '===============================================
+            '20170627
+            '
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuatChiTietE5','FlagTankLine') is null " & _
                          "  begin alter table tblLenhXuatChiTietE5  add FlagTankLine nvarchar(1)    end;"
 
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuatChiTietE5','GST_TDH') is null " & _
                         "  begin alter table tblLenhXuatChiTietE5  add GST_TDH  decimal (18,2)   end;"
 
-                '==========================
+            '==========================
 
-                'anhqh
-                '20170815
-                'them truong 
+            'anhqh
+            '20170815
+            'them truong 
             p_SQL = p_SQL & " if  COL_LENGTH('tblPhuongThucXuat','BWART') is null " & _
            "  begin alter table tblPhuongThucXuat  add BWART nvarchar(50), VTWEG nvarchar(50)    end;"
 
-                'Exit Sub
-                '==========================
+            'Exit Sub
+            '==========================
 
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuate5','DischargePoint') is null " & _
           "  begin alter table tblLenhXuate5  add DischargePoint nvarchar(50), DesDischargePoint nvarchar(1500)    end;"
 
-                'tblDO_Header
-                'anhhq
-                '20170822 --them truong lay ve PO type
+            'tblDO_Header
+            'anhhq
+            '20170822 --them truong lay ve PO type
             p_SQL = p_SQL & " if  COL_LENGTH('tblDO_Header','BSART') is null " & _
                         "  begin alter table tblDO_Header  add BSART nvarchar(50),  BWART  nvarchar(50), VTWEG  nvarchar(50)   end;"
 
@@ -4291,18 +4350,18 @@ Module Module2
                        "  begin alter table tblPhuongThucXuat  add BSART nvarchar(50)  end;"
 
 
-                '20180323=======================   Them sô phiếu XKKVCNB
+            '20180323=======================   Them sô phiếu XKKVCNB
             p_SQL = p_SQL & " if  COL_LENGTH('tblChungTu','XKKVCNB') is null " & _
              "  begin alter table tblChungTu  add XKKVCNB nvarchar(150)   end;"
-                '===============================================
+            '===============================================
 
 
-                '==========================
+            '==========================
 
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuate5','TenKhoNhap') is null " & _
                       "  begin alter table tblLenhXuate5  add TenKhoNhap nvarchar(500)  end;"
-                '20190830
-                'anhqh thêm Field CardNum
+            '20190830
+            'anhqh thêm Field CardNum
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuatChiTietE5','CardNum') is null " & _
                     "  begin alter table tblLenhXuatChiTietE5  add CardNum nvarchar(100)  end;"
 
@@ -4310,8 +4369,8 @@ Module Module2
                   "  begin alter table tblLenhXuatE5  add CardNum nvarchar(100)  end;"
 
 
-                '20190917
-                'anhqh thêm Field CardNum
+            '20190917
+            'anhqh thêm Field CardNum
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuatChiTietE5','CardData') is null " & _
                     "  begin alter table tblLenhXuatChiTietE5  add CardData nvarchar(100)  end;"
 
@@ -4319,65 +4378,65 @@ Module Module2
                   "  begin alter table tblLenhXuatE5  add CardData nvarchar(100)  end;"
 
 
-                'anhqh
-                '20170915
-                'tblPhuongThucXuat where  sDefault='Y'
+            'anhqh
+            '20170915
+            'tblPhuongThucXuat where  sDefault='Y'
             p_SQL = p_SQL & " if  COL_LENGTH('tblPhuongThucXuat','sDefault') is null " & _
                        "  begin alter table tblPhuongThucXuat  add sDefault nvarchar(1)  end;"
 
             p_SQL = p_SQL & " if  COL_LENGTH('tblPhuongThucXuat','Ma_Map') is null " & _
                        "  begin alter table tblPhuongThucXuat  add Ma_Map nvarchar(100)  end;"
-                'anhqh
-                '20171116
-                'Them cac truong thong tin cap nhat lich su
+            'anhqh
+            '20171116
+            'Them cac truong thong tin cap nhat lich su
             p_SQL = p_SQL & " if  COL_LENGTH('tblPhuongTien','UpdatedBy') is null " & _
                        "  begin alter table tblPhuongTien  add [Createby] [nvarchar](30) NULL, [UpdatedBy] [nvarchar](30) NULL, " & _
                                 " [CreateDate] [datetime] NULL, [UpdateDate] [datetime] NULL end;"
 
 
-                'anqh
-                '20180108
-                'Them 1 so truong dung cho tinh L15
+            'anqh
+            '20180108
+            'Them 1 so truong dung cho tinh L15
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuat_HangHoaE5','VCF') is null " & _
                    "  begin alter table tblLenhXuat_HangHoaE5  add VCF decimal(6,4) , WCF decimal(6,4), NhietDo_BQGQ decimal(6,4), " & _
                         " D15_BQGQ decimal(6,4),  KG decimal(18,2), L15 decimal(18,2)  end;"
-                '20180418
-                'them truong xác định SAP off
-                'p_SQL = p_SQL & " if  COL_LENGTH('SYS_CONFIG','SapOff') is null " & _
-                '       "  begin alter table SYS_CONFIG  add SapOff [nvarchar] (10) NULL " & _
-                '            "  end;"
+            '20180418
+            'them truong xác định SAP off
+            'p_SQL = p_SQL & " if  COL_LENGTH('SYS_CONFIG','SapOff') is null " & _
+            '       "  begin alter table SYS_CONFIG  add SapOff [nvarchar] (10) NULL " & _
+            '            "  end;"
 
 
 
 
-                'anqh
-                '20180320
-                'Them 1 so truong dung cho thue 
+            'anqh
+            '20180320
+            'Them 1 so truong dung cho thue 
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuat_HangHoaE5','GiaCty') is null " & _
                    "  begin alter table tblLenhXuat_HangHoaE5  add GiaCty decimal(18,6) , PhiVT decimal(18,6), TheBVMT decimal(18,6)" & _
                         "  end;"
 
 
-                'anqh
-                '20180503
-                'Them truong luu so lenh gốc được copy
+            'anqh
+            '20180503
+            'Them truong luu so lenh gốc được copy
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuatE5','SoLenhGoc') is null " & _
                    "  begin alter table tblLenhXuatE5  add SoLenhGoc nvarchar(50) " & _
                         "  end;"
-                'anhqh
-                '20180510
-                'Them truong danh dau user duoc phep huy tich ke cho nhung tich ke ghep ma co bat ky ngan hang cua lenh xuat khac da duoc bom
-                'anqh
-                '20180503
-                'Them truong luu so lenh gốc được copy
+            'anhqh
+            '20180510
+            'Them truong danh dau user duoc phep huy tich ke cho nhung tich ke ghep ma co bat ky ngan hang cua lenh xuat khac da duoc bom
+            'anqh
+            '20180503
+            'Them truong luu so lenh gốc được copy
             p_SQL = p_SQL & " if  COL_LENGTH('SYS_USER','HuyLenh') is null " & _
                    "  begin alter table SYS_USER  add HuyLenh nvarchar(50), HuyLenhEnd datetime " & _
                         "  end;"
 
 
-                'anhqh
-                '20181009
-                'them Lay ngay lai  dem va lenh ngay , lenh dem
+            'anhqh
+            '20181009
+            'them Lay ngay lai  dem va lenh ngay , lenh dem
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuatE5','Dem') is null " & _
                 "  begin alter table tblLenhXuatE5  add Dem nvarchar(50) " & _
                      "  end;"
@@ -4416,9 +4475,9 @@ Module Module2
                      "  end;"
 
 
-                'anhqh
-                '20180526
-                'txtDonViMuaHang
+            'anhqh
+            '20180526
+            'txtDonViMuaHang
             p_SQL = p_SQL & " if  COL_LENGTH('tblChungTu','txtMaDonViMuaHang') is null " & _
                  "  begin alter table tblChungTu  add txtMaDonViMuaHang nvarchar(50) " & _
                       "  end;"
@@ -4434,7 +4493,7 @@ Module Module2
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuate5','NgayVaoKho') is null " & _
                   "  begin alter table tblLenhXuate5  add NgayVaoKho datetime, SMO_ID int end;"
 
-                '
+            '
 
             p_SQL = p_SQL & " if  COL_LENGTH('SYS_USER_Login','Client') is null " & _
                  "  begin alter table SYS_USER_Login  add Client nvarchar(20) end;"
@@ -4449,26 +4508,26 @@ Module Module2
             If g_Services.Sys_Execute(p_SQL, _
                                          p_Error) = False Then
 
-                End If
+            End If
 
-                '20191014
-                'anhqh
+            '20191014
+            'anhqh
             p_Error = ""
             p_SQL = " if  COL_LENGTH('tblLenhXuate5','MaTraCuu') is null " & _
                  "  begin alter table tblLenhXuate5  add MaTraCuu nvarchar(200) end;"
-                ' p_Error = ""
+            ' p_Error = ""
             p_SQL = p_SQL & " if  COL_LENGTH('tblLenhXuate5','TongSoNiem') is null " & _
                  "  begin alter table tblLenhXuate5  add TongSoNiem int , SoBienBanMau nvarchar(150) end;"
 
             If g_Services.Sys_Execute(p_SQL, _
                                         p_Error) = False Then
 
-                End If
+            End If
 
 
-                'anhqh
-                '20190808
-                'Kiem tra neu View khong co truong Tank_App thi alter lai cai view
+            'anhqh
+            '20190808
+            'Kiem tra neu View khong co truong Tank_App thi alter lai cai view
             p_Error = "F"
             p_SQL = " select COL_LENGTH('fpt_tblTankActive_V','Tank_App')  as sCol "
             p_Table = g_Services.Sys_SYS_GET_DATATABLE_Des(p_SQL, p_SQL)
@@ -4476,9 +4535,9 @@ Module Module2
                 If p_Table.Rows.Count > 0 Then
                     If p_Table.Rows(0).Item(0).ToString.Trim <> "" Then
                         p_Error = "T"
-                        End If
                     End If
                 End If
+            End If
             If p_Error = "F" Then
                 p_Error = ""
                 p_SQL = "ALTER view [dbo].[fpt_tblTankActive_V] as " & _
@@ -4490,14 +4549,14 @@ Module Module2
                 If g_Services.Sys_Execute(p_SQL, _
                                             p_Error) = False Then
 
-                    End If
                 End If
+            End If
 
 
 
-                'anhqh
-                '20161123
-                'Ham Alter View 
+            'anhqh
+            '20161123
+            'Ham Alter View 
             p_Error = "F"
             p_SQL = " select   COL_LENGTH('FPT_tblMeter_v','FromDate')  as sCol "
             p_Table = g_Services.Sys_SYS_GET_DATATABLE_Des(p_SQL, p_SQL)
@@ -4505,9 +4564,9 @@ Module Module2
                 If p_Table.Rows.Count > 0 Then
                     If p_Table.Rows(0).Item(0).ToString.Trim <> "" Then
                         p_Error = "T"
-                        End If
                     End If
                 End If
+            End If
 
             If p_Error = "F" Then
                 p_Error = ""
@@ -4519,8 +4578,8 @@ Module Module2
                 If g_Services.Sys_Execute(p_SQL, _
                                             p_Error) = False Then
 
-                    End If
                 End If
+            End If
 
 
             p_Error = "F"
@@ -4530,9 +4589,9 @@ Module Module2
                 If p_Table.Rows.Count > 0 Then
                     If p_Table.Rows(0).Item(0).ToString.Trim <> "" Then
                         p_Error = "T"
-                        End If
                     End If
                 End If
+            End If
 
             If p_Error = "F" Then
                 p_Error = ""
@@ -4545,8 +4604,8 @@ Module Module2
                 If g_Services.Sys_Execute(p_SQL, _
                                             p_Error) = False Then
 
-                    End If
                 End If
+            End If
 
 
             Hieptd_Sub()

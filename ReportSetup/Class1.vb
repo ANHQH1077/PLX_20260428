@@ -78,12 +78,23 @@ Public Class Class1
     End Sub
 
 
+
+    Public Sub clsInBienBanMau(ByVal p_SoBienBan As String, ByVal p_LoaVC As String, ByVal p_SoTichKe As String, ByVal p_NgayXuat As String)
+        InBienBanMau(p_SoBienBan, p_LoaVC, p_SoTichKe, p_NgayXuat)
+    End Sub
+
+    '
     Public Sub clsInlTichKeMau(ByVal p_SoTichKe As String, ByVal p_NgayThang As String)
         InTichKeMau(p_SoTichKe, p_NgayThang)
     End Sub
     Public Sub clsInChungChiBon(ByVal p_BeXuat As String, ByVal p_FormRequestCode As String)
         InChungChiBeXuat(p_BeXuat, p_FormRequestCode)
     End Sub
+
+    Public Sub clsrpt(ByVal p_BeXuat As String, ByVal p_FormRequestCode As String)
+        InChungChiBeXuat(p_BeXuat, p_FormRequestCode)
+    End Sub
+
 
     Public Sub clsInChungTu_ALL(ByVal p_Form As Object, ByVal p_Preview As Boolean, ByVal p_SoLenh As String, ByVal p_Type As String)
         InChungTu_ALL(p_Form, p_Preview, p_SoLenh, p_Type)

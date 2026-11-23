@@ -37,7 +37,7 @@ namespace WebApi
             public static string g_ConnectString;
             public static string g_RedirectURL = "https://localhost:44334/";
 
-
+            public static Int16 g_TimeExpried = 30;
         }
 
         public static string  createtoken()
@@ -54,7 +54,7 @@ namespace WebApi
             var key = Encoding.UTF8.GetBytes(jwtSecretKey);
             var tokenDescriptor = new SecurityTokenDescriptor
             {              
-                Expires = DateTime.UtcNow.AddHours(1),
+                Expires = DateTime.UtcNow.AddMinutes ( Globals.g_TimeExpried),
                 Issuer = issuer,
                 Audience = audience,
                 SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
@@ -63,7 +63,7 @@ namespace WebApi
             var token = tokenHandler.CreateToken(tokenDescriptor);
             var tokenString = tokenHandler.WriteToken(token);
 
-            return "";
+            return tokenString;
         }
 
 

@@ -4643,6 +4643,30 @@ Module Report
 
 
 
+    Public Sub mdlRptBienBanMau(ByVal p_LoaiVC As String, ByVal p_SoTichKe As String, ByVal p_NgayTichKe As String, ByVal p_SoBienBan As String)
+        Dim p_Dataset As DataSet
+        Dim p_SQL As String = "exec  FPT_BienBanMau '" & p_SoTichKe & "','" & p_NgayTichKe & "','" & p_SoBienBan & "' "
+        Dim p_Value As String = ""
+        Dim p_Table1, p_Table2 As DataTable
+        Dim p_ReportBo As New rptBienBanMauBo
+        Dim p_ReportThuy As New rptBienBanMauThuy
+
+
+        p_Table1 = GetDataTable(p_SQL, p_SQL)
+        If p_LoaiVC = "BO" Then
+            p_ReportBo.DataSource = p_Table1
+            ShowReport(p_ReportBo)
+
+        Else
+            p_ReportThuy.DataSource = p_Table1
+            ShowReport(p_ReportThuy)
+        End If
+        
+    End Sub
+
+
+
+
     Public Sub mdlTichKeMau(ByVal p_SoTichKe As String, ByVal p_NgayThang As String)
         Dim p_Dataset As DataSet
         Dim p_SQL As String = "exec  FPT_TichKeMau "

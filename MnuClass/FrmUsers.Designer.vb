@@ -22,7 +22,6 @@ Partial Class FrmUsers
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmUsers))
         Me.U_DateEdit1 = New U_TextBox.U_DateEdit()
         Me.U_DateEdit3 = New U_TextBox.U_DateEdit()
@@ -37,7 +36,7 @@ Partial Class FrmUsers
         Me.PassWord = New U_TextBox.U_TextBox()
         Me.USER_NAME = New U_TextBox.U_TextBox()
         Me.U_TextBox2 = New U_TextBox.U_TextBox()
-        Me.BtnOk = New U_TextBox.U_ButtonCus(Me.components)
+        Me.BtnOk = New U_TextBox.U_ButtonCus()
         Me.Navigator1 = New U_TextBox.Navigator()
         Me.USER_ID = New U_TextBox.U_TextBox()
         Me.XtraTabControl1 = New DevExpress.XtraTab.XtraTabControl()
@@ -97,7 +96,7 @@ Partial Class FrmUsers
         Me.Vehicle_Sap = New U_TextBox.U_CheckBox()
         Me.Vehicle_Add = New U_TextBox.U_CheckBox()
         Me.Vehicle_Upd = New U_TextBox.U_CheckBox()
-        Me.cmdCopy = New U_TextBox.U_ButtonCus(Me.components)
+        Me.cmdCopy = New U_TextBox.U_ButtonCus()
         Me.ReportGroup = New U_TextBox.U_ButtonEdit()
         Me.LabelControl7 = New DevExpress.XtraEditors.LabelControl()
         Me.VatCancel = New U_TextBox.U_CheckBox()
