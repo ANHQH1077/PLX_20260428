@@ -32,6 +32,8 @@ Public Class Class1
     Public Sub clsRptChungChiPTien(ByVal p_CertNo As String, ByVal p_FormRequestCode As String, ByVal p_SoTichKe As String, ByVal p_NgayXuat As String)
         mdlRptChungChiPTien(p_CertNo, p_FormRequestCode, p_SoTichKe, p_NgayXuat)
     End Sub
+
+
     Public Sub InBaoCaoNew(ByVal p_Form As U_CusForm.XtraCusForm1, ByVal p_datatable As DataTable, ByVal p_ReportCode As String, ByVal p_DataSetReturn As DataSet)
 
         Dim p_SQL As String = "select * from tblVCF"
@@ -91,6 +93,8 @@ Public Class Class1
             Case ("BM_05_04_HH")
                 mdlRptBM_05_04_01_HH(p_Form, p_DataSetReturn, p_ReportCode)
 
+            Case ("BM_BBMAU")
+                mdlRptBaoCaoBienBanMau(p_Form, p_DataSetReturn, p_ReportCode)
             Case Else
 
         End Select

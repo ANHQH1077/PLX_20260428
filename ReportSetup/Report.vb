@@ -449,6 +449,24 @@
 
 
 
+
+
+    'Public Sub BaoCaoBienBanMau(ByVal p_TuNgay As String, ByVal p_DenNgay As String, ByVal p_Client As String, ByVal p_LoaiVC As String)
+    '    Select Case g_Company_Code
+    '        Case "6610"  'KV2
+    '            Dim p_TichKeKV2 As New KV_2_Report.Class1(g_Config_XMLDatatable, _
+    '                                                      g_Company_Code, _
+    '                                                      g_WareHouse, g_Services, "", "", "", g_Company_Host, _
+    '                                                      g_Company_DBName, g_UserName, g_LicenceHost, g_DBUser, _
+    '                                                      g_DBPass, g_CompanyAPI)
+    '            p_TichKeKV2.clsRptBaoCaoBienBanMau(p_TuNgay, p_DenNgay, p_Client, p_LoaiVC)
+
+    '            Exit Sub
+    '    End Select
+    'End Sub
+
+
+
     Public Sub InTichKeMau(ByVal p_SoTichKe As String, ByVal p_NgayThang As String)
         Select Case g_Company_Code
             Case "6610"  'KV2

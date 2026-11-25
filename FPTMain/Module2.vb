@@ -2134,7 +2134,7 @@ Module Module2
              "[SoTichKe] [varchar](50) NULL,[SoBienBan] [varchar](100) NULL,[NgayTichKe] [date] NULL,[MaPhuongTien] [varchar](50) NULL," & _
             "[MaKhachHang] [varchar](50) NULL,[TenKhachHang] [nvarchar](350) NULL,[MaHangHoa] [varchar](50) NULL," & _
             "[TenHangHoa] [nvarchar](550) NULL,[SoNiem] [varchar](150) NULL,[SoNiem1] [varchar](150) NULL,[SoNiemHNTT] [varchar](150) NULL,[BeXuat] [varchar](50) NULL,[CrDate] [datetime] default getdate()," & _
-            "[CrUser] [varchar](150) NULL,[LoaiVC] [varchar](50) NULL), CancelDate datetime default getdate(), CancelUser varchar(100) end;"
+            "[CrUser] [varchar](150) NULL,[LoaiVC] [varchar](50) NULL, Client varchar(10), CancelDate datetime default getdate(), CancelUser varchar(100)) end;"
             If g_Services.Sys_Execute(p_SQL, _
                                       p_Error) = False Then
 

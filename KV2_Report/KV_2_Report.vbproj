@@ -380,6 +380,12 @@
     <Compile Include="rptBaoCaoBienBanMauBo.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="rptBaoCaoBienBanMauThuy.Designer.vb">
+      <DependentUpon>rptBaoCaoBienBanMauThuy.vb</DependentUpon>
+    </Compile>
+    <Compile Include="rptBaoCaoBienBanMauThuy.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="rptBienBan.Designer.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -943,6 +949,9 @@
     <EmbeddedResource Include="My Project\licenses.licx" />
     <EmbeddedResource Include="rptBaoCaoBienBanMauBo.resx">
       <DependentUpon>rptBaoCaoBienBanMauBo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptBaoCaoBienBanMauThuy.resx">
+      <DependentUpon>rptBaoCaoBienBanMauThuy.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="rptBienBanDoBe.resx">
       <DependentUpon>rptBienBanDoBe.vb</DependentUpon>

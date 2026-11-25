@@ -4614,6 +4614,44 @@ Module Report
 
 
 
+
+    Public Sub mdlRptBaoCaoBienBanMau(ByVal p_Form As U_CusForm.XtraCusForm1, ByVal p_dataset As DataSet, ByVal p_ReportCode As String)
+        ' Dim p_Dataset As DataSet
+        'Dim p_SQL As String = "exec  FPT_BaoCaoBienBanMau '" & p_LoaiVC & "','" & p_TuNgay & "', '" & p_DenNgay & "', '" & p_Client & "'"
+        Dim p_Value As String = ""
+        Dim p_Table1, p_Table2 As DataTable
+        Dim p_Report As New rptBaoCaoBienBanMauBo
+        Dim p_Reportthuy As New rptBaoCaoBienBanMauThuy
+        Dim p_LoaiVC As String = ""
+        Dim p_nCount As Integer = 0
+        Dim p_Title As String = ""
+        Try
+            If p_dataset.Tables(1).Rows.Count > 0 Then
+                p_LoaiVC = p_dataset.Tables(1).Rows(0).Item(0).ToString.Trim
+                Integer.TryParse(p_dataset.Tables(1).Rows(0).Item(1).ToString.Trim, p_nCount)
+                p_Title = p_dataset.Tables(1).Rows(0).Item(2).ToString.Trim
+            End If
+            If p_LoaiVC = "BO" Then
+                p_Report.DataSource = p_dataset.Tables(0)
+                p_Report.XrLabel31.Text = p_nCount
+                p_Report.XrLabel6.Text = p_Title
+                ShowReport(p_Report)
+            Else
+                p_Reportthuy.DataSource = p_dataset.Tables(0)
+                p_Reportthuy.XrLabel31.Text = p_nCount
+                p_Reportthuy.XrLabel6.Text = p_Title
+                ShowReport(p_Reportthuy)
+            End If
+        Catch ex As Exception
+            ShowMessageBox("mdlRptBaoCaoBienBanMau", ex.Message)
+        End Try
+       
+
+
+    End Sub
+
+
+
     Public Sub mdlRptChungChiBonXuat(ByVal p_BonXuat As String, ByVal p_FormRequestCode As String)
         Dim p_Dataset As DataSet
         Dim p_SQL As String = "exec  FPT_ChungChiBonXuat "

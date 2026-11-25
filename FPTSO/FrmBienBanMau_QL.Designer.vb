@@ -23,8 +23,9 @@ Partial Class FrmBienbanMau_QL
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
+        Dim SerializableAppearanceObject1 As DevExpress.Utils.SerializableAppearanceObject = New DevExpress.Utils.SerializableAppearanceObject()
+        Dim SerializableAppearanceObject2 As DevExpress.Utils.SerializableAppearanceObject = New DevExpress.Utils.SerializableAppearanceObject()
         Dim SerializableAppearanceObject3 As DevExpress.Utils.SerializableAppearanceObject = New DevExpress.Utils.SerializableAppearanceObject()
-        Dim SerializableAppearanceObject4 As DevExpress.Utils.SerializableAppearanceObject = New DevExpress.Utils.SerializableAppearanceObject()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmBienbanMau_QL))
         Me.Label2 = New System.Windows.Forms.Label()
         Me.TuNgay = New U_TextBox.U_DateEdit()
@@ -43,6 +44,8 @@ Partial Class FrmBienbanMau_QL
         Me.LoaiVC = New U_TextBox.GridColumn()
         Me.GridColumn12 = New U_TextBox.GridColumn()
         Me.RepositoryItemButtonEdit2 = New DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit()
+        Me.GridColumn13 = New U_TextBox.GridColumn()
+        Me.RepositoryItemButtonEdit3 = New DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit()
         Me.RepositoryItemButtonEdit5 = New DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit()
         Me.RepositoryItemButtonEdit6 = New DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit()
         Me.RepositoryItemButtonEdit7 = New DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit()
@@ -62,6 +65,7 @@ Partial Class FrmBienbanMau_QL
         CType(Me.TrueDBGrid2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.GridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RepositoryItemButtonEdit2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RepositoryItemButtonEdit3, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RepositoryItemButtonEdit5, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RepositoryItemButtonEdit6, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RepositoryItemButtonEdit7, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -212,8 +216,8 @@ Partial Class FrmBienbanMau_QL
         Me.TrueDBGrid2.Location = New System.Drawing.Point(0, 96)
         Me.TrueDBGrid2.MainView = Me.GridView2
         Me.TrueDBGrid2.Name = "TrueDBGrid2"
-        Me.TrueDBGrid2.RepositoryItems.AddRange(New DevExpress.XtraEditors.Repository.RepositoryItem() {Me.RepositoryItemButtonEdit5, Me.RepositoryItemButtonEdit6, Me.RepositoryItemButtonEdit7, Me.RepositoryItemButtonEdit1, Me.RepositoryItemPictureEdit1, Me.RepositoryItemButtonEdit2, Me.RepositoryItemDateEdit1})
-        Me.TrueDBGrid2.Size = New System.Drawing.Size(1051, 459)
+        Me.TrueDBGrid2.RepositoryItems.AddRange(New DevExpress.XtraEditors.Repository.RepositoryItem() {Me.RepositoryItemButtonEdit5, Me.RepositoryItemButtonEdit6, Me.RepositoryItemButtonEdit7, Me.RepositoryItemButtonEdit1, Me.RepositoryItemPictureEdit1, Me.RepositoryItemButtonEdit2, Me.RepositoryItemDateEdit1, Me.RepositoryItemButtonEdit3})
+        Me.TrueDBGrid2.Size = New System.Drawing.Size(1123, 459)
         Me.TrueDBGrid2.TabIndex = 550
         Me.TrueDBGrid2.UseEmbeddedNavigator = True
         Me.TrueDBGrid2.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.GridView2})
@@ -258,7 +262,7 @@ Partial Class FrmBienbanMau_QL
         Me.GridView2.ColumnKey = ""
         Me.GridView2.ColumnKeyIns = True
         Me.GridView2.ColumnKeyType = "N"
-        Me.GridView2.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.SoBienBan, Me.SoTichKe, Me.NgayTichKe, Me.MaPhuongTien, Me.MaKhachHang, Me.TenKhachHang, Me.LoaiVC, Me.GridColumn12})
+        Me.GridView2.Columns.AddRange(New DevExpress.XtraGrid.Columns.GridColumn() {Me.SoBienBan, Me.SoTichKe, Me.NgayTichKe, Me.MaPhuongTien, Me.MaKhachHang, Me.TenKhachHang, Me.LoaiVC, Me.GridColumn12, Me.GridColumn13})
         Me.GridView2.CompanyCode = ""
         Me.GridView2.DefaultRemove = True
         Me.GridView2.GetB1 = False
@@ -672,10 +676,66 @@ Partial Class FrmBienbanMau_QL
         'RepositoryItemButtonEdit2
         '
         Me.RepositoryItemButtonEdit2.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple
-        Me.RepositoryItemButtonEdit2.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "In", -1, True, True, False, DevExpress.XtraEditors.ImageLocation.MiddleCenter, Nothing, New DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), SerializableAppearanceObject3, "", Nothing, Nothing, True)})
+        Me.RepositoryItemButtonEdit2.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "In", -1, True, True, False, DevExpress.XtraEditors.ImageLocation.MiddleCenter, Nothing, New DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), SerializableAppearanceObject1, "", Nothing, Nothing, True)})
         Me.RepositoryItemButtonEdit2.ButtonsStyle = DevExpress.XtraEditors.Controls.BorderStyles.Office2003
         Me.RepositoryItemButtonEdit2.Name = "RepositoryItemButtonEdit2"
         Me.RepositoryItemButtonEdit2.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor
+        '
+        'GridColumn13
+        '
+        Me.GridColumn13.AllowInsert = True
+        Me.GridColumn13.AllowUpdate = True
+        Me.GridColumn13.ButtonClick = False
+        Me.GridColumn13.CFLColumnHide = ""
+        Me.GridColumn13.CFLKeyField = ""
+        Me.GridColumn13.CFLPage = False
+        Me.GridColumn13.CFLReturn0 = ""
+        Me.GridColumn13.CFLReturn1 = ""
+        Me.GridColumn13.CFLReturn2 = ""
+        Me.GridColumn13.CFLReturn3 = ""
+        Me.GridColumn13.CFLReturn4 = ""
+        Me.GridColumn13.CFLReturn5 = ""
+        Me.GridColumn13.CFLReturn6 = ""
+        Me.GridColumn13.CFLReturn7 = ""
+        Me.GridColumn13.CFLShowLoad = False
+        Me.GridColumn13.ChangeFormStatus = True
+        Me.GridColumn13.ColumnEdit = Me.RepositoryItemButtonEdit3
+        Me.GridColumn13.ColumnKey = False
+        Me.GridColumn13.ComboLine = 5
+        Me.GridColumn13.CopyFromItem = ""
+        Me.GridColumn13.DefaultButtonClick = False
+        Me.GridColumn13.Digit = False
+        Me.GridColumn13.FieldType = "C"
+        Me.GridColumn13.FieldView = ""
+        Me.GridColumn13.FormarNumber = True
+        Me.GridColumn13.FormList = False
+        Me.GridColumn13.KeyInsert = ""
+        Me.GridColumn13.LocalDecimal = False
+        Me.GridColumn13.Name = "GridColumn13"
+        Me.GridColumn13.NoUpdate = ""
+        Me.GridColumn13.NumberDecimal = 0
+        Me.GridColumn13.ParentControl = ""
+        Me.GridColumn13.RefreshSource = False
+        Me.GridColumn13.Required = False
+        Me.GridColumn13.SequenceName = ""
+        Me.GridColumn13.ShowCalc = True
+        Me.GridColumn13.ShowDataTime = False
+        Me.GridColumn13.ShowOnlyTime = False
+        Me.GridColumn13.SQLString = ""
+        Me.GridColumn13.UpdateIfNull = ""
+        Me.GridColumn13.UpdateWhenFormLock = False
+        Me.GridColumn13.UpperValue = False
+        Me.GridColumn13.ValidateValue = True
+        Me.GridColumn13.Visible = True
+        Me.GridColumn13.VisibleIndex = 8
+        '
+        'RepositoryItemButtonEdit3
+        '
+        Me.RepositoryItemButtonEdit3.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple
+        Me.RepositoryItemButtonEdit3.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "Hủy BB", -1, True, True, False, DevExpress.XtraEditors.ImageLocation.MiddleCenter, Nothing, New DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), SerializableAppearanceObject2, "", Nothing, Nothing, True)})
+        Me.RepositoryItemButtonEdit3.ButtonsStyle = DevExpress.XtraEditors.Controls.BorderStyles.Office2003
+        Me.RepositoryItemButtonEdit3.Name = "RepositoryItemButtonEdit3"
+        Me.RepositoryItemButtonEdit3.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor
         '
         'RepositoryItemButtonEdit5
         '
@@ -698,7 +758,7 @@ Partial Class FrmBienbanMau_QL
         'RepositoryItemButtonEdit1
         '
         Me.RepositoryItemButtonEdit1.AutoHeight = False
-        Me.RepositoryItemButtonEdit1.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Ellipsis, "In", -1, True, True, False, DevExpress.XtraEditors.ImageLocation.MiddleCenter, Nothing, New DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), SerializableAppearanceObject4, "", Nothing, Nothing, True)})
+        Me.RepositoryItemButtonEdit1.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Ellipsis, "In", -1, True, True, False, DevExpress.XtraEditors.ImageLocation.MiddleCenter, Nothing, New DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), SerializableAppearanceObject3, "", Nothing, Nothing, True)})
         Me.RepositoryItemButtonEdit1.ButtonsStyle = DevExpress.XtraEditors.Controls.BorderStyles.Office2003
         Me.RepositoryItemButtonEdit1.Name = "RepositoryItemButtonEdit1"
         Me.RepositoryItemButtonEdit1.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor
@@ -786,7 +846,7 @@ Partial Class FrmBienbanMau_QL
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1051, 626)
+        Me.ClientSize = New System.Drawing.Size(1135, 626)
         Me.Controls.Add(Me.U_ButtonCus3)
         Me.Controls.Add(Me.SoTichKe0)
         Me.Controls.Add(Me.U_ButtonCus1)
@@ -821,6 +881,7 @@ Partial Class FrmBienbanMau_QL
         CType(Me.TrueDBGrid2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.GridView2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RepositoryItemButtonEdit2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RepositoryItemButtonEdit3, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RepositoryItemButtonEdit5, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RepositoryItemButtonEdit6, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RepositoryItemButtonEdit7, System.ComponentModel.ISupportInitialize).EndInit()
@@ -860,4 +921,7 @@ Partial Class FrmBienbanMau_QL
     Friend WithEvents LoaiVC As U_TextBox.GridColumn
     Friend WithEvents RepositoryItemDateEdit1 As DevExpress.XtraEditors.Repository.RepositoryItemDateEdit
     Friend WithEvents U_ButtonCus3 As U_TextBox.U_ButtonCus
+    Friend WithEvents Huy As DevExpress.XtraGrid.Columns.GridColumn
+    Friend WithEvents RepositoryItemButtonEdit3 As DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit
+    Friend WithEvents GridColumn13 As U_TextBox.GridColumn
 End Class

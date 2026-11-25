@@ -56,13 +56,50 @@
         Dim p_column As U_TextBox.GridColumn
 
         p_column = Me.GridView2.Columns.ColumnByName("GridColumn12")
-
         Dim p_ColTypeButtonEdit As New DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit
-
         p_ColTypeButtonEdit = p_column.ColumnEdit
         AddHandler p_ColTypeButtonEdit.ButtonClick, AddressOf Column_Button_Click
 
+        p_column = Me.GridView2.Columns.ColumnByName("GridColumn13")
+        Dim p_ColTypeButtonEditHuy As New DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit
+        p_ColTypeButtonEditHuy = p_column.ColumnEdit
+        AddHandler p_ColTypeButtonEditHuy.ButtonClick, AddressOf HuyColumn_Button_Click
+
+
     End Sub
+
+
+    Public Sub HuyColumn_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+        Dim p_DataRow As DataRow
+        Dim p_SoBienBan As String = ""
+        Dim p_NgayThang As String = ""
+        Dim p_SQL As String = ""
+        Dim p_SoTichKe As String = ""
+        Dim p_LoaiVC As String = ""
+        p_DataRow = Me.GridView2.GetFocusedDataRow
+        If Not p_DataRow Is Nothing Then
+            p_SoTichKe = p_DataRow.Item("SoTichKe").ToString
+            p_SoBienBan = p_DataRow.Item("SoBienBan").ToString
+            p_LoaiVC = p_DataRow.Item("LoaiVC").ToString
+            p_NgayThang = CDate(p_DataRow.Item("NgayTichKe")).ToString("yyyyMMdd")
+            If p_SoBienBan <> "" And p_NgayThang <> "" And p_SoTichKe <> "" Then
+                If MsgBox("Bạn có chắc chắn muốn hủy số biên bản " & p_SoBienBan & " không?", MsgBoxStyle.YesNo + MsgBoxStyle.DefaultButton2) = MsgBoxResult.Yes Then
+                    p_SQL = "exec FPT_XoaBienBanMau '" & p_SoTichKe & "','" & p_NgayThang & "', '" & p_SoBienBan & "', '" & g_UserName & "' "
+                    If g_Services.Sys_Execute(p_SQL, _
+                                              p_SQL) = False Then
+                        ShowMessageBox("", p_SQL)
+
+                    End If
+                    LoadData()
+                End If
+
+            End If
+
+
+        End If
+
+    End Sub
+
 
     Public Sub Column_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
         Dim p_DataRow As DataRow
