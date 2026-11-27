@@ -4711,7 +4711,7 @@ Module Report
         Dim p_Value As String = ""
         Dim p_Table1, p_Table2 As DataTable
         Dim p_Report As New KV2_TicKeMau
-
+        'Dim p_Report_Sub As New KV2_TicKeMau_Sub
 
         Dim p_Int As Integer
         p_Value = "null"
@@ -4728,6 +4728,8 @@ Module Report
 
         p_Report.DataSource = p_Table1
 
+        'p_Report_Sub.DataSource = p_Table1
+        'p_Report.XrSubreport1.ReportSource = p_Report_Sub
         ShowReport(p_Report)
 
     End Sub

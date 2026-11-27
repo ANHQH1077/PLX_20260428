@@ -369,6 +369,12 @@
     <Compile Include="KV2_TicKeMau.vb">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="KV2_TicKeMau_Sub.Designer.vb">
+      <DependentUpon>KV2_TicKeMau_Sub.vb</DependentUpon>
+    </Compile>
+    <Compile Include="KV2_TicKeMau_Sub.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="RpDataset1.Designer.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -945,6 +951,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="KV2_TicKeMau.resx">
       <DependentUpon>KV2_TicKeMau.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="KV2_TicKeMau_Sub.resx">
+      <DependentUpon>KV2_TicKeMau_Sub.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\licenses.licx" />
     <EmbeddedResource Include="rptBaoCaoBienBanMauBo.resx">

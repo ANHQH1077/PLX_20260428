@@ -28,8 +28,8 @@ BEGIN
 	declare @p_SDA_Amount as decimal(20,4)
 	declare @p_NgayXuat1 date
 	declare @p_SoTichKe1 nvarchar(100)
-	declare @p_MaHangHoa varchar(10)='0101002'
-	declare @p_TenHangHoa nvarchar(100)
+	--declare @p_MaHangHoa varchar(10)='0101002'
+	--declare @p_TenHangHoa nvarchar(100)
 	declare @p_PhuongTien nvarchar(100)
 	declare @p_TankCode varchar(10)
 	declare @p_MaNgan varchar(200)
@@ -38,7 +38,7 @@ BEGIN
 	declare @p_SoTichKe nvarchar(10) = null
 	declare @p_NgayXuat date
 
-	select top 1 @p_TenHangHoa = TenHangHoa from tblHangHoa where maHangHoa = @p_MaHangHoa
+	--select top 1 @p_TenHangHoa = TenHangHoa from tblHangHoa where maHangHoa = @p_MaHangHoa
 	
 	IF CURSOR_STATUS('global','p_cursor')>=-1
 	BEGIN
@@ -57,9 +57,9 @@ BEGIN
 				
 				begin try
 				select @pSoLo= BatchNum, @p_SDA_Amount = isnull(SDA_Amount,0)  from ztblTankBatchs where   
-					TankCode in (select Name_nd from tblTank where Map_Sap =@p_TankCode and Product_nd = @p_MaHangHoa) and  CreateDate =isnull( (
+					TankCode in (select Name_nd from tblTank where Map_Sap =@p_TankCode and Product_nd in ('0101002','0101004')) and  CreateDate =isnull( (
 					select max(CreateDate) as CreateDate from ztblTankBatchs 
-						where   TankCode in (select Name_nd from tblTank where Map_Sap =@p_TankCode and Product_nd = @p_MaHangHoa)
+						where   TankCode in (select Name_nd from tblTank where Map_Sap =@p_TankCode and Product_nd in ('0101002','0101004'))
 							and CreateDate <= getdate()),'2000-01-01 07:58:01.227')		
 				if isnull(@pSoLo,'') <> ''
 					begin

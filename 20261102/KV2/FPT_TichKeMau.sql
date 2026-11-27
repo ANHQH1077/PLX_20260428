@@ -24,20 +24,31 @@ alter  PROCEDURE FPT_TichKeMau
 AS	
 begin
 	declare @p_SoLenh nvarchar(20)
-	declare @p_TenHangHoa nvarchar(500)
-	select top 1 @p_TenHangHoa= tenhanghoa from tblHangHoa where mahanghoa  ='0101002'
+	--declare @p_TenHangHoa nvarchar(500)
+	--select top 1 @p_TenHangHoa= tenhanghoa from tblHangHoa where mahanghoa  ='0101002'
 
 	select top 1 @p_SoLenh = solenh from tblTichke where NgayTichKe = @p_NgayThang  and SoTichKe = @p_SoTichKe 
-	SELECT a.TenKhachHang as KhachHang,
-			@p_TenHangHoa as TenHangHoa,
+
+	select KhachHang,
+			TenHangHoa,
+			Client ,
+			SoTichKe,
+			PhuongTien,
+			NgayTichKe  from  (
+	SELECT distinct a.TenKhachHang as KhachHang,
+			b.TenHangHoa  as TenHangHoa,
 			a.Client ,
 			@p_SoTichKe   as SoTichKe,
 			a.MaPhuongTien as PhuongTien,
-			@p_NgayThang as NgayTichKe
-			  FROM [dbo].FPT_tblLenhXuatE5_V a 
-			  where  solenh = @p_SoLenh
-			   and exists (select 1 from FPT_tblLenhXuatChiTietE5_V k where a.SoLenh = k.SoLenh  and k.MaHangHoa =  '0101002')
-
+			@p_NgayThang as NgayTichKe, b.MaHangHoa
+			  FROM [dbo].FPT_tblLenhXuatE5_V a , FPT_tblLenhXuat_HangHoaE5_V b
+			  where  a.SoTichKe  = @p_SoTichKe and a.SoLenh = b.SoLenh
+				and convert(date, a.NgayTichKe)  = @p_NgayThang
+					and isnull(a.TenKhachHang,'') <> ''
+			  -- and exists (select 1 from FPT_tblLenhXuatChiTietE5_V k where a.SoLenh = k.SoLenh  --and k.MaHangHoa in ( '0101002', '0101004')
+			 --  ) 
+			   ) abc order by MaHangHoa 
+	
 	
 END
 

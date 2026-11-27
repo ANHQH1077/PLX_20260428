@@ -32,13 +32,13 @@ BEGIN
 	declare @p_SDA_Amount as decimal(20,4)
 	declare @p_NgayXuat1 date
 	declare @p_SoTichKe1 nvarchar(100)
-	declare @p_MaHangHoa varchar(10)='0101002'
+	--declare @p_MaHangHoa varchar(10)='0101002'
 	declare @p_TenHangHoa nvarchar(100)
 	declare @p_PhuongTien nvarchar(100)
 	declare @p_TankCode varchar(10)
 	declare @p_MaNgan varchar(200)
 
-	select top 1 @p_TenHangHoa = TenHangHoa from tblHangHoa where maHangHoa = @p_MaHangHoa
+	--select top 1 @p_TenHangHoa = TenHangHoa from tblHangHoa where maHangHoa = @p_MaHangHoa
 	select  @p_PhuongTien= MaPhuongTien, @p_SoTichKe1= SoTichKe, @p_NgayXuat1= NgayXuat,@p_TankCode=SoBon, @pSoLo = BatNum, @p_SDA_Amount = SDA_Amount 
 		from  tblPhuongTien_Cert where CertNo = case when isnull(@p_CertNo,'') ='' then CertNo else @p_CertNo end
 			and SoTichKe = case when isnull(@p_SoTichKe,'') ='' then SoTichKe else @p_SoTichKe end
@@ -48,12 +48,12 @@ BEGIN
 		begin
 			select @p_NgayGioXepHang = min(kk.ThoiGianDau) from FPT_tblLenhXuatChiTietE5_V kk where kk.NgayXuat=NgayXuat and
 				solenh in (select SoLenh from tblTichke hh where hh.SoTichKe = @p_SoTichKe1 and hh.NgayTichKe =@p_NgayXuat1)
-					and kk.MaHangHoa = @p_MaHangHoa
+					and kk.MaHangHoa in ('0101002','0101004')   -- = @p_MaHangHoa
 		end
 	 SELECT @p_MaNgan= STRING_AGG(replace(MaNgan,'0',''), ',') WITHIN GROUP (ORDER BY replace(MaNgan,'0','') ASC) 
 			FROM  FPT_tblLenhXuatChiTietE5_V kk where kk.NgayXuat=NgayXuat and
 				solenh in (select SoLenh from tblTichke hh where hh.SoTichKe = @p_SoTichKe1 and hh.NgayTichKe =@p_NgayXuat1)
-					and kk.MaHangHoa = @p_MaHangHoa
+					and kk.MaHangHoa in ('0101002','0101004')  --= @p_MaHangHoa
 	
  --  --Ngan1,Ngan2,Ngan3,Ngan4,Ngan5,getdate() as NgayIn,HienTruong, SDA_Amount
 	--select @pSoLo= BatchNum, @p_SDA_Amount = isnull(SDA_Amount,0)  from ztblTankBatchs where   
@@ -64,7 +64,7 @@ BEGIN
 
 	select @p_PhuongTien as MaPhuongTien, MaNgan from  FPT_tblLenhXuatChiTietE5_V kk where kk.NgayXuat=NgayXuat and
 				solenh in (select SoLenh from tblTichke hh where hh.SoTichKe = @p_SoTichKe1 and hh.NgayTichKe =@p_NgayXuat1)
-					and kk.MaHangHoa = @p_MaHangHoa 	 
+					and kk.MaHangHoa in ('0101002','0101004') --= @p_MaHangHoa 	 
 	select 
 		 CertNo, MaPhuongTien, SoTichKe, NgayXuat,FormRequestCode, TiTrong,DoDanDien, NhietDo,
 		MauSacSayBolt,KiemTraBenNgoai,KhoXuat,FromRequestDate,@p_TenHangHoa as MaHangHoa,SoBon,NiemGiao,IsTankSplit,

@@ -22,8 +22,7 @@ Partial Class FrmTichKeMau
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
-        Me.U_ButtonCus2 = New U_TextBox.U_ButtonCus(Me.components)
+        Me.U_ButtonCus2 = New U_TextBox.U_ButtonCus()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.NgayXuat = New U_TextBox.U_DateEdit()
         Me.Label1 = New System.Windows.Forms.Label()

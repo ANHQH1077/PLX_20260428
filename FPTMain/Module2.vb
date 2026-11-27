@@ -2102,7 +2102,12 @@ Module Module2
         Dim p_Error As String = ""
         Dim p_Table As DataTable
         Try
+            p_Error = ""
+            p_SQL = "alter table  SYS_USER add PA_inf varchar(1), MaKhachHang varchar(50);"
+            If g_Services.Sys_Execute(p_SQL, _
+                                      p_Error) = False Then
 
+            End If
 
             p_Error = ""
             p_SQL = " IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='tblHangHoa_TieuChuan' AND xtype='U') " & _

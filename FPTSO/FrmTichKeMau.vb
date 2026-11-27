@@ -28,4 +28,9 @@
 
         
     End Sub
+
+    Private Sub FrmTichKeMau_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        Me.NgayXuat.EditValue = Now.Date
+
+    End Sub
 End Class

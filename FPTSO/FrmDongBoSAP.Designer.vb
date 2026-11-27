@@ -26,6 +26,7 @@ Partial Class FrmDongBoSAP
         Me.rAll = New System.Windows.Forms.RadioButton()
         Me.rHaft = New System.Windows.Forms.RadioButton()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.SO_PO_Type = New U_TextBox.U_CheckBox()
         Me.ToKhai = New U_TextBox.U_CheckBox()
         Me.STO = New U_TextBox.U_CheckBox()
         Me.CongTy = New U_TextBox.U_CheckBox()
@@ -48,11 +49,11 @@ Partial Class FrmDongBoSAP
         Me.chkVanChuyen = New U_TextBox.U_CheckBox()
         Me.chkKhachHang = New U_TextBox.U_CheckBox()
         Me.U_ButtonCus1 = New U_TextBox.U_ButtonCus(Me.components)
-        Me.SO_PO_Type = New U_TextBox.U_CheckBox()
         CType(Me.pv_LineRemove, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.pv_TableEdit, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.pv_GridViewEdit, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
+        CType(Me.SO_PO_Type.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.ToKhai.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.STO.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.CongTy.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -74,7 +75,6 @@ Partial Class FrmDongBoSAP
         CType(Me.chkNguonHang.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.chkVanChuyen.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.chkKhachHang.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.SO_PO_Type.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'rAll
@@ -132,6 +132,44 @@ Partial Class FrmDongBoSAP
         Me.GroupBox1.TabIndex = 12
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Danh mục"
+        '
+        'SO_PO_Type
+        '
+        Me.SO_PO_Type.AllowInsert = True
+        Me.SO_PO_Type.AllowUpdate = True
+        Me.SO_PO_Type.BindingSourceName = ""
+        Me.SO_PO_Type.ChangeFormStatus = True
+        Me.SO_PO_Type.CheckValue = "Y"
+        Me.SO_PO_Type.CopyFromItem = ""
+        Me.SO_PO_Type.DefaultValue = ""
+        Me.SO_PO_Type.FieldName = ""
+        Me.SO_PO_Type.FieldType = ""
+        Me.SO_PO_Type.ItemValue = ""
+        Me.SO_PO_Type.KeyInsert = ""
+        Me.SO_PO_Type.LinkLabel = ""
+        Me.SO_PO_Type.Location = New System.Drawing.Point(129, 360)
+        Me.SO_PO_Type.Name = "SO_PO_Type"
+        Me.SO_PO_Type.NoUpdate = ""
+        Me.SO_PO_Type.PrimaryKey = ""
+        Me.SO_PO_Type.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 12.0!)
+        Me.SO_PO_Type.Properties.Appearance.Options.UseFont = True
+        Me.SO_PO_Type.Properties.AppearanceDisabled.Font = New System.Drawing.Font("Tahoma", 12.0!)
+        Me.SO_PO_Type.Properties.AppearanceDisabled.Options.UseFont = True
+        Me.SO_PO_Type.Properties.AppearanceFocused.Font = New System.Drawing.Font("Tahoma", 12.0!)
+        Me.SO_PO_Type.Properties.AppearanceFocused.Options.UseFont = True
+        Me.SO_PO_Type.Properties.AppearanceReadOnly.Font = New System.Drawing.Font("Tahoma", 12.0!)
+        Me.SO_PO_Type.Properties.AppearanceReadOnly.Options.UseFont = True
+        Me.SO_PO_Type.Properties.AutoHeight = False
+        Me.SO_PO_Type.Properties.Caption = "Danh mục SO_Type, PO_Type"
+        Me.SO_PO_Type.Required = ""
+        Me.SO_PO_Type.Size = New System.Drawing.Size(256, 24)
+        Me.SO_PO_Type.TabIndex = 31
+        Me.SO_PO_Type.TableName = ""
+        Me.SO_PO_Type.UnCheckValue = "N"
+        Me.SO_PO_Type.UpdateIfNull = ""
+        Me.SO_PO_Type.UpdateWhenFormLock = False
+        Me.SO_PO_Type.ViewName = ""
+        Me.SO_PO_Type.Visible = False
         '
         'ToKhai
         '
@@ -925,44 +963,6 @@ Partial Class FrmDongBoSAP
         Me.U_ButtonCus1.TabIndex = 13
         Me.U_ButtonCus1.Text = "Đồng bộ từ SAP"
         '
-        'SO_PO_Type
-        '
-        Me.SO_PO_Type.AllowInsert = True
-        Me.SO_PO_Type.AllowUpdate = True
-        Me.SO_PO_Type.BindingSourceName = ""
-        Me.SO_PO_Type.ChangeFormStatus = True
-        Me.SO_PO_Type.CheckValue = "Y"
-        Me.SO_PO_Type.CopyFromItem = ""
-        Me.SO_PO_Type.DefaultValue = ""
-        Me.SO_PO_Type.FieldName = ""
-        Me.SO_PO_Type.FieldType = ""
-        Me.SO_PO_Type.ItemValue = ""
-        Me.SO_PO_Type.KeyInsert = ""
-        Me.SO_PO_Type.LinkLabel = ""
-        Me.SO_PO_Type.Location = New System.Drawing.Point(129, 360)
-        Me.SO_PO_Type.Name = "SO_PO_Type"
-        Me.SO_PO_Type.NoUpdate = ""
-        Me.SO_PO_Type.PrimaryKey = ""
-        Me.SO_PO_Type.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 12.0!)
-        Me.SO_PO_Type.Properties.Appearance.Options.UseFont = True
-        Me.SO_PO_Type.Properties.AppearanceDisabled.Font = New System.Drawing.Font("Tahoma", 12.0!)
-        Me.SO_PO_Type.Properties.AppearanceDisabled.Options.UseFont = True
-        Me.SO_PO_Type.Properties.AppearanceFocused.Font = New System.Drawing.Font("Tahoma", 12.0!)
-        Me.SO_PO_Type.Properties.AppearanceFocused.Options.UseFont = True
-        Me.SO_PO_Type.Properties.AppearanceReadOnly.Font = New System.Drawing.Font("Tahoma", 12.0!)
-        Me.SO_PO_Type.Properties.AppearanceReadOnly.Options.UseFont = True
-        Me.SO_PO_Type.Properties.AutoHeight = False
-        Me.SO_PO_Type.Properties.Caption = "Danh mục SO_Type, PO_Type"
-        Me.SO_PO_Type.Required = ""
-        Me.SO_PO_Type.Size = New System.Drawing.Size(256, 24)
-        Me.SO_PO_Type.TabIndex = 31
-        Me.SO_PO_Type.TableName = ""
-        Me.SO_PO_Type.UnCheckValue = "N"
-        Me.SO_PO_Type.UpdateIfNull = ""
-        Me.SO_PO_Type.UpdateWhenFormLock = False
-        Me.SO_PO_Type.ViewName = ""
-        Me.SO_PO_Type.Visible = False
-        '
         'FrmDongBoSAP
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -985,6 +985,7 @@ Partial Class FrmDongBoSAP
         CType(Me.pv_TableEdit, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.pv_GridViewEdit, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupBox1.ResumeLayout(False)
+        CType(Me.SO_PO_Type.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.ToKhai.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.STO.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.CongTy.Properties, System.ComponentModel.ISupportInitialize).EndInit()
@@ -1006,7 +1007,6 @@ Partial Class FrmDongBoSAP
         CType(Me.chkNguonHang.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.chkVanChuyen.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.chkKhachHang.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.SO_PO_Type.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

@@ -12,7 +12,7 @@
   <xs:element name="dtTichKeMauJetA1" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dtTichKeMauJetA1" msprop:Generator_UserDSName="dtTichKeMauJetA1">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="DataTable1" msprop:Generator_TableClassName="DataTable1DataTable" msprop:Generator_TableVarName="tableDataTable1" msprop:Generator_TablePropName="DataTable1" msprop:Generator_RowDeletingName="DataTable1RowDeleting" msprop:Generator_RowChangingName="DataTable1RowChanging" msprop:Generator_RowEvHandlerName="DataTable1RowChangeEventHandler" msprop:Generator_RowDeletedName="DataTable1RowDeleted" msprop:Generator_UserTableName="DataTable1" msprop:Generator_RowChangedName="DataTable1RowChanged" msprop:Generator_RowEvArgName="DataTable1RowChangeEvent" msprop:Generator_RowClassName="DataTable1Row">
+        <xs:element name="DataTable1" msprop:Generator_TableClassName="DataTable1DataTable" msprop:Generator_TableVarName="tableDataTable1" msprop:Generator_RowChangedName="DataTable1RowChanged" msprop:Generator_TablePropName="DataTable1" msprop:Generator_RowDeletingName="DataTable1RowDeleting" msprop:Generator_RowChangingName="DataTable1RowChanging" msprop:Generator_RowEvHandlerName="DataTable1RowChangeEventHandler" msprop:Generator_RowDeletedName="DataTable1RowDeleted" msprop:Generator_RowClassName="DataTable1Row" msprop:Generator_UserTableName="DataTable1" msprop:Generator_RowEvArgName="DataTable1RowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="Client" msprop:Generator_ColumnVarNameInTable="columnClient" msprop:Generator_ColumnPropNameInRow="Client" msprop:Generator_ColumnPropNameInTable="ClientColumn" msprop:Generator_UserColumnName="Client" type="xs:string" minOccurs="0" />
@@ -20,7 +20,7 @@
               <xs:element name="KhachHang" msprop:Generator_ColumnVarNameInTable="columnKhachHang" msprop:Generator_ColumnPropNameInRow="KhachHang" msprop:Generator_ColumnPropNameInTable="KhachHangColumn" msprop:Generator_UserColumnName="KhachHang" type="xs:string" minOccurs="0" />
               <xs:element name="TenHangHoa" msprop:Generator_ColumnVarNameInTable="columnTenHangHoa" msprop:Generator_ColumnPropNameInRow="TenHangHoa" msprop:Generator_ColumnPropNameInTable="TenHangHoaColumn" msprop:Generator_UserColumnName="TenHangHoa" type="xs:string" minOccurs="0" />
               <xs:element name="PhuongTien" msprop:Generator_ColumnVarNameInTable="columnPhuongTien" msprop:Generator_ColumnPropNameInRow="PhuongTien" msprop:Generator_ColumnPropNameInTable="PhuongTienColumn" msprop:Generator_UserColumnName="PhuongTien" type="xs:string" minOccurs="0" />
-              <xs:element name="NgayTichKe" msprop:Generator_ColumnVarNameInTable="columnNgayTichKe" msprop:Generator_ColumnPropNameInRow="NgayTichKe" msprop:Generator_ColumnPropNameInTable="NgayTichKeColumn" msprop:Generator_UserColumnName="NgayTichKe" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="NgayTichKe" msprop:Generator_ColumnVarNameInTable="columnNgayTichKe" msprop:Generator_ColumnPropNameInRow="NgayTichKe" msprop:Generator_ColumnPropNameInTable="NgayTichKeColumn" msprop:Generator_UserColumnName="NgayTichKe" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
