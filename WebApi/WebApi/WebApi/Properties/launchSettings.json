@@ -23,8 +23,8 @@
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": true,
-      "launchUrl": "swagger",
-      "applicationUrl": "https://localhost:37055;http://localhost:35232",
+     // "launchUrl": "swagger",
+      "applicationUrl": "https://httg.petrolimexsg.com.vn;http://localhost:35232",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }

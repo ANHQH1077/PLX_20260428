@@ -50,8 +50,7 @@
               "RelativeToolTip": "WebApi\\appsettings.Development.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-27T10:46:27.793Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-27T10:46:27.793Z"
             },
             {
               "$type": "Document",
@@ -76,8 +75,7 @@
               "RelativeToolTip": "WebApi\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-27T08:53:12.377Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-27T08:53:12.377Z"
             },
             {
               "$type": "Document",
@@ -89,8 +87,7 @@
               "RelativeToolTip": "WebApi\\Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-27T08:41:08.986Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-27T08:41:08.986Z"
             },
             {
               "$type": "Document",
@@ -113,7 +110,7 @@
               "RelativeDocumentMoniker": "WebApi\\Properties\\launchSettings.json",
               "ToolTip": "D:\\PLX\\HTTG_CODE\\PLX_20260428\\WebApi\\WebApi\\WebApi\\Properties\\launchSettings.json",
               "RelativeToolTip": "WebApi\\Properties\\launchSettings.json",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABEAAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB0AAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2026-11-10T01:51:47.169Z",
               "EditorCaption": ""
@@ -128,8 +125,7 @@
               "RelativeToolTip": "WebApi\\Controllers\\ValuesController.cs",
               "ViewState": "AgIAAA4AAAAAAAAAAAAtwC4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-10T01:51:32.083Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-10T01:51:32.083Z"
             }
           ]
         }
