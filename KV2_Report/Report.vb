@@ -4727,7 +4727,7 @@ Module Report
         p_Table1 = GetDataTable(p_SQL, p_SQL)
 
         p_Report.DataSource = p_Table1
-
+        ' p_Report.Parameters.Item(0).Visible = False
         'p_Report_Sub.DataSource = p_Table1
         'p_Report.XrSubreport1.ReportSource = p_Report_Sub
         ShowReport(p_Report)

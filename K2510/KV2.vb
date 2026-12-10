@@ -215,6 +215,9 @@ Module KV2
             p_Rpt.Parameters.Item("p_CompanyName").Value = g_TenDonVi
             p_Rpt.Parameters.Item("DiemTraHang").Value = i_dt_trans.Rows(0).Item("DiemtraHang").ToString
 
+            p_Rpt.XrBarCode1.Text = i_dt_trans.Rows(0).Item("SoLenh").ToString
+
+
             'p_Rpt.Parameters.Item("p_Day").Visible = False
             'p_Rpt.Parameters.Item("p_Year").Visible = False
             p_Rpt.Parameters.Item("DiemTraHang").Visible = False
@@ -227,6 +230,8 @@ Module KV2
             p_Rpt_A3.Parameters.Item("p_Year").Value = CDate(i_dt_trans.Rows(0).Item("NgayXuat")).ToString("yyyy")
             p_Rpt_A3.Parameters.Item("p_CompanyName").Value = g_TenDonVi
             p_Rpt_A3.Parameters.Item("DiemTraHang").Value = i_dt_trans.Rows(0).Item("DiemtraHang").ToString
+
+            p_Rpt_A3.XrBarCode1.Text = i_dt_trans.Rows(0).Item("SoLenh").ToString
 
             'p_Rpt.Parameters.Item("p_Day").Visible = False
             'p_Rpt.Parameters.Item("p_Year").Visible = False

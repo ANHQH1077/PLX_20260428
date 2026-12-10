@@ -19,6 +19,7 @@ Partial Public Class KV2_TichKe_New
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Dim Code128Generator1 As DevExpress.XtraPrinting.BarCode.Code128Generator = New DevExpress.XtraPrinting.BarCode.Code128Generator()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(KV2_TichKe_New))
         Dim XrSummary1 As DevExpress.XtraReports.UI.XRSummary = New DevExpress.XtraReports.UI.XRSummary()
         Dim XrSummary2 As DevExpress.XtraReports.UI.XRSummary = New DevExpress.XtraReports.UI.XRSummary()
@@ -37,6 +38,8 @@ Partial Public Class KV2_TichKe_New
         Me.TopMargin = New DevExpress.XtraReports.UI.TopMarginBand()
         Me.BottomMargin = New DevExpress.XtraReports.UI.BottomMarginBand()
         Me.ReportHeader = New DevExpress.XtraReports.UI.ReportHeaderBand()
+        Me.XrLabel71 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrBarCode1 = New DevExpress.XtraReports.UI.XRBarCode()
         Me.XrLabel67 = New DevExpress.XtraReports.UI.XRLabel()
         Me.DiemTraHang = New DevExpress.XtraReports.Parameters.Parameter()
         Me.XrLabel66 = New DevExpress.XtraReports.UI.XRLabel()
@@ -86,6 +89,7 @@ Partial Public Class KV2_TichKe_New
         Me.XrLabel6 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel22 = New DevExpress.XtraReports.UI.XRLabel()
         Me.ReportFooter = New DevExpress.XtraReports.UI.ReportFooterBand()
+        Me.XrLabel70 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel69 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel68 = New DevExpress.XtraReports.UI.XRLabel()
         Me.GhiChu = New DevExpress.XtraReports.Parameters.Parameter()
@@ -122,7 +126,6 @@ Partial Public Class KV2_TichKe_New
         Me.PageFooter = New DevExpress.XtraReports.UI.PageFooterBand()
         Me.XrLabel55 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrCrossBandLine12 = New DevExpress.XtraReports.UI.XRCrossBandLine()
-        Me.XrLabel70 = New DevExpress.XtraReports.UI.XRLabel()
         CType(Me.RpDataset1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         '
@@ -315,9 +318,33 @@ Partial Public Class KV2_TichKe_New
         '
         'ReportHeader
         '
-        Me.ReportHeader.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel67, Me.XrLabel66, Me.XrLabel65, Me.XrLabel64, Me.XrLabel63, Me.XrLabel62, Me.XrLabel61, Me.XrLabel60, Me.XrLabel59, Me.XrLabel58, Me.XrLabel57, Me.XrLabel56, Me.XrLabel54, Me.XrLabel18, Me.XrLabel17, Me.XrLabel16, Me.XrLine1, Me.XrLabel53, Me.XrLabel52, Me.XrLabel26, Me.XrLabel25, Me.XrLabel24, Me.XrLabel23, Me.XrLabel15, Me.XrLabel14, Me.XrLabel13, Me.XrLabel12, Me.XrLabel11, Me.XrLabel10, Me.XrLabel9, Me.XrLabel8, Me.XrLabel7, Me.XrLabel5, Me.XrLabel19, Me.XrLabel20, Me.XrLabel21, Me.XrLabel4, Me.XrPictureBox1, Me.XrLabel3, Me.XrLabel2, Me.XrLabel1, Me.XrLabel6, Me.XrLabel22})
+        Me.ReportHeader.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel71, Me.XrBarCode1, Me.XrLabel67, Me.XrLabel66, Me.XrLabel65, Me.XrLabel64, Me.XrLabel63, Me.XrLabel62, Me.XrLabel61, Me.XrLabel60, Me.XrLabel59, Me.XrLabel58, Me.XrLabel57, Me.XrLabel56, Me.XrLabel54, Me.XrLabel18, Me.XrLabel17, Me.XrLabel16, Me.XrLine1, Me.XrLabel53, Me.XrLabel52, Me.XrLabel26, Me.XrLabel25, Me.XrLabel24, Me.XrLabel23, Me.XrLabel15, Me.XrLabel14, Me.XrLabel13, Me.XrLabel12, Me.XrLabel11, Me.XrLabel10, Me.XrLabel9, Me.XrLabel8, Me.XrLabel7, Me.XrLabel5, Me.XrLabel19, Me.XrLabel20, Me.XrLabel21, Me.XrLabel4, Me.XrPictureBox1, Me.XrLabel3, Me.XrLabel2, Me.XrLabel1, Me.XrLabel6, Me.XrLabel22})
         Me.ReportHeader.HeightF = 426.0!
         Me.ReportHeader.Name = "ReportHeader"
+        '
+        'XrLabel71
+        '
+        Me.XrLabel71.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.XrLabel71.LocationFloat = New DevExpress.Utils.PointFloat(522.5834!, 37.0!)
+        Me.XrLabel71.Name = "XrLabel71"
+        Me.XrLabel71.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel71.SizeF = New System.Drawing.SizeF(87.91663!, 43.20833!)
+        Me.XrLabel71.StylePriority.UseFont = False
+        Me.XrLabel71.StylePriority.UseTextAlignment = False
+        Me.XrLabel71.Text = "Số lệnh:"
+        Me.XrLabel71.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight
+        '
+        'XrBarCode1
+        '
+        Me.XrBarCode1.AutoModule = True
+        Me.XrBarCode1.LocationFloat = New DevExpress.Utils.PointFloat(610.5417!, 37.0!)
+        Me.XrBarCode1.Name = "XrBarCode1"
+        Me.XrBarCode1.Padding = New DevExpress.XtraPrinting.PaddingInfo(10, 10, 0, 0, 100.0!)
+        Me.XrBarCode1.ShowText = False
+        Me.XrBarCode1.SizeF = New System.Drawing.SizeF(170.6248!, 43.20834!)
+        Me.XrBarCode1.StylePriority.UseTextAlignment = False
+        Me.XrBarCode1.Symbology = Code128Generator1
+        Me.XrBarCode1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.BottomRight
         '
         'XrLabel67
         '
@@ -882,10 +909,10 @@ Partial Public Class KV2_TichKe_New
         'XrLabel1
         '
         Me.XrLabel1.Font = New System.Drawing.Font("Times New Roman", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel1.LocationFloat = New DevExpress.Utils.PointFloat(218.75!, 65.625!)
+        Me.XrLabel1.LocationFloat = New DevExpress.Utils.PointFloat(192.75!, 80.20834!)
         Me.XrLabel1.Name = "XrLabel1"
         Me.XrLabel1.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel1.SizeF = New System.Drawing.SizeF(433.7499!, 43.83334!)
+        Me.XrLabel1.SizeF = New System.Drawing.SizeF(433.7499!, 29.25002!)
         Me.XrLabel1.StylePriority.UseFont = False
         Me.XrLabel1.StylePriority.UseTextAlignment = False
         Me.XrLabel1.Text = "TÍCH KÊ XUẤT HÀNG ĐƯỜNG BỘ"
@@ -924,6 +951,20 @@ Partial Public Class KV2_TichKe_New
         Me.ReportFooter.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel70, Me.XrLabel69, Me.XrLabel68, Me.XrLabel45, Me.XrLabel42, Me.XrLabel51, Me.XrLabel50, Me.XrLabel49, Me.XrLabel48, Me.XrLabel47, Me.XrLabel41, Me.XrLabel40, Me.XrLabel39, Me.XrLabel43, Me.XrLabel44, Me.XrLabel46, Me.XrLine3})
         Me.ReportFooter.HeightF = 118.125!
         Me.ReportFooter.Name = "ReportFooter"
+        '
+        'XrLabel70
+        '
+        Me.XrLabel70.Borders = DevExpress.XtraPrinting.BorderSide.None
+        Me.XrLabel70.Font = New System.Drawing.Font("Times New Roman", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.XrLabel70.LocationFloat = New DevExpress.Utils.PointFloat(136.0!, 82.62501!)
+        Me.XrLabel70.Name = "XrLabel70"
+        Me.XrLabel70.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel70.SizeF = New System.Drawing.SizeF(148.8334!, 35.5!)
+        Me.XrLabel70.StylePriority.UseBorders = False
+        Me.XrLabel70.StylePriority.UseFont = False
+        Me.XrLabel70.StylePriority.UseTextAlignment = False
+        Me.XrLabel70.Text = "Kế toán"
+        Me.XrLabel70.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter
         '
         'XrLabel69
         '
@@ -1321,20 +1362,6 @@ Partial Public Class KV2_TichKe_New
         Me.XrCrossBandLine12.StartPointFloat = New DevExpress.Utils.PointFloat(243.5!, 318.75!)
         Me.XrCrossBandLine12.WidthF = 1.041702!
         '
-        'XrLabel70
-        '
-        Me.XrLabel70.Borders = DevExpress.XtraPrinting.BorderSide.None
-        Me.XrLabel70.Font = New System.Drawing.Font("Times New Roman", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel70.LocationFloat = New DevExpress.Utils.PointFloat(136.0!, 82.62501!)
-        Me.XrLabel70.Name = "XrLabel70"
-        Me.XrLabel70.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel70.SizeF = New System.Drawing.SizeF(148.8334!, 35.5!)
-        Me.XrLabel70.StylePriority.UseBorders = False
-        Me.XrLabel70.StylePriority.UseFont = False
-        Me.XrLabel70.StylePriority.UseTextAlignment = False
-        Me.XrLabel70.Text = "Kế toán"
-        Me.XrLabel70.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter
-        '
         'KV2_TichKe_New
         '
         Me.Bands.AddRange(New DevExpress.XtraReports.UI.Band() {Me.Detail, Me.TopMargin, Me.BottomMargin, Me.ReportHeader, Me.ReportFooter, Me.DetailReport, Me.PageFooter})
@@ -1453,4 +1480,6 @@ Partial Public Class KV2_TichKe_New
     Friend WithEvents XrLabel69 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrCrossBandLine12 As DevExpress.XtraReports.UI.XRCrossBandLine
     Friend WithEvents XrLabel70 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrBarCode1 As DevExpress.XtraReports.UI.XRBarCode
+    Friend WithEvents XrLabel71 As DevExpress.XtraReports.UI.XRLabel
 End Class

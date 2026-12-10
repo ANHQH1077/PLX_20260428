@@ -19,9 +19,10 @@ Partial Public Class KV2_TichKe_A3
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Dim Code128Generator1 As DevExpress.XtraPrinting.BarCode.Code128Generator = New DevExpress.XtraPrinting.BarCode.Code128Generator()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(KV2_TichKe_A3))
         Dim XrSummary1 As DevExpress.XtraReports.UI.XRSummary = New DevExpress.XtraReports.UI.XRSummary()
         Dim XrSummary2 As DevExpress.XtraReports.UI.XRSummary = New DevExpress.XtraReports.UI.XRSummary()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(KV2_TichKe_A3))
         Me.Detail = New DevExpress.XtraReports.UI.DetailBand()
         Me.XrLabel28 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel29 = New DevExpress.XtraReports.UI.XRLabel()
@@ -35,6 +36,9 @@ Partial Public Class KV2_TichKe_A3
         Me.TopMargin = New DevExpress.XtraReports.UI.TopMarginBand()
         Me.BottomMargin = New DevExpress.XtraReports.UI.BottomMarginBand()
         Me.ReportHeader = New DevExpress.XtraReports.UI.ReportHeaderBand()
+        Me.XrLabel71 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrBarCode1 = New DevExpress.XtraReports.UI.XRBarCode()
+        Me.XrPictureBox1 = New DevExpress.XtraReports.UI.XRPictureBox()
         Me.XrLabel63 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel57 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel65 = New DevExpress.XtraReports.UI.XRLabel()
@@ -92,7 +96,6 @@ Partial Public Class KV2_TichKe_A3
         Me.RpDataset1 = New ALL_REPORT.RpDataset()
         Me.XrCrossBandBox1 = New DevExpress.XtraReports.UI.XRCrossBandBox()
         Me.PageFooter = New DevExpress.XtraReports.UI.PageFooterBand()
-        Me.XrPictureBox1 = New DevExpress.XtraReports.UI.XRPictureBox()
         CType(Me.RpDataset1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         '
@@ -160,7 +163,7 @@ Partial Public Class KV2_TichKe_A3
         Me.XrLabel31.Multiline = True
         Me.XrLabel31.Name = "XrLabel31"
         Me.XrLabel31.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel31.SizeF = New System.Drawing.SizeF(52.49982!, 28.62496!)
+        Me.XrLabel31.SizeF = New System.Drawing.SizeF(52.49991!, 28.62496!)
         Me.XrLabel31.StylePriority.UseBorders = False
         Me.XrLabel31.StylePriority.UseFont = False
         Me.XrLabel31.StylePriority.UseTextAlignment = False
@@ -257,15 +260,52 @@ Partial Public Class KV2_TichKe_A3
         '
         'ReportHeader
         '
-        Me.ReportHeader.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrPictureBox1, Me.XrLabel63, Me.XrLabel57, Me.XrLabel65, Me.XrLabel61, Me.XrLabel60, Me.XrLabel59, Me.XrLabel54, Me.XrLabel18, Me.XrLabel17, Me.XrLabel16, Me.XrLabel53, Me.XrLabel52, Me.XrLabel26, Me.XrLabel25, Me.XrLabel24, Me.XrLabel14, Me.XrLabel13, Me.XrLabel12, Me.XrLabel11, Me.XrLabel10, Me.XrLabel9, Me.XrLabel5, Me.XrLabel19, Me.XrLabel20, Me.XrLabel21, Me.XrLabel4, Me.XrLabel3, Me.XrLabel2, Me.XrLabel1, Me.XrLabel6, Me.XrLabel22})
-        Me.ReportHeader.HeightF = 292.0696!
+        Me.ReportHeader.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel71, Me.XrBarCode1, Me.XrPictureBox1, Me.XrLabel63, Me.XrLabel57, Me.XrLabel65, Me.XrLabel61, Me.XrLabel60, Me.XrLabel59, Me.XrLabel54, Me.XrLabel18, Me.XrLabel17, Me.XrLabel16, Me.XrLabel53, Me.XrLabel52, Me.XrLabel26, Me.XrLabel25, Me.XrLabel24, Me.XrLabel14, Me.XrLabel13, Me.XrLabel12, Me.XrLabel11, Me.XrLabel10, Me.XrLabel9, Me.XrLabel5, Me.XrLabel19, Me.XrLabel20, Me.XrLabel21, Me.XrLabel4, Me.XrLabel3, Me.XrLabel2, Me.XrLabel1, Me.XrLabel6, Me.XrLabel22})
+        Me.ReportHeader.HeightF = 292.0829!
         Me.ReportHeader.Name = "ReportHeader"
+        '
+        'XrLabel71
+        '
+        Me.XrLabel71.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.XrLabel71.LocationFloat = New DevExpress.Utils.PointFloat(526.4167!, 34.62499!)
+        Me.XrLabel71.Name = "XrLabel71"
+        Me.XrLabel71.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel71.SizeF = New System.Drawing.SizeF(87.91663!, 43.20833!)
+        Me.XrLabel71.StylePriority.UseFont = False
+        Me.XrLabel71.StylePriority.UseTextAlignment = False
+        Me.XrLabel71.Text = "Số lệnh:"
+        Me.XrLabel71.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight
+        '
+        'XrBarCode1
+        '
+        Me.XrBarCode1.AutoModule = True
+        Me.XrBarCode1.LocationFloat = New DevExpress.Utils.PointFloat(614.9585!, 34.62499!)
+        Me.XrBarCode1.Name = "XrBarCode1"
+        Me.XrBarCode1.Padding = New DevExpress.XtraPrinting.PaddingInfo(10, 10, 0, 0, 100.0!)
+        Me.XrBarCode1.ShowText = False
+        Me.XrBarCode1.SizeF = New System.Drawing.SizeF(170.6248!, 43.20833!)
+        Me.XrBarCode1.StylePriority.UseTextAlignment = False
+        Me.XrBarCode1.Symbology = Code128Generator1
+        Me.XrBarCode1.Text = "123456789"
+        Me.XrBarCode1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.BottomRight
+        '
+        'XrPictureBox1
+        '
+        Me.XrPictureBox1.Borders = DevExpress.XtraPrinting.BorderSide.None
+        Me.XrPictureBox1.BorderWidth = 1
+        Me.XrPictureBox1.Image = CType(resources.GetObject("XrPictureBox1.Image"), System.Drawing.Image)
+        Me.XrPictureBox1.LocationFloat = New DevExpress.Utils.PointFloat(18.16667!, 30.62499!)
+        Me.XrPictureBox1.Name = "XrPictureBox1"
+        Me.XrPictureBox1.SizeF = New System.Drawing.SizeF(193.5833!, 59.375!)
+        Me.XrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage
+        Me.XrPictureBox1.StylePriority.UseBorders = False
+        Me.XrPictureBox1.StylePriority.UseBorderWidth = False
         '
         'XrLabel63
         '
         Me.XrLabel63.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "wwTrans.MaKhachHang")})
         Me.XrLabel63.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel63.LocationFloat = New DevExpress.Utils.PointFloat(124.1667!, 146.4584!)
+        Me.XrLabel63.LocationFloat = New DevExpress.Utils.PointFloat(124.1667!, 152.4584!)
         Me.XrLabel63.Multiline = True
         Me.XrLabel63.Name = "XrLabel63"
         Me.XrLabel63.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
@@ -278,7 +318,7 @@ Partial Public Class KV2_TichKe_A3
         'XrLabel57
         '
         Me.XrLabel57.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel57.LocationFloat = New DevExpress.Utils.PointFloat(25.83333!, 146.4584!)
+        Me.XrLabel57.LocationFloat = New DevExpress.Utils.PointFloat(25.83333!, 152.4584!)
         Me.XrLabel57.Name = "XrLabel57"
         Me.XrLabel57.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel57.SizeF = New System.Drawing.SizeF(96.97226!, 23.0!)
@@ -291,10 +331,10 @@ Partial Public Class KV2_TichKe_A3
         '
         Me.XrLabel65.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "wwTrans.MaPhuongThucBan")})
         Me.XrLabel65.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel65.LocationFloat = New DevExpress.Utils.PointFloat(600.7498!, 32.62501!)
+        Me.XrLabel65.LocationFloat = New DevExpress.Utils.PointFloat(527.4166!, 0.0!)
         Me.XrLabel65.Name = "XrLabel65"
         Me.XrLabel65.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel65.SizeF = New System.Drawing.SizeF(205.8334!, 23.0!)
+        Me.XrLabel65.SizeF = New System.Drawing.SizeF(67.29175!, 23.0!)
         Me.XrLabel65.StylePriority.UseFont = False
         Me.XrLabel65.StylePriority.UseTextAlignment = False
         Me.XrLabel65.Text = "XrLabel32"
@@ -305,7 +345,7 @@ Partial Public Class KV2_TichKe_A3
         '
         Me.XrLabel61.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "wwTrans.LoaiPhieu")})
         Me.XrLabel61.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel61.LocationFloat = New DevExpress.Utils.PointFloat(672.4999!, 146.4583!)
+        Me.XrLabel61.LocationFloat = New DevExpress.Utils.PointFloat(672.4999!, 152.4583!)
         Me.XrLabel61.Name = "XrLabel61"
         Me.XrLabel61.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel61.SizeF = New System.Drawing.SizeF(132.5001!, 23.00003!)
@@ -315,7 +355,7 @@ Partial Public Class KV2_TichKe_A3
         'XrLabel60
         '
         Me.XrLabel60.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel60.LocationFloat = New DevExpress.Utils.PointFloat(577.4167!, 146.4584!)
+        Me.XrLabel60.LocationFloat = New DevExpress.Utils.PointFloat(577.4167!, 152.4584!)
         Me.XrLabel60.Name = "XrLabel60"
         Me.XrLabel60.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel60.SizeF = New System.Drawing.SizeF(95.08325!, 23.0!)
@@ -327,7 +367,7 @@ Partial Public Class KV2_TichKe_A3
         'XrLabel59
         '
         Me.XrLabel59.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel59.LocationFloat = New DevExpress.Utils.PointFloat(527.4166!, 32.62499!)
+        Me.XrLabel59.LocationFloat = New DevExpress.Utils.PointFloat(506.4166!, 0.0!)
         Me.XrLabel59.Name = "XrLabel59"
         Me.XrLabel59.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel59.SizeF = New System.Drawing.SizeF(59.75!, 23.0!)
@@ -359,7 +399,7 @@ Partial Public Class KV2_TichKe_A3
         '
         Me.XrLabel18.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding(Me.p_Year, "Text", "")})
         Me.XrLabel18.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel18.LocationFloat = New DevExpress.Utils.PointFloat(539.4167!, 99.4584!)
+        Me.XrLabel18.LocationFloat = New DevExpress.Utils.PointFloat(539.4167!, 105.4584!)
         Me.XrLabel18.Name = "XrLabel18"
         Me.XrLabel18.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel18.SizeF = New System.Drawing.SizeF(100.0!, 23.0!)
@@ -377,7 +417,7 @@ Partial Public Class KV2_TichKe_A3
         '
         Me.XrLabel17.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding(Me.p_Month, "Text", "")})
         Me.XrLabel17.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel17.LocationFloat = New DevExpress.Utils.PointFloat(445.9166!, 99.4584!)
+        Me.XrLabel17.LocationFloat = New DevExpress.Utils.PointFloat(445.9166!, 105.4584!)
         Me.XrLabel17.Name = "XrLabel17"
         Me.XrLabel17.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel17.SizeF = New System.Drawing.SizeF(39.33334!, 22.99999!)
@@ -395,7 +435,7 @@ Partial Public Class KV2_TichKe_A3
         '
         Me.XrLabel16.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding(Me.p_Day, "Text", "")})
         Me.XrLabel16.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel16.LocationFloat = New DevExpress.Utils.PointFloat(354.5833!, 99.4584!)
+        Me.XrLabel16.LocationFloat = New DevExpress.Utils.PointFloat(354.5833!, 105.4584!)
         Me.XrLabel16.Name = "XrLabel16"
         Me.XrLabel16.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel16.SizeF = New System.Drawing.SizeF(38.16653!, 23.0!)
@@ -413,7 +453,7 @@ Partial Public Class KV2_TichKe_A3
         '
         Me.XrLabel53.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "wwTrans.NguoiVanChuyen")})
         Me.XrLabel53.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel53.LocationFloat = New DevExpress.Utils.PointFloat(523.4583!, 122.4584!)
+        Me.XrLabel53.LocationFloat = New DevExpress.Utils.PointFloat(523.4583!, 128.4584!)
         Me.XrLabel53.Name = "XrLabel53"
         Me.XrLabel53.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel53.SizeF = New System.Drawing.SizeF(273.5416!, 23.00001!)
@@ -426,7 +466,7 @@ Partial Public Class KV2_TichKe_A3
         '
         Me.XrLabel52.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "wwTrans.MaPhuongTien")})
         Me.XrLabel52.Font = New System.Drawing.Font("Times New Roman", 14.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel52.LocationFloat = New DevExpress.Utils.PointFloat(137.0417!, 122.4584!)
+        Me.XrLabel52.LocationFloat = New DevExpress.Utils.PointFloat(137.0417!, 128.4584!)
         Me.XrLabel52.Name = "XrLabel52"
         Me.XrLabel52.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel52.SizeF = New System.Drawing.SizeF(151.0833!, 23.00001!)
@@ -440,11 +480,11 @@ Partial Public Class KV2_TichKe_A3
         Me.XrLabel26.BackColor = System.Drawing.Color.Empty
         Me.XrLabel26.Borders = DevExpress.XtraPrinting.BorderSide.Bottom
         Me.XrLabel26.Font = New System.Drawing.Font("Times New Roman", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel26.LocationFloat = New DevExpress.Utils.PointFloat(707.8334!, 200.3333!)
+        Me.XrLabel26.LocationFloat = New DevExpress.Utils.PointFloat(707.8334!, 200.3471!)
         Me.XrLabel26.Multiline = True
         Me.XrLabel26.Name = "XrLabel26"
         Me.XrLabel26.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel26.SizeF = New System.Drawing.SizeF(89.86102!, 91.73604!)
+        Me.XrLabel26.SizeF = New System.Drawing.SizeF(89.86102!, 91.72217!)
         Me.XrLabel26.StylePriority.UseBackColor = False
         Me.XrLabel26.StylePriority.UseBorders = False
         Me.XrLabel26.StylePriority.UseFont = False
@@ -457,11 +497,11 @@ Partial Public Class KV2_TichKe_A3
         Me.XrLabel25.BackColor = System.Drawing.Color.Empty
         Me.XrLabel25.Borders = CType((DevExpress.XtraPrinting.BorderSide.Right Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
         Me.XrLabel25.Font = New System.Drawing.Font("Times New Roman", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel25.LocationFloat = New DevExpress.Utils.PointFloat(656.7083!, 200.3334!)
+        Me.XrLabel25.LocationFloat = New DevExpress.Utils.PointFloat(656.7083!, 200.3608!)
         Me.XrLabel25.Multiline = True
         Me.XrLabel25.Name = "XrLabel25"
         Me.XrLabel25.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel25.SizeF = New System.Drawing.SizeF(51.12506!, 91.73608!)
+        Me.XrLabel25.SizeF = New System.Drawing.SizeF(51.12506!, 91.70871!)
         Me.XrLabel25.StylePriority.UseBackColor = False
         Me.XrLabel25.StylePriority.UseBorders = False
         Me.XrLabel25.StylePriority.UseFont = False
@@ -474,11 +514,11 @@ Partial Public Class KV2_TichKe_A3
         Me.XrLabel24.BackColor = System.Drawing.Color.Empty
         Me.XrLabel24.Borders = CType((DevExpress.XtraPrinting.BorderSide.Right Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
         Me.XrLabel24.Font = New System.Drawing.Font("Times New Roman", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel24.LocationFloat = New DevExpress.Utils.PointFloat(566.1667!, 200.3334!)
+        Me.XrLabel24.LocationFloat = New DevExpress.Utils.PointFloat(566.1667!, 200.347!)
         Me.XrLabel24.Multiline = True
         Me.XrLabel24.Name = "XrLabel24"
         Me.XrLabel24.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel24.SizeF = New System.Drawing.SizeF(91.66669!, 91.73608!)
+        Me.XrLabel24.SizeF = New System.Drawing.SizeF(91.66669!, 91.72244!)
         Me.XrLabel24.StylePriority.UseBackColor = False
         Me.XrLabel24.StylePriority.UseBorders = False
         Me.XrLabel24.StylePriority.UseFont = False
@@ -491,11 +531,11 @@ Partial Public Class KV2_TichKe_A3
         Me.XrLabel14.BackColor = System.Drawing.Color.Empty
         Me.XrLabel14.Borders = CType((DevExpress.XtraPrinting.BorderSide.Right Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
         Me.XrLabel14.Font = New System.Drawing.Font("Times New Roman", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel14.LocationFloat = New DevExpress.Utils.PointFloat(513.0834!, 200.3336!)
+        Me.XrLabel14.LocationFloat = New DevExpress.Utils.PointFloat(513.0834!, 200.3472!)
         Me.XrLabel14.Multiline = True
         Me.XrLabel14.Name = "XrLabel14"
         Me.XrLabel14.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel14.SizeF = New System.Drawing.SizeF(53.08331!, 91.73602!)
+        Me.XrLabel14.SizeF = New System.Drawing.SizeF(53.08331!, 91.72211!)
         Me.XrLabel14.StylePriority.UseBackColor = False
         Me.XrLabel14.StylePriority.UseBorders = False
         Me.XrLabel14.StylePriority.UseFont = False
@@ -508,11 +548,11 @@ Partial Public Class KV2_TichKe_A3
         Me.XrLabel13.BackColor = System.Drawing.Color.Empty
         Me.XrLabel13.Borders = CType((DevExpress.XtraPrinting.BorderSide.Right Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
         Me.XrLabel13.Font = New System.Drawing.Font("Times New Roman", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel13.LocationFloat = New DevExpress.Utils.PointFloat(462.0001!, 200.3336!)
+        Me.XrLabel13.LocationFloat = New DevExpress.Utils.PointFloat(462.0001!, 200.3472!)
         Me.XrLabel13.Multiline = True
         Me.XrLabel13.Name = "XrLabel13"
         Me.XrLabel13.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel13.SizeF = New System.Drawing.SizeF(52.08325!, 91.73602!)
+        Me.XrLabel13.SizeF = New System.Drawing.SizeF(52.08328!, 91.72211!)
         Me.XrLabel13.StylePriority.UseBackColor = False
         Me.XrLabel13.StylePriority.UseBorders = False
         Me.XrLabel13.StylePriority.UseFont = False
@@ -525,11 +565,11 @@ Partial Public Class KV2_TichKe_A3
         Me.XrLabel12.BackColor = System.Drawing.Color.Empty
         Me.XrLabel12.Borders = CType((DevExpress.XtraPrinting.BorderSide.Right Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
         Me.XrLabel12.Font = New System.Drawing.Font("Times New Roman", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel12.LocationFloat = New DevExpress.Utils.PointFloat(422.2917!, 200.3336!)
+        Me.XrLabel12.LocationFloat = New DevExpress.Utils.PointFloat(422.2917!, 200.3472!)
         Me.XrLabel12.Multiline = True
         Me.XrLabel12.Name = "XrLabel12"
         Me.XrLabel12.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel12.SizeF = New System.Drawing.SizeF(39.7085!, 91.73602!)
+        Me.XrLabel12.SizeF = New System.Drawing.SizeF(39.7085!, 91.72211!)
         Me.XrLabel12.StylePriority.UseBackColor = False
         Me.XrLabel12.StylePriority.UseBorders = False
         Me.XrLabel12.StylePriority.UseFont = False
@@ -542,11 +582,11 @@ Partial Public Class KV2_TichKe_A3
         Me.XrLabel11.BackColor = System.Drawing.Color.Empty
         Me.XrLabel11.Borders = CType((DevExpress.XtraPrinting.BorderSide.Right Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
         Me.XrLabel11.Font = New System.Drawing.Font("Times New Roman", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel11.LocationFloat = New DevExpress.Utils.PointFloat(374.2081!, 200.3336!)
+        Me.XrLabel11.LocationFloat = New DevExpress.Utils.PointFloat(374.2081!, 200.3472!)
         Me.XrLabel11.Multiline = True
         Me.XrLabel11.Name = "XrLabel11"
         Me.XrLabel11.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel11.SizeF = New System.Drawing.SizeF(49.12534!, 91.73604!)
+        Me.XrLabel11.SizeF = New System.Drawing.SizeF(49.12534!, 91.72211!)
         Me.XrLabel11.StylePriority.UseBackColor = False
         Me.XrLabel11.StylePriority.UseBorders = False
         Me.XrLabel11.StylePriority.UseFont = False
@@ -559,10 +599,10 @@ Partial Public Class KV2_TichKe_A3
         Me.XrLabel10.BackColor = System.Drawing.Color.Empty
         Me.XrLabel10.Borders = CType((DevExpress.XtraPrinting.BorderSide.Right Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
         Me.XrLabel10.Font = New System.Drawing.Font("Times New Roman", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel10.LocationFloat = New DevExpress.Utils.PointFloat(162.9582!, 200.3335!)
+        Me.XrLabel10.LocationFloat = New DevExpress.Utils.PointFloat(162.9582!, 200.3471!)
         Me.XrLabel10.Name = "XrLabel10"
         Me.XrLabel10.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel10.SizeF = New System.Drawing.SizeF(211.2499!, 91.73608!)
+        Me.XrLabel10.SizeF = New System.Drawing.SizeF(211.2499!, 91.72217!)
         Me.XrLabel10.StylePriority.UseBackColor = False
         Me.XrLabel10.StylePriority.UseBorders = False
         Me.XrLabel10.StylePriority.UseFont = False
@@ -575,11 +615,11 @@ Partial Public Class KV2_TichKe_A3
         Me.XrLabel9.BackColor = System.Drawing.Color.Empty
         Me.XrLabel9.Borders = CType((DevExpress.XtraPrinting.BorderSide.Right Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
         Me.XrLabel9.Font = New System.Drawing.Font("Times New Roman", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel9.LocationFloat = New DevExpress.Utils.PointFloat(99.95823!, 200.3333!)
+        Me.XrLabel9.LocationFloat = New DevExpress.Utils.PointFloat(99.95821!, 200.3608!)
         Me.XrLabel9.Multiline = True
         Me.XrLabel9.Name = "XrLabel9"
         Me.XrLabel9.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel9.SizeF = New System.Drawing.SizeF(63.0!, 91.73602!)
+        Me.XrLabel9.SizeF = New System.Drawing.SizeF(62.99999!, 91.72212!)
         Me.XrLabel9.StylePriority.UseBackColor = False
         Me.XrLabel9.StylePriority.UseBorders = False
         Me.XrLabel9.StylePriority.UseFont = False
@@ -590,7 +630,7 @@ Partial Public Class KV2_TichKe_A3
         'XrLabel5
         '
         Me.XrLabel5.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel5.LocationFloat = New DevExpress.Utils.PointFloat(382.6667!, 122.4584!)
+        Me.XrLabel5.LocationFloat = New DevExpress.Utils.PointFloat(382.6667!, 128.4584!)
         Me.XrLabel5.Name = "XrLabel5"
         Me.XrLabel5.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel5.SizeF = New System.Drawing.SizeF(140.7917!, 23.00001!)
@@ -602,7 +642,7 @@ Partial Public Class KV2_TichKe_A3
         'XrLabel19
         '
         Me.XrLabel19.Font = New System.Drawing.Font("Times New Roman", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel19.LocationFloat = New DevExpress.Utils.PointFloat(309.375!, 99.4584!)
+        Me.XrLabel19.LocationFloat = New DevExpress.Utils.PointFloat(309.375!, 105.4584!)
         Me.XrLabel19.Name = "XrLabel19"
         Me.XrLabel19.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel19.SizeF = New System.Drawing.SizeF(45.2083!, 23.0!)
@@ -614,7 +654,7 @@ Partial Public Class KV2_TichKe_A3
         'XrLabel20
         '
         Me.XrLabel20.Font = New System.Drawing.Font("Times New Roman", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel20.LocationFloat = New DevExpress.Utils.PointFloat(396.0417!, 99.4584!)
+        Me.XrLabel20.LocationFloat = New DevExpress.Utils.PointFloat(396.0417!, 105.4584!)
         Me.XrLabel20.Name = "XrLabel20"
         Me.XrLabel20.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel20.SizeF = New System.Drawing.SizeF(45.2083!, 23.0!)
@@ -626,7 +666,7 @@ Partial Public Class KV2_TichKe_A3
         'XrLabel21
         '
         Me.XrLabel21.Font = New System.Drawing.Font("Times New Roman", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel21.LocationFloat = New DevExpress.Utils.PointFloat(485.25!, 99.4584!)
+        Me.XrLabel21.LocationFloat = New DevExpress.Utils.PointFloat(485.25!, 105.4584!)
         Me.XrLabel21.Name = "XrLabel21"
         Me.XrLabel21.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel21.SizeF = New System.Drawing.SizeF(45.2083!, 23.0!)
@@ -638,7 +678,7 @@ Partial Public Class KV2_TichKe_A3
         'XrLabel4
         '
         Me.XrLabel4.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel4.LocationFloat = New DevExpress.Utils.PointFloat(25.1667!, 123.4584!)
+        Me.XrLabel4.LocationFloat = New DevExpress.Utils.PointFloat(25.1667!, 129.4584!)
         Me.XrLabel4.Name = "XrLabel4"
         Me.XrLabel4.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel4.SizeF = New System.Drawing.SizeF(111.875!, 23.00002!)
@@ -651,7 +691,7 @@ Partial Public Class KV2_TichKe_A3
         '
         Me.XrLabel3.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "wwTrans.MaTichKe")})
         Me.XrLabel3.Font = New System.Drawing.Font("Times New Roman", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel3.LocationFloat = New DevExpress.Utils.PointFloat(717.0!, 14.0!)
+        Me.XrLabel3.LocationFloat = New DevExpress.Utils.PointFloat(717.0!, 10.0!)
         Me.XrLabel3.Name = "XrLabel3"
         Me.XrLabel3.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel3.SizeF = New System.Drawing.SizeF(89.58325!, 23.0!)
@@ -663,7 +703,7 @@ Partial Public Class KV2_TichKe_A3
         'XrLabel2
         '
         Me.XrLabel2.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel2.LocationFloat = New DevExpress.Utils.PointFloat(629.0834!, 14.0!)
+        Me.XrLabel2.LocationFloat = New DevExpress.Utils.PointFloat(629.0834!, 10.0!)
         Me.XrLabel2.Name = "XrLabel2"
         Me.XrLabel2.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel2.SizeF = New System.Drawing.SizeF(87.91663!, 23.0!)
@@ -675,10 +715,10 @@ Partial Public Class KV2_TichKe_A3
         'XrLabel1
         '
         Me.XrLabel1.Font = New System.Drawing.Font("Times New Roman", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel1.LocationFloat = New DevExpress.Utils.PointFloat(218.75!, 55.625!)
+        Me.XrLabel1.LocationFloat = New DevExpress.Utils.PointFloat(211.75!, 77.00001!)
         Me.XrLabel1.Name = "XrLabel1"
         Me.XrLabel1.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel1.SizeF = New System.Drawing.SizeF(433.7499!, 43.83334!)
+        Me.XrLabel1.SizeF = New System.Drawing.SizeF(424.2085!, 29.99998!)
         Me.XrLabel1.StylePriority.UseFont = False
         Me.XrLabel1.StylePriority.UseTextAlignment = False
         Me.XrLabel1.Text = "TÍCH KÊ XUẤT HÀNG ĐƯỜNG BỘ"
@@ -689,10 +729,10 @@ Partial Public Class KV2_TichKe_A3
         Me.XrLabel6.BackColor = System.Drawing.Color.Empty
         Me.XrLabel6.Borders = CType((DevExpress.XtraPrinting.BorderSide.Right Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
         Me.XrLabel6.Font = New System.Drawing.Font("Times New Roman", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel6.LocationFloat = New DevExpress.Utils.PointFloat(10.95823!, 200.3335!)
+        Me.XrLabel6.LocationFloat = New DevExpress.Utils.PointFloat(10.95823!, 200.3471!)
         Me.XrLabel6.Name = "XrLabel6"
         Me.XrLabel6.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel6.SizeF = New System.Drawing.SizeF(90.04173!, 91.73607!)
+        Me.XrLabel6.SizeF = New System.Drawing.SizeF(90.04173!, 91.72217!)
         Me.XrLabel6.StylePriority.UseBackColor = False
         Me.XrLabel6.StylePriority.UseBorders = False
         Me.XrLabel6.StylePriority.UseFont = False
@@ -842,10 +882,10 @@ Partial Public Class KV2_TichKe_A3
                     Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
         Me.XrLabel40.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "wwTrans.SoLuongDuXuat")})
         Me.XrLabel40.Font = New System.Drawing.Font("Times New Roman", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel40.LocationFloat = New DevExpress.Utils.PointFloat(461.5835!, 0.0!)
+        Me.XrLabel40.LocationFloat = New DevExpress.Utils.PointFloat(460.5836!, 0.0!)
         Me.XrLabel40.Name = "XrLabel40"
         Me.XrLabel40.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel40.SizeF = New System.Drawing.SizeF(52.49982!, 31.91668!)
+        Me.XrLabel40.SizeF = New System.Drawing.SizeF(53.49982!, 31.91671!)
         Me.XrLabel40.StylePriority.UseBorders = False
         Me.XrLabel40.StylePriority.UseFont = False
         Me.XrLabel40.StylePriority.UseTextAlignment = False
@@ -960,18 +1000,6 @@ Partial Public Class KV2_TichKe_A3
         Me.PageFooter.HeightF = 0.0!
         Me.PageFooter.Name = "PageFooter"
         '
-        'XrPictureBox1
-        '
-        Me.XrPictureBox1.Borders = DevExpress.XtraPrinting.BorderSide.None
-        Me.XrPictureBox1.BorderWidth = 1
-        Me.XrPictureBox1.Image = CType(resources.GetObject("XrPictureBox1.Image"), System.Drawing.Image)
-        Me.XrPictureBox1.LocationFloat = New DevExpress.Utils.PointFloat(18.16667!, 30.62499!)
-        Me.XrPictureBox1.Name = "XrPictureBox1"
-        Me.XrPictureBox1.SizeF = New System.Drawing.SizeF(193.5833!, 59.375!)
-        Me.XrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage
-        Me.XrPictureBox1.StylePriority.UseBorders = False
-        Me.XrPictureBox1.StylePriority.UseBorderWidth = False
-        '
         'KV2_TichKe_A3
         '
         Me.Bands.AddRange(New DevExpress.XtraReports.UI.Band() {Me.Detail, Me.TopMargin, Me.BottomMargin, Me.ReportHeader, Me.ReportFooter, Me.DetailReport, Me.PageFooter})
@@ -1060,4 +1088,6 @@ Partial Public Class KV2_TichKe_A3
     Friend WithEvents XrLabel57 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrLabel7 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrPictureBox1 As DevExpress.XtraReports.UI.XRPictureBox
+    Friend WithEvents XrBarCode1 As DevExpress.XtraReports.UI.XRBarCode
+    Friend WithEvents XrLabel71 As DevExpress.XtraReports.UI.XRLabel
 End Class

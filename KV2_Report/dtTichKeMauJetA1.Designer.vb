@@ -415,7 +415,7 @@ Partial Public Class dtTichKeMauJetA1
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")>  _
-        Public Overloads Function AddDataTable1Row(ByVal Client As String, ByVal SoTichKe As String, ByVal KhachHang As String, ByVal TenHangHoa As String, ByVal PhuongTien As String, ByVal NgayTichKe As String) As DataTable1Row
+        Public Overloads Function AddDataTable1Row(ByVal Client As String, ByVal SoTichKe As String, ByVal KhachHang As String, ByVal TenHangHoa As String, ByVal PhuongTien As String, ByVal NgayTichKe As Single) As DataTable1Row
             Dim rowDataTable1Row As DataTable1Row = CType(Me.NewRow,DataTable1Row)
             Dim columnValuesArray() As Object = New Object() {Client, SoTichKe, KhachHang, TenHangHoa, PhuongTien, NgayTichKe}
             rowDataTable1Row.ItemArray = columnValuesArray
@@ -461,7 +461,7 @@ Partial Public Class dtTichKeMauJetA1
             MyBase.Columns.Add(Me.columnTenHangHoa)
             Me.columnPhuongTien = New Global.System.Data.DataColumn("PhuongTien", GetType(String), Nothing, Global.System.Data.MappingType.Element)
             MyBase.Columns.Add(Me.columnPhuongTien)
-            Me.columnNgayTichKe = New Global.System.Data.DataColumn("NgayTichKe", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            Me.columnNgayTichKe = New Global.System.Data.DataColumn("NgayTichKe", GetType(Single), Nothing, Global.System.Data.MappingType.Element)
             MyBase.Columns.Add(Me.columnNgayTichKe)
         End Sub
         
@@ -684,10 +684,10 @@ Partial Public Class dtTichKeMauJetA1
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")>  _
-        Public Property NgayTichKe() As String
+        Public Property NgayTichKe() As Single
             Get
                 Try 
-                    Return CType(Me(Me.tableDataTable1.NgayTichKeColumn),String)
+                    Return CType(Me(Me.tableDataTable1.NgayTichKeColumn),Single)
                 Catch e As Global.System.InvalidCastException
                     Throw New Global.System.Data.StrongTypingException("The value for column 'NgayTichKe' in table 'DataTable1' is DBNull.", e)
                 End Try

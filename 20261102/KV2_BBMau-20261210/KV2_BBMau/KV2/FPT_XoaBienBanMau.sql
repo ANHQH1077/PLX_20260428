@@ -18,7 +18,7 @@ GO
 -- Create date: <Create Date,,>
 -- Description:	<Description,,>
 -- =============================================
-alter PROCEDURE FPT_XoaBienBanMau (@p_SoTichKe varchar(50), @p_NgayTichKe varchar(20), @p_SoBienBan varchar(20), @p_User varchar(200))	
+create PROCEDURE FPT_XoaBienBanMau (@p_SoTichKe varchar(50), @p_NgayTichKe varchar(20), @p_SoBienBan varchar(20), @p_User varchar(200))	
 AS
 BEGIN
 	

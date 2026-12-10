@@ -21,12 +21,11 @@ Partial Class FrmVehicleCerAdd
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.SoTichKe = New U_TextBox.U_TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.NgayXuat = New U_TextBox.U_DateEdit()
-        Me.U_ButtonCus2 = New U_TextBox.U_ButtonCus(Me.components)
+        Me.U_ButtonCus2 = New U_TextBox.U_ButtonCus()
         CType(Me.pv_LineRemove, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.pv_TableEdit, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.pv_GridViewEdit, System.ComponentModel.ISupportInitialize).BeginInit()

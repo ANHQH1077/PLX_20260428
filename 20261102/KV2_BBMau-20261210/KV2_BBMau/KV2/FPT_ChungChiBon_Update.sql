@@ -18,7 +18,7 @@ GO
 -- Create date: <Create Date,,>
 -- Description:	<Description,,>
 -- =============================================
-alter PROCEDURE FPT_ChungChiBon_Update  	
+create PROCEDURE FPT_ChungChiBon_Update  	
 AS
 BEGIN
 	declare @pSoLo nvarchar(100)

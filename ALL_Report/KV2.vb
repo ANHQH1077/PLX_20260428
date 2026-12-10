@@ -228,6 +228,7 @@ Module KV2
                 p_Rpt2540.Parameters.Item("p_Year").Value = CDate(i_dt_trans.Rows(0).Item("NgayXuat")).ToString("yyyy")
                 p_Rpt2540.Parameters.Item("p_CompanyName").Value = g_TenDonVi
 
+                p_Rpt2540.XrBarCode1.Text = i_dt_trans.Rows(0).Item("SoLenh").ToString()
                 'p_Rpt.Parameters.Item("p_Day").Visible = False
                 'p_Rpt.Parameters.Item("p_Year").Visible = False
                 'p_Rpt.Parameters.Item("p_Month").Visible = False
@@ -247,6 +248,7 @@ Module KV2
 
                 If i_Preview Then
                     If i_dt_trans.Rows(0).Item("Bo").ToString().Trim() = "X" Then
+
 
                         p_Rpt2540.PrinterName = g_DefaultPrint
                         p_Rpt2540.DataSource = i_dt_trans

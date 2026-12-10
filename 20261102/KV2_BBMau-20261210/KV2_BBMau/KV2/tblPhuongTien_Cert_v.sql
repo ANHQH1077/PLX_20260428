@@ -1,5 +1,5 @@
 
-create or alter view  tblPhuongTien_Cert_v as
+create  view  tblPhuongTien_Cert_v as
 SELECT [MaPhuongTien]
       ,[SoTichKe]
       ,convert(date,[NgayXuat]) as NgayXuat

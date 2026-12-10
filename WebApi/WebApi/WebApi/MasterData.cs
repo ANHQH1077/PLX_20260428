@@ -1,13 +1,15 @@
 ﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
+using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using static WebApi.Module;
-using System.Collections.Generic;
-using System.IO;
 namespace WebApi
 {
     public class MasterData
@@ -91,24 +93,23 @@ namespace WebApi
         }
 
 
-
-        public static Boolean  ConnectValid(string p_User,  string p_Pass, ref string  mess)
+        public static Boolean ConnectValid(string p_User, string p_Pass, ref string mess)
         {
             DataTable dt;
             //string p_User;
-           // string p_Pass;
+            // string p_Pass;
             string p_SQL = "";
             string p_Error = "";
             string strgettoken = "";
-            Boolean  p_Status = false;
+            Boolean p_Status = false;
             mess = "Lỗi xác thực";
             try
-            {              
-                              
-                p_Pass = WebApi.Module.mdlCryptor_Encrypt(p_User, p_Pass);
+            {
+
+               // p_Pass = WebApi.Module.mdlCryptor_Encrypt(p_User, p_Pass);
                 if (p_Pass != "" && p_User != "")
                 {
-                    p_SQL = "select 1 as nNumber from SYS_USER where isnull(PA_inf,'N') ='Y'  and upper(user_name)='" + p_User.ToUpper() + "' and ENCRYPTED_USER_PASSWORD ='" + p_Pass + "'";
+                    p_SQL = "select 1 as nNumber from  [Users]  where  upper(username) = '"+ p_User.ToUpper() + "' and userPassword ='" + p_Pass + "'";
                     dt = WebApi.Module.dtGetDataTable(p_SQL, ref p_Error);
                     if (dt != null && dt.Rows.Count > 0)
                     {
@@ -124,12 +125,52 @@ namespace WebApi
             }
             finally
             {
-               // strgettoken = JsonConvert.SerializeObject(responsedt);
+                // strgettoken = JsonConvert.SerializeObject(responsedt);
             }
 
             return p_Status;
 
         }
+
+
+        //public static Boolean  ConnectValid(string p_User,  string p_Pass, ref string  mess)
+        //{
+        //    DataTable dt;
+        //    //string p_User;
+        //   // string p_Pass;
+        //    string p_SQL = "";
+        //    string p_Error = "";
+        //    string strgettoken = "";
+        //    Boolean  p_Status = false;
+        //    mess = "Lỗi xác thực";
+        //    try
+        //    {              
+
+        //        p_Pass = WebApi.Module.mdlCryptor_Encrypt(p_User, p_Pass);
+        //        if (p_Pass != "" && p_User != "")
+        //        {
+        //            p_SQL = "select 1 as nNumber from SYS_USER where isnull(PA_inf,'N') ='Y'  and upper(user_name)='" + p_User.ToUpper() + "' and ENCRYPTED_USER_PASSWORD ='" + p_Pass + "'";
+        //            dt = WebApi.Module.dtGetDataTable(p_SQL, ref p_Error);
+        //            if (dt != null && dt.Rows.Count > 0)
+        //            {
+        //                p_Status = true;
+        //                mess = "";
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        p_Status = false;
+        //        mess = ex.Message;
+        //    }
+        //    finally
+        //    {
+        //       // strgettoken = JsonConvert.SerializeObject(responsedt);
+        //    }
+
+        //    return p_Status;
+
+        //}
 
 
 
@@ -162,9 +203,10 @@ namespace WebApi
             string sql="";
             string p_Error="";
             DataTable dt;
-            sql = "exec  API_PADataSharing_v8_2 '"+ ngaythang + "','" + user + "'";
+            sql = "exec  HTTG_API_PADataSharing '" + ngaythang + "','" + user + "'";
 
             dt = WebApi.Module.dtGetDataTable(sql, ref p_Error);
+           
             if (dt != null && dt.Rows.Count > 0)
             {
                 foreach (DataRow row in dt.Rows)
@@ -179,8 +221,8 @@ namespace WebApi
                             && val is string jsonStr
                             && !string.IsNullOrWhiteSpace(jsonStr))
                         {
-                            // Dùng JToken.Parse của Newtonsoft.Json để giữ nguyên cấu trúc JSON lồng nhau
-                            item[col.ColumnName] = Newtonsoft.Json.Linq.JToken.Parse(jsonStr);
+                            // Dùng JRaw để nhúng nguyên chuỗi JSON mà không parse làm mất số 0 sau dấu chấm
+                            item[col.ColumnName] = new Newtonsoft.Json.Linq.JRaw(jsonStr.Trim());
                         }
                         else
                         {
@@ -192,7 +234,6 @@ namespace WebApi
                 }
                 return Newtonsoft.Json.JsonConvert.SerializeObject(list, Newtonsoft.Json.Formatting.Indented);
             }
-
             TransferResponse responsedt = new TransferResponse();
             responsedt.Status = 400;
             responsedt.Error = "Dữ liệu không có";
@@ -200,5 +241,9 @@ namespace WebApi
            
         }
 
+
     }
-}
+
+
+
+    }

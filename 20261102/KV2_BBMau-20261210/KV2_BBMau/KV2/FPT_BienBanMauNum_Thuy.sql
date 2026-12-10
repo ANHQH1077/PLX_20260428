@@ -1,7 +1,7 @@
 
 
 
-alter PROCEDURE [dbo].[FPT_BienBanMauNum_Thuy]	(@p_Client varchar(5),@p_User varchar(100))
+create PROCEDURE [dbo].[FPT_BienBanMauNum_Thuy]	(@p_Client varchar(5),@p_User varchar(100))
 	
 AS
 BEGIN

@@ -1,7 +1,7 @@
 
 
 
-alter procedure ThongTinBienBanMau (@p_LoaiVC varchar(20), @p_SoTichKe varchar(50), @p_NgayTichKe varchar(50) ) as
+create procedure ThongTinBienBanMau (@p_LoaiVC varchar(20), @p_SoTichKe varchar(50), @p_NgayTichKe varchar(50) ) as
 begin
 	if @p_LoaiVC ='BO'
 		begin

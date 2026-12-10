@@ -1,5 +1,3 @@
-drop view tblBienBanMau_V
-
 
 
 create view tblBienBanMau_V as
@@ -20,7 +18,7 @@ SELECT
       ,[BeXuat]
       ,[CrDate]
       ,[CrUser]
-      ,[LoaiVC], 'N' as CHECKUPD
+      ,[LoaiVC],a.Client, 'N' as CHECKUPD
   FROM [dbo].[tblBienBanMau] a 
 
 

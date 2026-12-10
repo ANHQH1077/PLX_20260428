@@ -569,6 +569,7 @@
     <EmbeddedResource Include="KV2_TichKe_A3.resx">
       <DependentUpon>KV2_TichKe_A3.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="My Project\licenses.licx" />
     <EmbeddedResource Include="RptTTBX.resx">
       <DependentUpon>RptTTBX.vb</DependentUpon>
     </EmbeddedResource>

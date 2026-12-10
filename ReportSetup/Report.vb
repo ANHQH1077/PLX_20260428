@@ -322,11 +322,16 @@
                     End If
                     Exit Sub
                 Case "2510"
-                    Dim p_2510 As New K3610.Class1(g_Config_XMLDatatable, _
+                    Dim p_2510 As New K2510.Class1(g_Config_XMLDatatable, _
                                                               g_Company_Code, _
                                                               g_WareHouse, g_Services, "", "", "", g_Company_Host, _
                                                               g_Company_DBName, g_UserName, g_LicenceHost, g_DBUser, _
                                                               g_DBPass, g_CompanyAPI)
+                    'Dim p_2510 As New K3610.Class1(g_Config_XMLDatatable, _
+                    '                                          g_Company_Code, _
+                    '                                          g_WareHouse, g_Services, "", "", "", g_Company_Host, _
+                    '                                          g_Company_DBName, g_UserName, g_LicenceHost, g_DBUser, _
+                    '                                          g_DBPass, g_CompanyAPI)
                     If p_2510.InTichKe(p_ErrNumber, p_ErrMessage, l_dt_trans, p_Preview, p_SoLenh, _
                                             False, "") = False Then
                         ShowMessageBox(p_ErrNumber, p_ErrMessage)

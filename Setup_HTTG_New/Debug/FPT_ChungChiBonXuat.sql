@@ -38,7 +38,7 @@ begin
 				  ,[FormRequestDate]
 				  ,[MaHangHoa]
 				  ,[TenHangHoa]
-				  ,[SoBon]
+				  ,(select top 1 Name_nd from tblTank where (Map_Sap = a.[SoBon] or Name_nd =[SoBon] ) ) as [SoBon]
 				  ,[NiemGiao]
 				  ,[titrongtren]
 				  ,[titronggiua]
@@ -55,7 +55,7 @@ begin
 				  ,[BatchNum] as BatNum
 				  ,[SDA_Amount],
 				  getdate() as NgayGio
-			  FROM [dbo].[tblTank_Cert]
+			  FROM [dbo].[tblTank_Cert] a
 			  where SoBon = @p_BonXuat  and FormRequestCode = case when isnull(@p_FormRequestCode,'') ='' then FormRequestCode else @p_FormRequestCode end
 
 	

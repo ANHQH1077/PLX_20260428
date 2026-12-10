@@ -1,7 +1,7 @@
 
 
 
-alter PROCEDURE [dbo].[FPT_GetVehicleCertNum]	(@p_User varchar(100))
+create PROCEDURE [dbo].[FPT_GetVehicleCertNum]	(@p_User varchar(100))
 	
 AS
 BEGIN

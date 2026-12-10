@@ -304,17 +304,16 @@ Partial Public Class KV2_TankCert
         '
         'XrLabel73
         '
-        Me.XrLabel73.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DataTable1.ThoiGianOnDinh", "{0:#}")})
         Me.XrLabel73.Font = New System.Drawing.Font("Times New Roman", 12.0!)
         Me.XrLabel73.LocationFloat = New DevExpress.Utils.PointFloat(228.5829!, 579.1249!)
         Me.XrLabel73.Multiline = True
         Me.XrLabel73.Name = "XrLabel73"
         Me.XrLabel73.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel73.SizeF = New System.Drawing.SizeF(138.7915!, 23.66669!)
+        Me.XrLabel73.SizeF = New System.Drawing.SizeF(27.0!, 23.66675!)
         Me.XrLabel73.StylePriority.UseFont = False
         Me.XrLabel73.StylePriority.UseTextAlignment = False
-        Me.XrLabel73.Text = "XrLabel73"
-        Me.XrLabel73.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft
+        Me.XrLabel73.Text = "25"
+        Me.XrLabel73.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight
         '
         'XrLabel72
         '
@@ -529,15 +528,16 @@ Partial Public Class KV2_TankCert
         '
         Me.XrLabel59.Borders = DevExpress.XtraPrinting.BorderSide.Right
         Me.XrLabel59.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel59.LocationFloat = New DevExpress.Utils.PointFloat(228.8331!, 579.1249!)
+        Me.XrLabel59.LocationFloat = New DevExpress.Utils.PointFloat(258.5002!, 579.1249!)
         Me.XrLabel59.Multiline = True
         Me.XrLabel59.Name = "XrLabel59"
         Me.XrLabel59.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel59.SizeF = New System.Drawing.SizeF(565.1671!, 23.66669!)
+        Me.XrLabel59.SizeF = New System.Drawing.SizeF(535.5001!, 23.66675!)
         Me.XrLabel59.StylePriority.UseBorders = False
         Me.XrLabel59.StylePriority.UseFont = False
         Me.XrLabel59.StylePriority.UseTextAlignment = False
-        Me.XrLabel59.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
+        Me.XrLabel59.Text = "Giờ"
+        Me.XrLabel59.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft
         '
         'XrLabel57
         '

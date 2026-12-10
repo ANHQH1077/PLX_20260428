@@ -26,8 +26,10 @@ begin
 	declare @p_SoLenh nvarchar(20)
 	--declare @p_TenHangHoa nvarchar(500)
 	--select top 1 @p_TenHangHoa= tenhanghoa from tblHangHoa where mahanghoa  ='0101002'
+	--	select convert(varchar(20),getdate(),105)
+	declare @p_NgayTK date
 
-	select top 1 @p_SoLenh = solenh from tblTichke where NgayTichKe = @p_NgayThang  and SoTichKe = @p_SoTichKe 
+	select top 1 @p_NgayTK =Ngaytichke, @p_SoLenh = solenh from tblTichke where NgayTichKe = @p_NgayThang  and SoTichKe = @p_SoTichKe 
 
 	select KhachHang,
 			TenHangHoa,
@@ -40,7 +42,7 @@ begin
 			a.Client ,
 			@p_SoTichKe   as SoTichKe,
 			a.MaPhuongTien as PhuongTien,
-			@p_NgayThang as NgayTichKe, b.MaHangHoa
+		    convert(varchar(20),@p_NgayTK,105) as NgayTichKe, b.MaHangHoa
 			  FROM [dbo].FPT_tblLenhXuatE5_V a , FPT_tblLenhXuat_HangHoaE5_V b
 			  where  a.SoTichKe  = @p_SoTichKe and a.SoLenh = b.SoLenh
 				and convert(date, a.NgayTichKe)  = @p_NgayThang

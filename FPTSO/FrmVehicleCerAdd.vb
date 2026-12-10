@@ -53,6 +53,7 @@
         Dim p_Value As String = ""
         Dim p_MaphuongTien As String = ""
         Dim p_Date As String = ""
+        Dim p_Datetime As DateTimeOffset
         Dim p_SQL As String = ""
         Dim p_SoTichKe = ""
         Dim p_int As Integer
@@ -66,11 +67,14 @@
             p_Date = CDate(Me.NgayXuat.EditValue).ToString("yyyy-MM-dd")
         End If
         If p_SoTichKe <> "" And p_Date <> "" Then
-            p_SQL = "select MaPhuongTien from tbllenhxuate5 a where exists (select 1 from tbltichke b where a.SoLenh =b.SoLenh  and b.SoTichKe = '" & p_SoTichKe & "' and b.NgayTichKe = '" & p_Date & "')"
+            p_SQL = "select MaPhuongTien , (select max(Thoigiancuoi)   from FPT_tblLenhXuatChiTietE5_V  where solenh = a.SoLenh ) as Thoigiandau " & _
+                    " from tbllenhxuate5 a where exists (select 1 from tbltichke b where a.SoLenh =b.SoLenh  and b.SoTichKe = '" & p_SoTichKe & "' and b.NgayTichKe = '" & p_Date & "')"
             p_Table = GetDataTable(p_SQL, p_SQL)
             If Not p_Table Is Nothing Then
                 If p_Table.Rows.Count > 0 Then
                     p_MaphuongTien = p_Table.Rows(0).Item("MaPhuongTien").ToString.Trim
+                    p_Datetime = DateTimeOffset.Parse(p_Table.Rows(0).Item("Thoigiandau"))
+                    p_Date = DateTimeOffset.Parse(p_Table.Rows(0).Item("Thoigiandau")).ToString("yyyy-MM-ddTHH:mm:ss.fffzzz")
                 End If
             End If
             If p_MaphuongTien <> "" Then
