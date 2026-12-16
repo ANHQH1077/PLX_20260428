@@ -24,7 +24,7 @@
       "dotnetRunMessages": true,
       "launchBrowser": true,
       // "launchUrl": "swagger", https://test.petrolimexsg.com.vn
-      "applicationUrl": "https://localhost:55232;http://localhost:35232",
+      "applicationUrl": "https://localhost:55232/;http://localhost:35232",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
