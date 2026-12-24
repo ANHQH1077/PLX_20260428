@@ -22,6 +22,7 @@ Partial Class FrmBienBanMau_Add
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
         Me.TrueDBGrid2 = New U_TextBox.TrueDBGrid()
         Me.GridView2 = New U_TextBox.GridView()
         Me.ID = New U_TextBox.GridColumn()
@@ -41,7 +42,7 @@ Partial Class FrmBienBanMau_Add
         Me.LoaiVC = New U_TextBox.GridColumn()
         Me.Client = New U_TextBox.GridColumn()
         Me.CHECKUPD = New U_TextBox.GridColumn()
-        Me.U_ButtonCus2 = New U_TextBox.U_ButtonCus()
+        Me.U_ButtonCus2 = New U_TextBox.U_ButtonCus(Me.components)
         Me.SoTichKe0 = New U_TextBox.U_TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.TuNgay = New U_TextBox.U_DateEdit()

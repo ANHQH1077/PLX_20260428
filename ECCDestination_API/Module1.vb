@@ -65,6 +65,8 @@ Module Module1
 
                     Dim p_String = Convert.ToBase64String(System.Text.Encoding.ASCII.GetBytes(p_UserAPI & ":" & p_PassAPI))    'UExYX0xJTVM6UExYX0xJTVNAITIz
 
+                    System.Net.ServicePointManager.SecurityProtocol = CType(3072 Or 768 Or 192, System.Net.SecurityProtocolType)
+
 
                     Using client = New HttpClient()
                         Using p_requestMsg = New HttpRequestMessage With {

@@ -60,7 +60,9 @@
         Dim p_DataTable As DataTable
         Dim p_Table As DataTable
         Dim p_Check As Boolean = False
-        Dim Next_NgayThang As String
+        Dim Next_NgayThang As String = ""
+        Dim p_NextDate As String = ""
+        Dim p_NgayXuat As String = ""
         If Not Me.SoTichKe.EditValue Is Nothing Then
             p_SoTichKe = Me.SoTichKe.EditValue.ToString.Trim
         End If
@@ -68,7 +70,7 @@
             p_Date = CDate(Me.NgayXuat.EditValue).ToString("yyyy-MM-dd")
         End If
         If p_SoTichKe <> "" And p_Date <> "" Then
-            p_SQL = "select MaPhuongTien , (select max(Thoigiancuoi)   from FPT_tblLenhXuatChiTietE5_V  where solenh = a.SoLenh ) as Thoigiandau " & _
+            p_SQL = "select NgayXuat, MaPhuongTien , (select max(Thoigiancuoi)   from FPT_tblLenhXuatChiTietE5_V  where solenh = a.SoLenh ) as Thoigiandau " & _
                     " from tbllenhxuate5 a where exists (select 1 from tbltichke b where a.SoLenh =b.SoLenh  and b.SoTichKe = '" & p_SoTichKe & "' and b.NgayTichKe = '" & p_Date & "')"
             p_Table = GetDataTable(p_SQL, p_SQL)
             If Not p_Table Is Nothing Then
@@ -77,6 +79,7 @@
                     p_Datetime = DateTimeOffset.Parse(p_Table.Rows(0).Item("Thoigiandau"))
                     p_Date = DateTimeOffset.Parse(p_Table.Rows(0).Item("Thoigiandau")).ToString("yyyy-MM-ddTHH:mm:ss.fffzzz")
                     Next_NgayThang = DateAdd(DateInterval.Day, 1, p_Datetime.Date).ToString("yyyy-MM-dd") & "T00:00:30"
+                    p_NgayXuat = CDate(p_Table.Rows(0).Item("NgayXuat")).ToString("yyyy-MM-dd")
                 End If
             End If
             If p_MaphuongTien <> "" Then
@@ -93,7 +96,7 @@
                 End If
 
 
-                p_DataTable = cl_SOAP_API.GetValueFromVehicle(p_MaphuongTien, p_Date, p_SoTichKe, Next_NgayThang)
+                p_DataTable = cl_SOAP_API.GetValueFromVehicle(p_MaphuongTien, p_Date, p_SoTichKe, Next_NgayThang, p_NgayXuat)
                 If Not p_DataTable Is Nothing Then
                     For p_int = 0 To p_DataTable.Rows.Count - 1
 

@@ -83,7 +83,7 @@ Public Class CL_SOAP_API
 
 
 
-    Public Function GetValueFromVehicle(ByVal MaPhuongTien As String, ByVal NgayThang As String, ByVal p_SotichKe As String, ByVal Next_NgayThang As String) As DataTable
+    Public Function GetValueFromVehicle(ByVal MaPhuongTien As String, ByVal NgayThang As String, ByVal p_SotichKe As String, ByVal Next_NgayThang As String, ByVal p_NgayXuat As String) As DataTable
 
         Dim p_EndPointAddress As String = g_LinkServiceLMS
         Dim remoteAddress = New EndpointAddress(New Uri(p_EndPointAddress))
@@ -112,6 +112,8 @@ Public Class CL_SOAP_API
         End If
 
         p_Binding.SendTimeout = New TimeSpan(0, 0, 0, 0, p_TimeOut)
+        'System.Net.ServicePointManager.SecurityProtocol = CType(3072 Or 768 Or 192, System.Net.SecurityProtocolType)
+
 
         Try
             p_Client = New LMS_SOAP.LMSAPISoapClient(p_Binding, remoteAddress)
@@ -121,16 +123,21 @@ Public Class CL_SOAP_API
                 Return Nothing
             End If
 
-            If p_Table.Rows.Count = 0 Then
-                p_Table = p_Client.GetValueFromVehicle(MaPhuongTien, Next_NgayThang, g_UserNameLMS_Cert, g_PassLMS_Cert)   'DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fff")
-                If p_Table Is Nothing Then
-                    MsgBox(MaPhuongTien + "-GetValueFromVehicle: Lỗi API LMS", MsgBoxStyle.OkOnly, "Error")
-                    Return Nothing
-                End If
-            End If
+
             p_RowArr = p_Table.Select("FormRequestDate>='" & p_Date.ToString("yyyy/MM/dd HH:mm:ss") & "'", "FormRequestDate")
             ' For p_int = 0 To p_Table.Rows.Count - 1
             If Not p_RowArr Is Nothing Then
+
+                If p_RowArr.Length = 0 Then
+                    p_Table = p_Client.GetValueFromVehicle(MaPhuongTien, Next_NgayThang, g_UserNameLMS_Cert, g_PassLMS_Cert)   'DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fff")
+                    If p_Table Is Nothing Then
+                        MsgBox(MaPhuongTien + "-GetValueFromVehicle: Lỗi API LMS", MsgBoxStyle.OkOnly, "Error")
+                        Return Nothing
+                    End If
+                    p_RowArr = p_Table.Select("FormRequestDate>='" & p_Date.ToString("yyyy/MM/dd HH:mm:ss") & "'", "FormRequestDate")
+                End If
+
+
                 If p_RowArr.Length > 0 Then
                     p_Rows = p_RowArr(0)
                     p_SQL = "exec  dbo.[FPT_GetVehicleCertNum]  '" & g_User & "'"
@@ -143,7 +150,7 @@ Public Class CL_SOAP_API
 
 
                     p_SQL = "MERGE tblPhuongTien_Cert AS tgt " & _
-                               " USING (SELECT  '" & p_CertNo & "' as CertNo, '" & MaPhuongTien.ToString.Trim & "' as MaPhuongTien,'" & p_SotichKe.ToString.Trim & "' as SoTichKe,'" & NgayThang & "' as [NgayXuat],'" & p_Rows.Item("FormRequestCode").ToString.Trim & "' as [FormRequestCode] " & _
+                               " USING (SELECT  '" & p_CertNo & "' as CertNo, '" & MaPhuongTien.ToString.Trim & "' as MaPhuongTien,'" & p_SotichKe.ToString.Trim & "' as SoTichKe,'" & p_NgayXuat & "' as [NgayXuat],'" & p_Rows.Item("FormRequestCode").ToString.Trim & "' as [FormRequestCode] " & _
                                        ",'" & p_Rows.Item("TiTrong").ToString.Trim & "' as [TiTrong],'" & p_Rows.Item("DoDanDien").ToString.Trim & "' as [DoDanDien] ,'" & p_Rows.Item("NhietDo").ToString.Trim & "' as [NhietDo],'" & p_Rows.Item("MauSacSayBolt").ToString.Trim & "' as [MauSacSayBolt]," & _
                                        " N'" & p_Rows.Item("KiemTraBeNgoai").ToString.Trim & "' as [KiemTraBenNgoai],'" & p_Rows.Item("KhoXuat").ToString.Trim & "' as [KhoXuat],'" & p_Rows.Item("FormRequestDate").ToString.Trim & "' as [FormRequestDate] " & _
                                        ",'" & p_Rows.Item("MaHangHoa").ToString.Trim & "' as [MaHangHoa],'" & p_Rows.Item("SoBon").ToString.Trim & "' as [SoBon],'" & p_Rows.Item("NiemGiao").ToString.Trim & "' as [NiemGiao],'" & p_Rows.Item("IsTankSplit").ToString.Trim & "' as [IsTankSplit]," & _
