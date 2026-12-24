@@ -212,7 +212,7 @@ Partial Public Class rptBaoCaoBienBanMauBo
         'XrLabel1
         '
         Me.XrLabel1.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel1.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 0.0!)
+        Me.XrLabel1.LocationFloat = New DevExpress.Utils.PointFloat(4.0!, 0.0!)
         Me.XrLabel1.Name = "XrLabel1"
         Me.XrLabel1.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel1.SizeF = New System.Drawing.SizeF(349.3749!, 32.375!)
@@ -224,7 +224,7 @@ Partial Public Class rptBaoCaoBienBanMauBo
         'XrLabel2
         '
         Me.XrLabel2.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel2.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 25.0!)
+        Me.XrLabel2.LocationFloat = New DevExpress.Utils.PointFloat(4.0!, 25.0!)
         Me.XrLabel2.Name = "XrLabel2"
         Me.XrLabel2.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel2.SizeF = New System.Drawing.SizeF(349.3749!, 21.95834!)
@@ -490,7 +490,7 @@ Partial Public Class rptBaoCaoBienBanMauBo
         Me.Bands.AddRange(New DevExpress.XtraReports.UI.Band() {Me.Detail, Me.TopMargin, Me.BottomMargin, Me.ReportHeader, Me.DetailReport})
         Me.DataMember = "DataTable1"
         Me.DataSource = Me.DtBienBanMau1
-        Me.Margins = New System.Drawing.Printing.Margins(14, 12, 27, 6)
+        Me.Margins = New System.Drawing.Printing.Margins(18, 12, 27, 6)
         Me.PageHeight = 1169
         Me.PageWidth = 827
         Me.PaperKind = System.Drawing.Printing.PaperKind.A4

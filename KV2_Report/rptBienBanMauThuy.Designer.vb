@@ -19,7 +19,6 @@ Partial Public Class rptBienBanMauThuy
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(rptBienBanMauThuy))
         Me.Detail = New DevExpress.XtraReports.UI.DetailBand()
         Me.TopMargin = New DevExpress.XtraReports.UI.TopMarginBand()
         Me.BottomMargin = New DevExpress.XtraReports.UI.BottomMarginBand()
@@ -33,7 +32,6 @@ Partial Public Class rptBienBanMauThuy
         Me.XrLine1 = New DevExpress.XtraReports.UI.XRLine()
         Me.GroupHeader1 = New DevExpress.XtraReports.UI.GroupHeaderBand()
         Me.XrLabel21 = New DevExpress.XtraReports.UI.XRLabel()
-        Me.XrLabel20 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel19 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel18 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel49 = New DevExpress.XtraReports.UI.XRLabel()
@@ -52,9 +50,6 @@ Partial Public Class rptBienBanMauThuy
         Me.XrLabel36 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel35 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel34 = New DevExpress.XtraReports.UI.XRLabel()
-        Me.XrLabel33 = New DevExpress.XtraReports.UI.XRLabel()
-        Me.XrLabel32 = New DevExpress.XtraReports.UI.XRLabel()
-        Me.XrLabel31 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel17 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel16 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel14 = New DevExpress.XtraReports.UI.XRLabel()
@@ -69,6 +64,17 @@ Partial Public Class rptBienBanMauThuy
         Me.XrLabel5 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel15 = New DevExpress.XtraReports.UI.XRLabel()
         Me.GroupHeader2 = New DevExpress.XtraReports.UI.GroupHeaderBand()
+        Me.XrLabel22 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel23 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel24 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel25 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel26 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel27 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel28 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel29 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel31 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel32 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel33 = New DevExpress.XtraReports.UI.XRLabel()
         CType(Me.DtBienBanMau1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         '
@@ -88,7 +94,7 @@ Partial Public Class rptBienBanMauThuy
         '
         'BottomMargin
         '
-        Me.BottomMargin.HeightF = 18.54165!
+        Me.BottomMargin.HeightF = 19.0!
         Me.BottomMargin.Name = "BottomMargin"
         Me.BottomMargin.Padding = New DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100.0!)
         Me.BottomMargin.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft
@@ -165,7 +171,7 @@ Partial Public Class rptBienBanMauThuy
         '
         Me.XrLine1.BorderDashStyle = DevExpress.XtraPrinting.BorderDashStyle.Dot
         Me.XrLine1.LineStyle = System.Drawing.Drawing2D.DashStyle.Dash
-        Me.XrLine1.LocationFloat = New DevExpress.Utils.PointFloat(476.4169!, 62.5!)
+        Me.XrLine1.LocationFloat = New DevExpress.Utils.PointFloat(476.4169!, 54.5!)
         Me.XrLine1.Name = "XrLine1"
         Me.XrLine1.SizeF = New System.Drawing.SizeF(208.5832!, 10.5!)
         Me.XrLine1.StylePriority.UseBorderDashStyle = False
@@ -173,7 +179,7 @@ Partial Public Class rptBienBanMauThuy
         '
         'GroupHeader1
         '
-        Me.GroupHeader1.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel21, Me.XrLabel20, Me.XrLabel19, Me.XrLabel18, Me.XrLabel49, Me.XrLabel30, Me.XrLabel48, Me.XrLabel47, Me.XrLabel46, Me.XrLabel44, Me.XrLabel43, Me.XrLabel42, Me.XrLabel41, Me.XrLabel40, Me.XrLabel39, Me.XrLabel38, Me.XrLabel37, Me.XrLabel36, Me.XrLabel35, Me.XrLabel34, Me.XrLabel33, Me.XrLabel32, Me.XrLabel31, Me.XrLabel17, Me.XrLabel16, Me.XrLabel14, Me.XrLabel13, Me.XrLabel12, Me.XrLabel11, Me.XrLabel10, Me.XrLabel9, Me.XrLabel8, Me.XrLabel7, Me.XrLabel6, Me.XrLabel5, Me.XrLabel15, Me.XrLabel1, Me.XrLabel2, Me.XrLine2, Me.XrLabel3, Me.XrLabel4, Me.XrLine1})
+        Me.GroupHeader1.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel33, Me.XrLabel32, Me.XrLabel31, Me.XrLabel29, Me.XrLabel28, Me.XrLabel27, Me.XrLabel26, Me.XrLabel25, Me.XrLabel24, Me.XrLabel23, Me.XrLabel22, Me.XrLabel21, Me.XrLabel19, Me.XrLabel18, Me.XrLabel49, Me.XrLabel30, Me.XrLabel48, Me.XrLabel47, Me.XrLabel46, Me.XrLabel44, Me.XrLabel43, Me.XrLabel42, Me.XrLabel41, Me.XrLabel40, Me.XrLabel39, Me.XrLabel38, Me.XrLabel37, Me.XrLabel36, Me.XrLabel35, Me.XrLabel34, Me.XrLabel17, Me.XrLabel16, Me.XrLabel14, Me.XrLabel13, Me.XrLabel12, Me.XrLabel11, Me.XrLabel10, Me.XrLabel9, Me.XrLabel8, Me.XrLabel7, Me.XrLabel6, Me.XrLabel5, Me.XrLabel15, Me.XrLabel1, Me.XrLabel2, Me.XrLine2, Me.XrLabel3, Me.XrLabel4, Me.XrLine1})
         Me.GroupHeader1.GroupFields.AddRange(New DevExpress.XtraReports.UI.GroupField() {New DevExpress.XtraReports.UI.GroupField("MaPhuongTien", DevExpress.XtraReports.UI.XRColumnSortOrder.Ascending)})
         Me.GroupHeader1.HeightF = 1018.75!
         Me.GroupHeader1.Name = "GroupHeader1"
@@ -183,7 +189,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel21
         '
         Me.XrLabel21.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Italic)
-        Me.XrLabel21.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 797.0417!)
+        Me.XrLabel21.LocationFloat = New DevExpress.Utils.PointFloat(0.7920265!, 841.0733!)
         Me.XrLabel21.Name = "XrLabel21"
         Me.XrLabel21.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel21.SizeF = New System.Drawing.SizeF(330.4582!, 19.875!)
@@ -192,28 +198,15 @@ Partial Public Class rptBienBanMauThuy
         Me.XrLabel21.Text = "(ký và ghi họ, tên)"
         Me.XrLabel21.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter
         '
-        'XrLabel20
-        '
-        Me.XrLabel20.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel20.LocationFloat = New DevExpress.Utils.PointFloat(21.62457!, 650.4169!)
-        Me.XrLabel20.Multiline = True
-        Me.XrLabel20.Name = "XrLabel20"
-        Me.XrLabel20.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel20.SizeF = New System.Drawing.SizeF(735.1669!, 111.3331!)
-        Me.XrLabel20.StylePriority.UseFont = False
-        Me.XrLabel20.StylePriority.UseTextAlignment = False
-        Me.XrLabel20.Text = resources.GetString("XrLabel20.Text")
-        Me.XrLabel20.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
-        '
         'XrLabel19
         '
         Me.XrLabel19.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrLabel19.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DataTable1.SoNiemHNTT")})
         Me.XrLabel19.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel19.LocationFloat = New DevExpress.Utils.PointFloat(295.9582!, 345.5419!)
+        Me.XrLabel19.LocationFloat = New DevExpress.Utils.PointFloat(295.9582!, 326.5419!)
         Me.XrLabel19.Name = "XrLabel19"
         Me.XrLabel19.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel19.SizeF = New System.Drawing.SizeF(460.8331!, 30.29169!)
+        Me.XrLabel19.SizeF = New System.Drawing.SizeF(479.8332!, 30.29169!)
         Me.XrLabel19.StylePriority.UseBorders = False
         Me.XrLabel19.StylePriority.UseFont = False
         Me.XrLabel19.StylePriority.UseTextAlignment = False
@@ -224,10 +217,10 @@ Partial Public Class rptBienBanMauThuy
         '
         Me.XrLabel18.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrLabel18.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel18.LocationFloat = New DevExpress.Utils.PointFloat(0.00003973643!, 345.5419!)
+        Me.XrLabel18.LocationFloat = New DevExpress.Utils.PointFloat(20.83315!, 326.5419!)
         Me.XrLabel18.Name = "XrLabel18"
         Me.XrLabel18.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel18.SizeF = New System.Drawing.SizeF(295.9582!, 30.29169!)
+        Me.XrLabel18.SizeF = New System.Drawing.SizeF(275.1251!, 30.29169!)
         Me.XrLabel18.StylePriority.UseBorders = False
         Me.XrLabel18.StylePriority.UseFont = False
         Me.XrLabel18.StylePriority.UseTextAlignment = False
@@ -237,7 +230,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel49
         '
         Me.XrLabel49.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Italic)
-        Me.XrLabel49.LocationFloat = New DevExpress.Utils.PointFloat(435.542!, 797.0417!)
+        Me.XrLabel49.LocationFloat = New DevExpress.Utils.PointFloat(435.5425!, 841.0733!)
         Me.XrLabel49.Name = "XrLabel49"
         Me.XrLabel49.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel49.SizeF = New System.Drawing.SizeF(321.2491!, 19.875!)
@@ -249,7 +242,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel30
         '
         Me.XrLabel30.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Italic)
-        Me.XrLabel30.LocationFloat = New DevExpress.Utils.PointFloat(215.6665!, 954.3334!)
+        Me.XrLabel30.LocationFloat = New DevExpress.Utils.PointFloat(215.6665!, 983.3334!)
         Me.XrLabel30.Name = "XrLabel30"
         Me.XrLabel30.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel30.SizeF = New System.Drawing.SizeF(330.4582!, 19.875!)
@@ -261,7 +254,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel48
         '
         Me.XrLabel48.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel48.LocationFloat = New DevExpress.Utils.PointFloat(215.6665!, 924.0417!)
+        Me.XrLabel48.LocationFloat = New DevExpress.Utils.PointFloat(215.6665!, 953.0417!)
         Me.XrLabel48.Name = "XrLabel48"
         Me.XrLabel48.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel48.SizeF = New System.Drawing.SizeF(330.4582!, 30.29169!)
@@ -273,7 +266,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel47
         '
         Me.XrLabel47.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel47.LocationFloat = New DevExpress.Utils.PointFloat(435.5419!, 766.75!)
+        Me.XrLabel47.LocationFloat = New DevExpress.Utils.PointFloat(435.5425!, 810.7816!)
         Me.XrLabel47.Name = "XrLabel47"
         Me.XrLabel47.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel47.SizeF = New System.Drawing.SizeF(321.2491!, 30.29169!)
@@ -285,7 +278,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel46
         '
         Me.XrLabel46.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel46.LocationFloat = New DevExpress.Utils.PointFloat(0.00002384186!, 766.75!)
+        Me.XrLabel46.LocationFloat = New DevExpress.Utils.PointFloat(0.7920265!, 810.7816!)
         Me.XrLabel46.Name = "XrLabel46"
         Me.XrLabel46.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel46.SizeF = New System.Drawing.SizeF(330.4582!, 30.29169!)
@@ -297,7 +290,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel44
         '
         Me.XrLabel44.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel44.LocationFloat = New DevExpress.Utils.PointFloat(0.7912!, 629.1253!)
+        Me.XrLabel44.LocationFloat = New DevExpress.Utils.PointFloat(0.7914543!, 645.0399!)
         Me.XrLabel44.Name = "XrLabel44"
         Me.XrLabel44.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel44.SizeF = New System.Drawing.SizeF(756.0002!, 26.29163!)
@@ -310,11 +303,11 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel43
         '
         Me.XrLabel43.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel43.LocationFloat = New DevExpress.Utils.PointFloat(21.62457!, 603.0003!)
+        Me.XrLabel43.LocationFloat = New DevExpress.Utils.PointFloat(21.62476!, 618.7499!)
         Me.XrLabel43.Multiline = True
         Me.XrLabel43.Name = "XrLabel43"
         Me.XrLabel43.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel43.SizeF = New System.Drawing.SizeF(735.1665!, 26.12494!)
+        Me.XrLabel43.SizeF = New System.Drawing.SizeF(735.1665!, 26.29!)
         Me.XrLabel43.StylePriority.UseFont = False
         Me.XrLabel43.StylePriority.UseTextAlignment = False
         Me.XrLabel43.Text = "b) Niêm phong: Được thể hiện trên biên bản niêm kèm theo."
@@ -324,7 +317,7 @@ Partial Public Class rptBienBanMauThuy
         '
         Me.XrLabel42.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DataTable1.MaPhuongTien", "{0:dd/MM/yyyy}")})
         Me.XrLabel42.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel42.LocationFloat = New DevExpress.Utils.PointFloat(393.8745!, 576.7086!)
+        Me.XrLabel42.LocationFloat = New DevExpress.Utils.PointFloat(393.0832!, 592.4583!)
         Me.XrLabel42.Name = "XrLabel42"
         Me.XrLabel42.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel42.SizeF = New System.Drawing.SizeF(167.3748!, 26.29169!)
@@ -336,11 +329,11 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel41
         '
         Me.XrLabel41.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel41.LocationFloat = New DevExpress.Utils.PointFloat(21.62449!, 576.8753!)
+        Me.XrLabel41.LocationFloat = New DevExpress.Utils.PointFloat(20.83311!, 592.4583!)
         Me.XrLabel41.Multiline = True
         Me.XrLabel41.Name = "XrLabel41"
         Me.XrLabel41.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel41.SizeF = New System.Drawing.SizeF(372.2501!, 26.12494!)
+        Me.XrLabel41.SizeF = New System.Drawing.SizeF(372.2501!, 26.29!)
         Me.XrLabel41.StylePriority.UseFont = False
         Me.XrLabel41.StylePriority.UseTextAlignment = False
         Me.XrLabel41.Text = "a) Biển kiểm soát hoặc số đăng kiểm của phương tiện:"
@@ -349,7 +342,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel40
         '
         Me.XrLabel40.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel40.LocationFloat = New DevExpress.Utils.PointFloat(0.7912!, 553.5837!)
+        Me.XrLabel40.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 566.1667!)
         Me.XrLabel40.Name = "XrLabel40"
         Me.XrLabel40.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel40.SizeF = New System.Drawing.SizeF(235.7917!, 26.29163!)
@@ -362,7 +355,7 @@ Partial Public Class rptBienBanMauThuy
         '
         Me.XrLabel39.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DataTable1.NgayTichKe", "{0:dd/MM/yyyy}")})
         Me.XrLabel39.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel39.LocationFloat = New DevExpress.Utils.PointFloat(236.5829!, 527.2919!)
+        Me.XrLabel39.LocationFloat = New DevExpress.Utils.PointFloat(236.5829!, 539.875!)
         Me.XrLabel39.Name = "XrLabel39"
         Me.XrLabel39.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel39.SizeF = New System.Drawing.SizeF(167.3748!, 26.29169!)
@@ -374,7 +367,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel38
         '
         Me.XrLabel38.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel38.LocationFloat = New DevExpress.Utils.PointFloat(216.4577!, 527.2919!)
+        Me.XrLabel38.LocationFloat = New DevExpress.Utils.PointFloat(216.4577!, 539.875!)
         Me.XrLabel38.Name = "XrLabel38"
         Me.XrLabel38.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel38.SizeF = New System.Drawing.SizeF(20.1252!, 26.29169!)
@@ -387,7 +380,7 @@ Partial Public Class rptBienBanMauThuy
         '
         Me.XrLabel37.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DataTable1.SoTichKe")})
         Me.XrLabel37.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel37.LocationFloat = New DevExpress.Utils.PointFloat(176.1662!, 527.2919!)
+        Me.XrLabel37.LocationFloat = New DevExpress.Utils.PointFloat(176.1662!, 539.875!)
         Me.XrLabel37.Name = "XrLabel37"
         Me.XrLabel37.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel37.SizeF = New System.Drawing.SizeF(40.29149!, 26.29169!)
@@ -399,7 +392,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel36
         '
         Me.XrLabel36.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel36.LocationFloat = New DevExpress.Utils.PointFloat(0.7912!, 527.2919!)
+        Me.XrLabel36.LocationFloat = New DevExpress.Utils.PointFloat(0.7914543!, 539.875!)
         Me.XrLabel36.Name = "XrLabel36"
         Me.XrLabel36.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel36.SizeF = New System.Drawing.SizeF(175.375!, 26.29169!)
@@ -412,10 +405,10 @@ Partial Public Class rptBienBanMauThuy
         '
         Me.XrLabel35.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DataTable1.TenKhachHang")})
         Me.XrLabel35.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel35.LocationFloat = New DevExpress.Utils.PointFloat(236.5829!, 501.0002!)
+        Me.XrLabel35.LocationFloat = New DevExpress.Utils.PointFloat(236.5829!, 513.5833!)
         Me.XrLabel35.Name = "XrLabel35"
         Me.XrLabel35.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel35.SizeF = New System.Drawing.SizeF(520.2084!, 26.29172!)
+        Me.XrLabel35.SizeF = New System.Drawing.SizeF(547.6259!, 26.29175!)
         Me.XrLabel35.StylePriority.UseFont = False
         Me.XrLabel35.StylePriority.UseTextAlignment = False
         Me.XrLabel35.Text = "XrLabel35"
@@ -424,7 +417,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel34
         '
         Me.XrLabel34.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel34.LocationFloat = New DevExpress.Utils.PointFloat(0.7912238!, 501.0002!)
+        Me.XrLabel34.LocationFloat = New DevExpress.Utils.PointFloat(0.7914543!, 513.5833!)
         Me.XrLabel34.Name = "XrLabel34"
         Me.XrLabel34.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel34.SizeF = New System.Drawing.SizeF(235.7917!, 26.29169!)
@@ -433,53 +426,15 @@ Partial Public Class rptBienBanMauThuy
         Me.XrLabel34.Text = "4. Tên khách hàng nhận xăng dầu:"
         Me.XrLabel34.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
         '
-        'XrLabel33
-        '
-        Me.XrLabel33.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel33.LocationFloat = New DevExpress.Utils.PointFloat(21.62457!, 460.2919!)
-        Me.XrLabel33.Multiline = True
-        Me.XrLabel33.Name = "XrLabel33"
-        Me.XrLabel33.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel33.SizeF = New System.Drawing.SizeF(735.1667!, 40.70834!)
-        Me.XrLabel33.StylePriority.UseFont = False
-        Me.XrLabel33.StylePriority.UseTextAlignment = False
-        Me.XrLabel33.Text = "a) Loại mẫu:  Mẫu đại diện lấy tại phương tiện." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "b) Phương pháp lấy mẫu: TCVN 677" & _
-            "7:2007." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
-        Me.XrLabel33.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
-        '
-        'XrLabel32
-        '
-        Me.XrLabel32.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel32.LocationFloat = New DevExpress.Utils.PointFloat(0.7912!, 436.0002!)
-        Me.XrLabel32.Name = "XrLabel32"
-        Me.XrLabel32.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel32.SizeF = New System.Drawing.SizeF(756.0001!, 26.29169!)
-        Me.XrLabel32.StylePriority.UseFont = False
-        Me.XrLabel32.StylePriority.UseTextAlignment = False
-        Me.XrLabel32.Text = "3. Loại mẫu, phương pháp lấy mẫu:"
-        Me.XrLabel32.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
-        '
-        'XrLabel31
-        '
-        Me.XrLabel31.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel31.LocationFloat = New DevExpress.Utils.PointFloat(0.7912238!, 375.8336!)
-        Me.XrLabel31.Name = "XrLabel31"
-        Me.XrLabel31.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel31.SizeF = New System.Drawing.SizeF(756.0002!, 60.16663!)
-        Me.XrLabel31.StylePriority.UseFont = False
-        Me.XrLabel31.StylePriority.UseTextAlignment = False
-        Me.XrLabel31.Text = resources.GetString("XrLabel31.Text")
-        Me.XrLabel31.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
-        '
         'XrLabel17
         '
         Me.XrLabel17.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrLabel17.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DataTable1.SoNiem1_2")})
         Me.XrLabel17.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel17.LocationFloat = New DevExpress.Utils.PointFloat(295.1668!, 315.2502!)
+        Me.XrLabel17.LocationFloat = New DevExpress.Utils.PointFloat(295.1668!, 296.2502!)
         Me.XrLabel17.Name = "XrLabel17"
         Me.XrLabel17.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel17.SizeF = New System.Drawing.SizeF(460.8331!, 30.29169!)
+        Me.XrLabel17.SizeF = New System.Drawing.SizeF(479.8332!, 30.29169!)
         Me.XrLabel17.StylePriority.UseBorders = False
         Me.XrLabel17.StylePriority.UseFont = False
         Me.XrLabel17.StylePriority.UseTextAlignment = False
@@ -489,15 +444,16 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel16
         '
         Me.XrLabel16.Borders = DevExpress.XtraPrinting.BorderSide.None
+        Me.XrLabel16.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DataTable1.TieuChuan")})
         Me.XrLabel16.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel16.LocationFloat = New DevExpress.Utils.PointFloat(295.1668!, 284.9585!)
+        Me.XrLabel16.LocationFloat = New DevExpress.Utils.PointFloat(295.1668!, 265.9585!)
         Me.XrLabel16.Name = "XrLabel16"
         Me.XrLabel16.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel16.SizeF = New System.Drawing.SizeF(460.8331!, 30.29169!)
+        Me.XrLabel16.SizeF = New System.Drawing.SizeF(479.8332!, 30.29169!)
         Me.XrLabel16.StylePriority.UseBorders = False
         Me.XrLabel16.StylePriority.UseFont = False
         Me.XrLabel16.StylePriority.UseTextAlignment = False
-        Me.XrLabel16.Text = "TCCS 03:2026/PLX"
+        Me.XrLabel16.Text = "XrLabel16"
         Me.XrLabel16.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
         '
         'XrLabel14
@@ -505,14 +461,14 @@ Partial Public Class rptBienBanMauThuy
         Me.XrLabel14.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrLabel14.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DataTable1.BeXuat")})
         Me.XrLabel14.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel14.LocationFloat = New DevExpress.Utils.PointFloat(295.1668!, 254.6668!)
+        Me.XrLabel14.LocationFloat = New DevExpress.Utils.PointFloat(295.1668!, 235.6668!)
         Me.XrLabel14.Name = "XrLabel14"
         Me.XrLabel14.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel14.SizeF = New System.Drawing.SizeF(460.8331!, 30.29169!)
+        Me.XrLabel14.SizeF = New System.Drawing.SizeF(479.8332!, 30.29172!)
         Me.XrLabel14.StylePriority.UseBorders = False
         Me.XrLabel14.StylePriority.UseFont = False
         Me.XrLabel14.StylePriority.UseTextAlignment = False
-        Me.XrLabel14.Text = "XrLabel14"
+        Me.XrLabel14.Text = "[BeXuat]"
         Me.XrLabel14.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
         '
         'XrLabel13
@@ -520,10 +476,10 @@ Partial Public Class rptBienBanMauThuy
         Me.XrLabel13.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrLabel13.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DataTable1.TenHangHoa")})
         Me.XrLabel13.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel13.LocationFloat = New DevExpress.Utils.PointFloat(295.1668!, 224.3751!)
+        Me.XrLabel13.LocationFloat = New DevExpress.Utils.PointFloat(295.1668!, 205.3751!)
         Me.XrLabel13.Name = "XrLabel13"
         Me.XrLabel13.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel13.SizeF = New System.Drawing.SizeF(460.8331!, 30.29169!)
+        Me.XrLabel13.SizeF = New System.Drawing.SizeF(479.8332!, 30.29169!)
         Me.XrLabel13.StylePriority.UseBorders = False
         Me.XrLabel13.StylePriority.UseFont = False
         Me.XrLabel13.StylePriority.UseTextAlignment = False
@@ -534,10 +490,10 @@ Partial Public Class rptBienBanMauThuy
         '
         Me.XrLabel12.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrLabel12.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel12.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 315.2502!)
+        Me.XrLabel12.LocationFloat = New DevExpress.Utils.PointFloat(20.83311!, 296.2502!)
         Me.XrLabel12.Name = "XrLabel12"
         Me.XrLabel12.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel12.SizeF = New System.Drawing.SizeF(295.9582!, 30.29169!)
+        Me.XrLabel12.SizeF = New System.Drawing.SizeF(275.1251!, 30.29169!)
         Me.XrLabel12.StylePriority.UseBorders = False
         Me.XrLabel12.StylePriority.UseFont = False
         Me.XrLabel12.StylePriority.UseTextAlignment = False
@@ -548,7 +504,7 @@ Partial Public Class rptBienBanMauThuy
         '
         Me.XrLabel11.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrLabel11.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel11.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 284.9585!)
+        Me.XrLabel11.LocationFloat = New DevExpress.Utils.PointFloat(20.83307!, 265.9585!)
         Me.XrLabel11.Name = "XrLabel11"
         Me.XrLabel11.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel11.SizeF = New System.Drawing.SizeF(203.1665!, 30.29169!)
@@ -562,7 +518,7 @@ Partial Public Class rptBienBanMauThuy
         '
         Me.XrLabel10.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrLabel10.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel10.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 254.6668!)
+        Me.XrLabel10.LocationFloat = New DevExpress.Utils.PointFloat(20.83307!, 235.6668!)
         Me.XrLabel10.Name = "XrLabel10"
         Me.XrLabel10.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel10.SizeF = New System.Drawing.SizeF(203.1665!, 30.29169!)
@@ -576,7 +532,7 @@ Partial Public Class rptBienBanMauThuy
         '
         Me.XrLabel9.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrLabel9.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel9.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 224.3751!)
+        Me.XrLabel9.LocationFloat = New DevExpress.Utils.PointFloat(20.83307!, 205.3751!)
         Me.XrLabel9.Name = "XrLabel9"
         Me.XrLabel9.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel9.SizeF = New System.Drawing.SizeF(203.1665!, 30.29169!)
@@ -589,7 +545,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel8
         '
         Me.XrLabel8.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel8.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 194.0834!)
+        Me.XrLabel8.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 175.0834!)
         Me.XrLabel8.Name = "XrLabel8"
         Me.XrLabel8.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel8.SizeF = New System.Drawing.SizeF(215.6665!, 30.29169!)
@@ -602,7 +558,7 @@ Partial Public Class rptBienBanMauThuy
         '
         Me.XrLabel7.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DataTable1.SoBienBan")})
         Me.XrLabel7.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel7.LocationFloat = New DevExpress.Utils.PointFloat(388.6668!, 163.7917!)
+        Me.XrLabel7.LocationFloat = New DevExpress.Utils.PointFloat(388.6668!, 146.7917!)
         Me.XrLabel7.Name = "XrLabel7"
         Me.XrLabel7.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel7.SizeF = New System.Drawing.SizeF(367.3332!, 30.29169!)
@@ -614,7 +570,7 @@ Partial Public Class rptBienBanMauThuy
         'XrLabel6
         '
         Me.XrLabel6.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel6.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 163.7917!)
+        Me.XrLabel6.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 146.7917!)
         Me.XrLabel6.Name = "XrLabel6"
         Me.XrLabel6.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel6.SizeF = New System.Drawing.SizeF(382.3332!, 30.29169!)
@@ -625,12 +581,12 @@ Partial Public Class rptBienBanMauThuy
         '
         'XrLabel5
         '
-        Me.XrLabel5.Font = New System.Drawing.Font("Times New Roman", 16.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel5.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 103.2917!)
+        Me.XrLabel5.Font = New System.Drawing.Font("Times New Roman", 14.0!, System.Drawing.FontStyle.Bold)
+        Me.XrLabel5.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 101.2917!)
         Me.XrLabel5.Multiline = True
         Me.XrLabel5.Name = "XrLabel5"
         Me.XrLabel5.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel5.SizeF = New System.Drawing.SizeF(756.0!, 60.50002!)
+        Me.XrLabel5.SizeF = New System.Drawing.SizeF(756.0!, 48.00002!)
         Me.XrLabel5.StylePriority.UseFont = False
         Me.XrLabel5.StylePriority.UseTextAlignment = False
         Me.XrLabel5.Text = "BIÊN BẢN LẤY MẪU, NIÊM PHONG, BÀN GIAO MẪU" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "PHƯƠNG TIỆN: ĐƯỜNG THỦY"
@@ -640,10 +596,10 @@ Partial Public Class rptBienBanMauThuy
         '
         Me.XrLabel15.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Nothing, "DataTable1.TitleNgayIn")})
         Me.XrLabel15.Font = New System.Drawing.Font("Times New Roman", 12.0!)
-        Me.XrLabel15.LocationFloat = New DevExpress.Utils.PointFloat(425.5418!, 72.99998!)
+        Me.XrLabel15.LocationFloat = New DevExpress.Utils.PointFloat(425.5418!, 68.41666!)
         Me.XrLabel15.Name = "XrLabel15"
         Me.XrLabel15.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel15.SizeF = New System.Drawing.SizeF(330.4582!, 30.29169!)
+        Me.XrLabel15.SizeF = New System.Drawing.SizeF(330.4582!, 19.87502!)
         Me.XrLabel15.StylePriority.UseFont = False
         Me.XrLabel15.StylePriority.UseTextAlignment = False
         Me.XrLabel15.Text = "XrLabel15"
@@ -656,12 +612,158 @@ Partial Public Class rptBienBanMauThuy
         Me.GroupHeader2.Level = 1
         Me.GroupHeader2.Name = "GroupHeader2"
         '
+        'XrLabel22
+        '
+        Me.XrLabel22.Font = New System.Drawing.Font("Times New Roman", 12.0!)
+        Me.XrLabel22.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 356.8336!)
+        Me.XrLabel22.Multiline = True
+        Me.XrLabel22.Name = "XrLabel22"
+        Me.XrLabel22.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel22.SizeF = New System.Drawing.SizeF(785.0!, 26.12494!)
+        Me.XrLabel22.StylePriority.UseFont = False
+        Me.XrLabel22.StylePriority.UseTextAlignment = False
+        Me.XrLabel22.Text = "2. Số mẫu đã lấy: 04 lon mẫu 03 lít / mỗi mặt hàng. 02 Lon mẫu được niêm phong gi" & _
+            "ao cho đại diện bên vận chuyển"
+        Me.XrLabel22.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
+        '
+        'XrLabel23
+        '
+        Me.XrLabel23.Font = New System.Drawing.Font("Times New Roman", 12.0!)
+        Me.XrLabel23.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 382.9585!)
+        Me.XrLabel23.Multiline = True
+        Me.XrLabel23.Name = "XrLabel23"
+        Me.XrLabel23.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel23.SizeF = New System.Drawing.SizeF(784.2089!, 26.12494!)
+        Me.XrLabel23.StylePriority.UseFont = False
+        Me.XrLabel23.StylePriority.UseTextAlignment = False
+        Me.XrLabel23.Text = "(01 mẫu phương tiện lưu, 01 mẫu giao cho khách hàng nhận). 01 Lon mẫu niêm giao c" & _
+            "ho hóa nghiệm trung tâm để"
+        Me.XrLabel23.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
+        '
+        'XrLabel24
+        '
+        Me.XrLabel24.Font = New System.Drawing.Font("Times New Roman", 12.0!)
+        Me.XrLabel24.LocationFloat = New DevExpress.Utils.PointFloat(0.7911205!, 409.0835!)
+        Me.XrLabel24.Multiline = True
+        Me.XrLabel24.Name = "XrLabel24"
+        Me.XrLabel24.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel24.SizeF = New System.Drawing.SizeF(784.2089!, 26.12494!)
+        Me.XrLabel24.StylePriority.UseFont = False
+        Me.XrLabel24.StylePriority.UseTextAlignment = False
+        Me.XrLabel24.Text = " lưu, 01 lon mẫu không niêm để hóa nghiệm phân tích."
+        Me.XrLabel24.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
+        '
+        'XrLabel25
+        '
+        Me.XrLabel25.Font = New System.Drawing.Font("Times New Roman", 12.0!)
+        Me.XrLabel25.LocationFloat = New DevExpress.Utils.PointFloat(0.7911603!, 435.2084!)
+        Me.XrLabel25.Multiline = True
+        Me.XrLabel25.Name = "XrLabel25"
+        Me.XrLabel25.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel25.SizeF = New System.Drawing.SizeF(784.2089!, 26.12494!)
+        Me.XrLabel25.StylePriority.UseFont = False
+        Me.XrLabel25.StylePriority.UseTextAlignment = False
+        Me.XrLabel25.Text = "3. Loại mẫu, phương pháp lấy mẫu:"
+        Me.XrLabel25.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
+        '
+        'XrLabel26
+        '
+        Me.XrLabel26.Font = New System.Drawing.Font("Times New Roman", 12.0!)
+        Me.XrLabel26.LocationFloat = New DevExpress.Utils.PointFloat(20.83311!, 461.3333!)
+        Me.XrLabel26.Multiline = True
+        Me.XrLabel26.Name = "XrLabel26"
+        Me.XrLabel26.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel26.SizeF = New System.Drawing.SizeF(764.1669!, 26.12494!)
+        Me.XrLabel26.StylePriority.UseFont = False
+        Me.XrLabel26.StylePriority.UseTextAlignment = False
+        Me.XrLabel26.Text = "a) Loại mẫu:  Mẫu đại diện lấy tại phương tiện."
+        Me.XrLabel26.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
+        '
+        'XrLabel27
+        '
+        Me.XrLabel27.Font = New System.Drawing.Font("Times New Roman", 12.0!)
+        Me.XrLabel27.LocationFloat = New DevExpress.Utils.PointFloat(20.83311!, 487.4583!)
+        Me.XrLabel27.Multiline = True
+        Me.XrLabel27.Name = "XrLabel27"
+        Me.XrLabel27.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel27.SizeF = New System.Drawing.SizeF(764.1669!, 26.12497!)
+        Me.XrLabel27.StylePriority.UseFont = False
+        Me.XrLabel27.StylePriority.UseTextAlignment = False
+        Me.XrLabel27.Text = "b) Phương pháp lấy mẫu: TCVN 6777:2007." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.XrLabel27.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
+        '
+        'XrLabel28
+        '
+        Me.XrLabel28.Font = New System.Drawing.Font("Times New Roman", 12.0!)
+        Me.XrLabel28.LocationFloat = New DevExpress.Utils.PointFloat(21.6251!, 671.3315!)
+        Me.XrLabel28.Multiline = True
+        Me.XrLabel28.Name = "XrLabel28"
+        Me.XrLabel28.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel28.SizeF = New System.Drawing.SizeF(735.1665!, 26.29!)
+        Me.XrLabel28.StylePriority.UseFont = False
+        Me.XrLabel28.StylePriority.UseTextAlignment = False
+        Me.XrLabel28.Text = "a) Tổng kho Xăng dầu Nhà Bè: Lưu 01 bản."
+        Me.XrLabel28.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
+        '
+        'XrLabel29
+        '
+        Me.XrLabel29.Font = New System.Drawing.Font("Times New Roman", 12.0!)
+        Me.XrLabel29.LocationFloat = New DevExpress.Utils.PointFloat(20.83307!, 697.6215!)
+        Me.XrLabel29.Multiline = True
+        Me.XrLabel29.Name = "XrLabel29"
+        Me.XrLabel29.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel29.SizeF = New System.Drawing.SizeF(735.1665!, 26.29!)
+        Me.XrLabel29.StylePriority.UseFont = False
+        Me.XrLabel29.StylePriority.UseTextAlignment = False
+        Me.XrLabel29.Text = "b) Đại diện phương tiện vận tải: 02 bản, gồm:"
+        Me.XrLabel29.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
+        '
+        'XrLabel31
+        '
+        Me.XrLabel31.Font = New System.Drawing.Font("Times New Roman", 12.0!)
+        Me.XrLabel31.LocationFloat = New DevExpress.Utils.PointFloat(40.5!, 723.9116!)
+        Me.XrLabel31.Multiline = True
+        Me.XrLabel31.Name = "XrLabel31"
+        Me.XrLabel31.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel31.SizeF = New System.Drawing.SizeF(715.4996!, 26.28998!)
+        Me.XrLabel31.StylePriority.UseFont = False
+        Me.XrLabel31.StylePriority.UseTextAlignment = False
+        Me.XrLabel31.Text = "- 01 bản bàn giao cho bên khách hàng nhận xăng dầu kèm theo lon mẫu."
+        Me.XrLabel31.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
+        '
+        'XrLabel32
+        '
+        Me.XrLabel32.Font = New System.Drawing.Font("Times New Roman", 12.0!)
+        Me.XrLabel32.LocationFloat = New DevExpress.Utils.PointFloat(40.5!, 750.2015!)
+        Me.XrLabel32.Multiline = True
+        Me.XrLabel32.Name = "XrLabel32"
+        Me.XrLabel32.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel32.SizeF = New System.Drawing.SizeF(743.7088!, 26.29004!)
+        Me.XrLabel32.StylePriority.UseFont = False
+        Me.XrLabel32.StylePriority.UseTextAlignment = False
+        Me.XrLabel32.Text = "- 01 bản do đơn vị vận tải lưu, bản này bắt buộc có chữ ký của khách hàng xác nhậ" & _
+            "n đã nhận mẫu để tiện việc"
+        Me.XrLabel32.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
+        '
+        'XrLabel33
+        '
+        Me.XrLabel33.Font = New System.Drawing.Font("Times New Roman", 12.0!)
+        Me.XrLabel33.LocationFloat = New DevExpress.Utils.PointFloat(40.5!, 776.4916!)
+        Me.XrLabel33.Multiline = True
+        Me.XrLabel33.Name = "XrLabel33"
+        Me.XrLabel33.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel33.SizeF = New System.Drawing.SizeF(743.7088!, 26.29004!)
+        Me.XrLabel33.StylePriority.UseFont = False
+        Me.XrLabel33.StylePriority.UseTextAlignment = False
+        Me.XrLabel33.Text = "đối chiếu sau này."
+        Me.XrLabel33.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
+        '
         'rptBienBanMauThuy
         '
         Me.Bands.AddRange(New DevExpress.XtraReports.UI.Band() {Me.Detail, Me.TopMargin, Me.BottomMargin, Me.ReportHeader, Me.GroupHeader1, Me.GroupHeader2})
         Me.DataMember = "DataTable1"
         Me.DataSource = Me.DtBienBanMau1
-        Me.Margins = New System.Drawing.Printing.Margins(30, 31, 16, 19)
+        Me.Margins = New System.Drawing.Printing.Margins(24, 18, 16, 19)
         Me.PageHeight = 1169
         Me.PageWidth = 827
         Me.PaperKind = System.Drawing.Printing.PaperKind.A4
@@ -696,9 +798,6 @@ Partial Public Class rptBienBanMauThuy
     Friend WithEvents XrLabel16 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrLabel14 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrLabel13 As DevExpress.XtraReports.UI.XRLabel
-    Friend WithEvents XrLabel31 As DevExpress.XtraReports.UI.XRLabel
-    Friend WithEvents XrLabel33 As DevExpress.XtraReports.UI.XRLabel
-    Friend WithEvents XrLabel32 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrLabel35 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrLabel34 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrLabel38 As DevExpress.XtraReports.UI.XRLabel
@@ -717,6 +816,16 @@ Partial Public Class rptBienBanMauThuy
     Friend WithEvents XrLabel46 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrLabel19 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrLabel18 As DevExpress.XtraReports.UI.XRLabel
-    Friend WithEvents XrLabel20 As DevExpress.XtraReports.UI.XRLabel
     Friend WithEvents XrLabel21 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel22 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel24 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel23 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel27 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel26 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel25 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel33 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel32 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel31 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel29 As DevExpress.XtraReports.UI.XRLabel
+    Friend WithEvents XrLabel28 As DevExpress.XtraReports.UI.XRLabel
 End Class

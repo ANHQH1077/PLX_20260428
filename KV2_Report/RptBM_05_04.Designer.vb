@@ -155,7 +155,7 @@ Partial Public Class RptBM_05_04
         '
         'TopMargin
         '
-        Me.TopMargin.HeightF = 0.0!
+        Me.TopMargin.HeightF = 25.0!
         Me.TopMargin.Name = "TopMargin"
         Me.TopMargin.Padding = New DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100.0!)
         Me.TopMargin.StylePriority.UseTextAlignment = False
@@ -172,10 +172,10 @@ Partial Public Class RptBM_05_04
         '
         Me.XrLabel1.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrLabel1.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel1.LocationFloat = New DevExpress.Utils.PointFloat(6.0!, 0.0!)
+        Me.XrLabel1.LocationFloat = New DevExpress.Utils.PointFloat(6.000002!, 0.0!)
         Me.XrLabel1.Name = "XrLabel1"
         Me.XrLabel1.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel1.SizeF = New System.Drawing.SizeF(382.2916!, 33.33334!)
+        Me.XrLabel1.SizeF = New System.Drawing.SizeF(382.2916!, 19.79168!)
         Me.XrLabel1.StylePriority.UseBorders = False
         Me.XrLabel1.StylePriority.UseFont = False
         Me.XrLabel1.StylePriority.UsePadding = False
@@ -993,9 +993,9 @@ Partial Public Class RptBM_05_04
         Me.XrPictureBox1.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrPictureBox1.BorderWidth = 1
         Me.XrPictureBox1.Image = CType(resources.GetObject("XrPictureBox1.Image"), System.Drawing.Image)
-        Me.XrPictureBox1.LocationFloat = New DevExpress.Utils.PointFloat(99.08271!, 44.25!)
+        Me.XrPictureBox1.LocationFloat = New DevExpress.Utils.PointFloat(99.08271!, 44.24998!)
         Me.XrPictureBox1.Name = "XrPictureBox1"
-        Me.XrPictureBox1.SizeF = New System.Drawing.SizeF(193.5833!, 59.375!)
+        Me.XrPictureBox1.SizeF = New System.Drawing.SizeF(193.5833!, 47.29168!)
         Me.XrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage
         Me.XrPictureBox1.StylePriority.UseBorders = False
         Me.XrPictureBox1.StylePriority.UseBorderWidth = False
@@ -1004,7 +1004,7 @@ Partial Public Class RptBM_05_04
         '
         Me.XrLabel14.Borders = DevExpress.XtraPrinting.BorderSide.None
         Me.XrLabel14.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel14.LocationFloat = New DevExpress.Utils.PointFloat(6.0!, 33.33333!)
+        Me.XrLabel14.LocationFloat = New DevExpress.Utils.PointFloat(6.000002!, 21.33331!)
         Me.XrLabel14.Name = "XrLabel14"
         Me.XrLabel14.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
         Me.XrLabel14.SizeF = New System.Drawing.SizeF(382.2916!, 22.91668!)
@@ -1571,7 +1571,7 @@ Partial Public Class RptBM_05_04
         Me.DataSource = Me.RptBM05041
         Me.ExportOptions.Pdf.Compressed = False
         Me.ExportOptions.Pdf.ConvertImagesToJpeg = False
-        Me.Margins = New System.Drawing.Printing.Margins(0, 0, 0, 41)
+        Me.Margins = New System.Drawing.Printing.Margins(0, 0, 25, 41)
         Me.PageHeight = 1169
         Me.PageWidth = 827
         Me.PaperKind = System.Drawing.Printing.PaperKind.A4

@@ -83,7 +83,7 @@ Public Class CL_SOAP_API
 
 
 
-    Public Function GetValueFromVehicle(ByVal MaPhuongTien As String, ByVal NgayThang As String, ByVal p_SotichKe As String) As DataTable
+    Public Function GetValueFromVehicle(ByVal MaPhuongTien As String, ByVal NgayThang As String, ByVal p_SotichKe As String, ByVal Next_NgayThang As String) As DataTable
 
         Dim p_EndPointAddress As String = g_LinkServiceLMS
         Dim remoteAddress = New EndpointAddress(New Uri(p_EndPointAddress))
@@ -119,6 +119,14 @@ Public Class CL_SOAP_API
             If p_Table Is Nothing Then
                 MsgBox(MaPhuongTien + "-GetValueFromVehicle: Lỗi API LMS", MsgBoxStyle.OkOnly, "Error")
                 Return Nothing
+            End If
+
+            If p_Table.Rows.Count = 0 Then
+                p_Table = p_Client.GetValueFromVehicle(MaPhuongTien, Next_NgayThang, g_UserNameLMS_Cert, g_PassLMS_Cert)   'DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fff")
+                If p_Table Is Nothing Then
+                    MsgBox(MaPhuongTien + "-GetValueFromVehicle: Lỗi API LMS", MsgBoxStyle.OkOnly, "Error")
+                    Return Nothing
+                End If
             End If
             p_RowArr = p_Table.Select("FormRequestDate>='" & p_Date.ToString("yyyy/MM/dd HH:mm:ss") & "'", "FormRequestDate")
             ' For p_int = 0 To p_Table.Rows.Count - 1

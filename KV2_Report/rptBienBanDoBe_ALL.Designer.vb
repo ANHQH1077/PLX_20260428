@@ -278,10 +278,10 @@ Partial Public Class rptBienBanDoBe_ALL
         Me.XrLabel1.Borders = CType(((DevExpress.XtraPrinting.BorderSide.Left Or DevExpress.XtraPrinting.BorderSide.Top) _
                     Or DevExpress.XtraPrinting.BorderSide.Right), DevExpress.XtraPrinting.BorderSide)
         Me.XrLabel1.Font = New System.Drawing.Font("Times New Roman", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.XrLabel1.LocationFloat = New DevExpress.Utils.PointFloat(127.2917!, 6.00001!)
+        Me.XrLabel1.LocationFloat = New DevExpress.Utils.PointFloat(208.5417!, 6.00001!)
         Me.XrLabel1.Name = "XrLabel1"
         Me.XrLabel1.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel1.SizeF = New System.Drawing.SizeF(508.6249!, 45.83334!)
+        Me.XrLabel1.SizeF = New System.Drawing.SizeF(427.3749!, 45.83334!)
         Me.XrLabel1.StylePriority.UseBorders = False
         Me.XrLabel1.StylePriority.UseFont = False
         Me.XrLabel1.StylePriority.UsePadding = False
@@ -295,9 +295,10 @@ Partial Public Class rptBienBanDoBe_ALL
                     Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
         Me.XrPictureBox1.BorderWidth = 1
         Me.XrPictureBox1.Image = CType(resources.GetObject("XrPictureBox1.Image"), System.Drawing.Image)
-        Me.XrPictureBox1.LocationFloat = New DevExpress.Utils.PointFloat(7.291667!, 6.0!)
+        Me.XrPictureBox1.LocationFloat = New DevExpress.Utils.PointFloat(7.291667!, 6.00001!)
         Me.XrPictureBox1.Name = "XrPictureBox1"
-        Me.XrPictureBox1.SizeF = New System.Drawing.SizeF(120.0!, 106.5833!)
+        Me.XrPictureBox1.SizeF = New System.Drawing.SizeF(201.25!, 106.5833!)
+        Me.XrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage
         Me.XrPictureBox1.StylePriority.UseBorders = False
         Me.XrPictureBox1.StylePriority.UseBorderWidth = False
         '
@@ -321,11 +322,11 @@ Partial Public Class rptBienBanDoBe_ALL
                     Or DevExpress.XtraPrinting.BorderSide.Right) _
                     Or DevExpress.XtraPrinting.BorderSide.Bottom), DevExpress.XtraPrinting.BorderSide)
         Me.XrLabel22.Font = New System.Drawing.Font("Times New Roman", 14.0!, System.Drawing.FontStyle.Bold)
-        Me.XrLabel22.LocationFloat = New DevExpress.Utils.PointFloat(127.2917!, 51.83334!)
+        Me.XrLabel22.LocationFloat = New DevExpress.Utils.PointFloat(208.5417!, 51.83334!)
         Me.XrLabel22.Multiline = True
         Me.XrLabel22.Name = "XrLabel22"
         Me.XrLabel22.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel22.SizeF = New System.Drawing.SizeF(508.6248!, 60.74996!)
+        Me.XrLabel22.SizeF = New System.Drawing.SizeF(427.3748!, 60.74996!)
         Me.XrLabel22.StylePriority.UseBorders = False
         Me.XrLabel22.StylePriority.UseFont = False
         Me.XrLabel22.StylePriority.UsePadding = False

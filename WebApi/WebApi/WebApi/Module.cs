@@ -27,7 +27,7 @@ namespace WebApi
 {
     public class Module
     {
-        public string p_SecretKey = "2026!@#DayLaMotChuoiBiMatRatDaiVaAnToanChoJwt2026!@#";
+            
         public static class Globals
         {
             public static SqlConnection conn;
@@ -38,89 +38,11 @@ namespace WebApi
             public static string g_RedirectURL = "https://localhost:44334/";
 
             public static Int16 g_TimeExpried = 30;
+            public static string OAuthClientId { get; set; } = "my_client_id";
+            public static string OAuthClientSecret { get; set; } = "my_client_secret_123";
+            public static string p_SecretKey = "2026!@#DayLaMotChuoiBiMatRatDaiVaAnToanChoJwt2026!@#";
+
         }
-
-
-        //public IActionResult GetTank([FromBody] MasterData.TokenDataRequest request)
-        //{
-        //    if (!ModelState.IsValid)
-        //    {
-        //        return BadRequest(ModelState);
-        //    }
-
-        //    var handler = new JwtSecurityTokenHandler();
-        //    if (!handler.CanReadToken(request.token))
-        //    {
-        //        return BadRequest(new { Message = "Định dạng JWT token không hợp lệ." });
-        //    }
-
-        //    var jwtSecretKey = _configuration["JwtSettings:SecretKey"]
-        //        ?? "2026!@#DayLaMotChuoiBiMatRatDaiVaAnToanChoJwt2026!@#";
-        //    var issuer = _configuration["JwtSettings:Issuer"] ?? "JwtAuthApi";
-        //    var audience = _configuration["JwtSettings:Audience"] ?? "JwtAuthUsers";
-
-        //    var validationParameters = new TokenValidationParameters
-        //    {
-        //        ValidateIssuer = true,
-        //        ValidateAudience = true,
-        //        ValidateLifetime = true,
-        //        ValidateIssuerSigningKey = true,
-        //        ValidIssuer = issuer,
-        //        ValidAudience = audience,
-        //        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecretKey)),
-        //        ClockSkew = TimeSpan.Zero
-        //    };
-
-        //    try
-        //    {
-        //        var principal = handler.ValidateToken(request.token, validationParameters, out var validatedToken);
-        //        var jwtToken = (JwtSecurityToken)validatedToken;
-
-        //        var userId = principal.FindFirstValue(ClaimTypes.NameIdentifier)
-        //                     ?? principal.FindFirstValue("sub");
-        //        var userName = principal.FindFirstValue(ClaimTypes.Name)
-        //                       ?? principal.FindFirstValue("unique_name");
-
-        //        // Xử lý nghiệp vụ theo TargetDate và Unit tại đây
-        //        // Ví dụ: gọi service/repository truyền (userId, request.TargetDate, request.Unit)
-
-        //        return Ok(new
-        //        {
-        //            IsValidToken = true,
-        //            TokenInfo = new
-        //            {
-        //                UserId = userId,
-        //                UserName = userName,
-        //                Issuer = jwtToken.Issuer,
-        //                Audiences = jwtToken.Audiences,
-        //                IssuedAtUtc = jwtToken.ValidFrom,
-        //                ExpiresAtUtc = jwtToken.ValidTo,
-        //                Claims = principal.Claims.Select(c => new { c.Type, c.Value })
-        //            },
-        //            InputParams = new
-        //            {
-        //                TargetDate = request.targetdate,
-        //                Unit = request.tankcode
-        //            }
-        //        });
-        //    }
-        //    catch (SecurityTokenExpiredException)
-        //    {
-        //        return Unauthorized(new { IsValidToken = false, Message = "Token đã hết hạn." });
-
-        //        TransferResponse responsedt = new TransferResponse();
-        //        responsedt.Status = 400;
-        //        responsedt.Error = "Dữ liệu không có";
-        //        return JsonConvert.SerializeObject(responsedt);
-
-
-        //    }
-        //    catch (SecurityTokenException ex)
-        //    {
-        //        return Unauthorized(new { IsValidToken = false, Message = $"Token không hợp lệ: {ex.Message}" });
-        //    }
-
-        //}
 
         public static string  createtoken()
         {
@@ -130,7 +52,7 @@ namespace WebApi
             try
             {
                 // 1. Đọc thông tin cấu hình từ appsettings.json
-                var jwtSecretKey = builder.Configuration["JwtSettings:SecretKey"] ?? "2026!@#DayLaMotChuoiBiMatRatDaiVaAnToanChoJwt2026!@#";
+                var jwtSecretKey = builder.Configuration["JwtSettings:SecretKey"] ?? Globals.p_SecretKey;
                 var issuer = builder.Configuration["JwtSettings:Issuer"] ?? "JwtAuthApi";
                 var audience = builder.Configuration["JwtSettings:Audience"] ?? "JwtAuthUsers";
 

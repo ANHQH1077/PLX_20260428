@@ -120,11 +120,4 @@
   <metadata name="DtBienBanMau1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
-  <data name="XrLabel45.Text" xml:space="preserve">
-    <value>a) Tổng kho Xăng dầu Nhà Bè: Lưu 01 bản.
-    b) Đại diện phương tiện vận tải: 02 bản, gồm:
-        - 01 bản bàn giao cho bên khách hàng nhận xăng dầu kèm theo lon mẫu.
-        - 01 bản do đơn vị vận tải lưu, bản này bắt buộc có chữ ký của khách hàng xác nhận đã nhận mẫu để tiện việc đối chiếu sau này.
-</value>
-  </data>
 </root>

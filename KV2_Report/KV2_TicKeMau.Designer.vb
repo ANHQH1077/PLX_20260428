@@ -35,8 +35,12 @@ Partial Public Class KV2_TicKeMau
         Me.XrLabel2 = New DevExpress.XtraReports.UI.XRLabel()
         Me.DetailReport = New DevExpress.XtraReports.UI.DetailReportBand()
         Me.Detail1 = New DevExpress.XtraReports.UI.DetailBand()
+        Me.GroupHeader2 = New DevExpress.XtraReports.UI.GroupHeaderBand()
+        Me.DetailReport1 = New DevExpress.XtraReports.UI.DetailReportBand()
+        Me.Detail2 = New DevExpress.XtraReports.UI.DetailBand()
         Me.XrLabel14 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel8 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.GroupFooter1 = New DevExpress.XtraReports.UI.GroupFooterBand()
         Me.XrLabel10 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel20 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel22 = New DevExpress.XtraReports.UI.XRLabel()
@@ -51,10 +55,6 @@ Partial Public Class KV2_TicKeMau
         Me.XrLabel15 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel23 = New DevExpress.XtraReports.UI.XRLabel()
         Me.GroupFooter2 = New DevExpress.XtraReports.UI.GroupFooterBand()
-        Me.GroupHeader2 = New DevExpress.XtraReports.UI.GroupHeaderBand()
-        Me.DetailReport1 = New DevExpress.XtraReports.UI.DetailReportBand()
-        Me.Detail2 = New DevExpress.XtraReports.UI.DetailBand()
-        Me.GroupFooter1 = New DevExpress.XtraReports.UI.GroupFooterBand()
         CType(Me.DtTichKeMauJetA11, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         '
@@ -214,6 +214,27 @@ Partial Public Class KV2_TicKeMau
         Me.Detail1.Name = "Detail1"
         Me.Detail1.Visible = False
         '
+        'GroupHeader2
+        '
+        Me.GroupHeader2.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel2, Me.XrLabel7, Me.XrLabel13, Me.XrLine2, Me.XrLabel6, Me.XrLabel5, Me.XrLabel4, Me.XrLabel3, Me.XrLabel1, Me.XrLabel24})
+        Me.GroupHeader2.Expanded = False
+        Me.GroupHeader2.GroupFields.AddRange(New DevExpress.XtraReports.UI.GroupField() {New DevExpress.XtraReports.UI.GroupField("KhachHang", DevExpress.XtraReports.UI.XRColumnSortOrder.Ascending)})
+        Me.GroupHeader2.HeightF = 128.75!
+        Me.GroupHeader2.Name = "GroupHeader2"
+        '
+        'DetailReport1
+        '
+        Me.DetailReport1.Bands.AddRange(New DevExpress.XtraReports.UI.Band() {Me.Detail2})
+        Me.DetailReport1.DataMember = "DataTable1"
+        Me.DetailReport1.Level = 0
+        Me.DetailReport1.Name = "DetailReport1"
+        '
+        'Detail2
+        '
+        Me.Detail2.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel14, Me.XrLabel8})
+        Me.Detail2.HeightF = 21.49998!
+        Me.Detail2.Name = "Detail2"
+        '
         'XrLabel14
         '
         Me.XrLabel14.DataBindings.AddRange(New DevExpress.XtraReports.UI.XRBinding() {New DevExpress.XtraReports.UI.XRBinding("Text", Me.DtTichKeMauJetA11, "DataTable1.TenHangHoa")})
@@ -238,6 +259,13 @@ Partial Public Class KV2_TicKeMau
         Me.XrLabel8.StylePriority.UseTextAlignment = False
         Me.XrLabel8.Text = "Tên mặt hàng   :"
         Me.XrLabel8.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
+        '
+        'GroupFooter1
+        '
+        Me.GroupFooter1.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel10, Me.XrLabel20, Me.XrLabel22, Me.XrLabel21, Me.XrLabel19, Me.XrLabel18, Me.XrLabel17, Me.XrLabel25, Me.XrLabel16, Me.XrLabel12, Me.XrLabel11, Me.XrLabel15, Me.XrLabel23})
+        Me.GroupFooter1.HeightF = 120.1251!
+        Me.GroupFooter1.Name = "GroupFooter1"
+        Me.GroupFooter1.PageBreak = DevExpress.XtraReports.UI.PageBreak.AfterBand
         '
         'XrLabel10
         '
@@ -303,6 +331,7 @@ Partial Public Class KV2_TicKeMau
         Me.XrLabel19.StylePriority.UseBorders = False
         Me.XrLabel19.StylePriority.UseFont = False
         Me.XrLabel19.StylePriority.UseTextAlignment = False
+        Me.XrLabel19.Text = "X"
         Me.XrLabel19.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft
         '
         'XrLabel18
@@ -410,34 +439,6 @@ Partial Public Class KV2_TicKeMau
         '
         Me.GroupFooter2.HeightF = 0.0!
         Me.GroupFooter2.Name = "GroupFooter2"
-        '
-        'GroupHeader2
-        '
-        Me.GroupHeader2.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel2, Me.XrLabel7, Me.XrLabel13, Me.XrLine2, Me.XrLabel6, Me.XrLabel5, Me.XrLabel4, Me.XrLabel3, Me.XrLabel1, Me.XrLabel24})
-        Me.GroupHeader2.Expanded = False
-        Me.GroupHeader2.GroupFields.AddRange(New DevExpress.XtraReports.UI.GroupField() {New DevExpress.XtraReports.UI.GroupField("KhachHang", DevExpress.XtraReports.UI.XRColumnSortOrder.Ascending)})
-        Me.GroupHeader2.HeightF = 128.75!
-        Me.GroupHeader2.Name = "GroupHeader2"
-        '
-        'DetailReport1
-        '
-        Me.DetailReport1.Bands.AddRange(New DevExpress.XtraReports.UI.Band() {Me.Detail2})
-        Me.DetailReport1.DataMember = "DataTable1"
-        Me.DetailReport1.Level = 0
-        Me.DetailReport1.Name = "DetailReport1"
-        '
-        'Detail2
-        '
-        Me.Detail2.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel14, Me.XrLabel8})
-        Me.Detail2.HeightF = 21.49998!
-        Me.Detail2.Name = "Detail2"
-        '
-        'GroupFooter1
-        '
-        Me.GroupFooter1.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel10, Me.XrLabel20, Me.XrLabel22, Me.XrLabel21, Me.XrLabel19, Me.XrLabel18, Me.XrLabel17, Me.XrLabel25, Me.XrLabel16, Me.XrLabel12, Me.XrLabel11, Me.XrLabel15, Me.XrLabel23})
-        Me.GroupFooter1.HeightF = 120.1251!
-        Me.GroupFooter1.Name = "GroupFooter1"
-        Me.GroupFooter1.PageBreak = DevExpress.XtraReports.UI.PageBreak.AfterBand
         '
         'KV2_TicKeMau
         '

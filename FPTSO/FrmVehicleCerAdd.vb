@@ -60,6 +60,7 @@
         Dim p_DataTable As DataTable
         Dim p_Table As DataTable
         Dim p_Check As Boolean = False
+        Dim Next_NgayThang As String
         If Not Me.SoTichKe.EditValue Is Nothing Then
             p_SoTichKe = Me.SoTichKe.EditValue.ToString.Trim
         End If
@@ -75,6 +76,7 @@
                     p_MaphuongTien = p_Table.Rows(0).Item("MaPhuongTien").ToString.Trim
                     p_Datetime = DateTimeOffset.Parse(p_Table.Rows(0).Item("Thoigiandau"))
                     p_Date = DateTimeOffset.Parse(p_Table.Rows(0).Item("Thoigiandau")).ToString("yyyy-MM-ddTHH:mm:ss.fffzzz")
+                    Next_NgayThang = DateAdd(DateInterval.Day, 1, p_Datetime.Date).ToString("yyyy-MM-dd") & "T00:00:30"
                 End If
             End If
             If p_MaphuongTien <> "" Then
@@ -91,7 +93,7 @@
                 End If
 
 
-                p_DataTable = cl_SOAP_API.GetValueFromVehicle(p_MaphuongTien, p_Date, p_SoTichKe)
+                p_DataTable = cl_SOAP_API.GetValueFromVehicle(p_MaphuongTien, p_Date, p_SoTichKe, Next_NgayThang)
                 If Not p_DataTable Is Nothing Then
                     For p_int = 0 To p_DataTable.Rows.Count - 1
 

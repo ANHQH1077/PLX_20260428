@@ -81,7 +81,7 @@ Partial Public Class rptBaoCaoBienBanMauThuy
         '
         'BottomMargin
         '
-        Me.BottomMargin.HeightF = 6.25!
+        Me.BottomMargin.HeightF = 37.5!
         Me.BottomMargin.Name = "BottomMargin"
         Me.BottomMargin.Padding = New DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100.0!)
         Me.BottomMargin.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft
@@ -459,6 +459,8 @@ Partial Public Class rptBaoCaoBienBanMauThuy
         'ReportFooter
         '
         Me.ReportFooter.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrLabel31, Me.XrLabel30, Me.XrLabel29, Me.XrLabel28, Me.XrLabel27, Me.XrLabel26, Me.XrLabel25, Me.XrLabel24})
+        Me.ReportFooter.HeightF = 193.75!
+        Me.ReportFooter.KeepTogether = True
         Me.ReportFooter.Name = "ReportFooter"
         '
         'XrLabel31
@@ -470,7 +472,7 @@ Partial Public Class rptBaoCaoBienBanMauThuy
         Me.XrLabel31.LocationFloat = New DevExpress.Utils.PointFloat(212.583!, 42.70833!)
         Me.XrLabel31.Name = "XrLabel31"
         Me.XrLabel31.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel31.SizeF = New System.Drawing.SizeF(212.583!, 30.29168!)
+        Me.XrLabel31.SizeF = New System.Drawing.SizeF(212.583!, 38.625!)
         Me.XrLabel31.StylePriority.UseBorders = False
         Me.XrLabel31.StylePriority.UseFont = False
         Me.XrLabel31.StylePriority.UseTextAlignment = False
@@ -486,7 +488,7 @@ Partial Public Class rptBaoCaoBienBanMauThuy
         Me.XrLabel30.LocationFloat = New DevExpress.Utils.PointFloat(787.6251!, 42.70833!)
         Me.XrLabel30.Name = "XrLabel30"
         Me.XrLabel30.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel30.SizeF = New System.Drawing.SizeF(349.3749!, 30.29169!)
+        Me.XrLabel30.SizeF = New System.Drawing.SizeF(349.3749!, 38.62502!)
         Me.XrLabel30.StylePriority.UseBorders = False
         Me.XrLabel30.StylePriority.UseFont = False
         Me.XrLabel30.StylePriority.UseTextAlignment = False
@@ -502,7 +504,7 @@ Partial Public Class rptBaoCaoBienBanMauThuy
         Me.XrLabel29.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 42.70833!)
         Me.XrLabel29.Name = "XrLabel29"
         Me.XrLabel29.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel29.SizeF = New System.Drawing.SizeF(212.583!, 30.29168!)
+        Me.XrLabel29.SizeF = New System.Drawing.SizeF(212.583!, 38.625!)
         Me.XrLabel29.StylePriority.UseBorders = False
         Me.XrLabel29.StylePriority.UseFont = False
         Me.XrLabel29.StylePriority.UseTextAlignment = False
@@ -519,7 +521,7 @@ Partial Public Class rptBaoCaoBienBanMauThuy
         Me.XrLabel28.LocationFloat = New DevExpress.Utils.PointFloat(631.6257!, 0.0!)
         Me.XrLabel28.Name = "XrLabel28"
         Me.XrLabel28.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel28.SizeF = New System.Drawing.SizeF(505.3743!, 30.29169!)
+        Me.XrLabel28.SizeF = New System.Drawing.SizeF(505.3743!, 42.70833!)
         Me.XrLabel28.StylePriority.UseBorders = False
         Me.XrLabel28.StylePriority.UseFont = False
         Me.XrLabel28.StylePriority.UseTextAlignment = False
@@ -536,7 +538,7 @@ Partial Public Class rptBaoCaoBienBanMauThuy
         Me.XrLabel27.LocationFloat = New DevExpress.Utils.PointFloat(537.5421!, 0.0!)
         Me.XrLabel27.Name = "XrLabel27"
         Me.XrLabel27.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel27.SizeF = New System.Drawing.SizeF(94.08356!, 30.29169!)
+        Me.XrLabel27.SizeF = New System.Drawing.SizeF(94.08356!, 42.70833!)
         Me.XrLabel27.StylePriority.UseBorders = False
         Me.XrLabel27.StylePriority.UseFont = False
         Me.XrLabel27.StylePriority.UseTextAlignment = False
@@ -559,7 +561,7 @@ Partial Public Class rptBaoCaoBienBanMauThuy
         Me.XrLabel26.LocationFloat = New DevExpress.Utils.PointFloat(443.4584!, 0.0!)
         Me.XrLabel26.Name = "XrLabel26"
         Me.XrLabel26.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel26.SizeF = New System.Drawing.SizeF(94.08356!, 30.29169!)
+        Me.XrLabel26.SizeF = New System.Drawing.SizeF(94.08359!, 42.70833!)
         Me.XrLabel26.StylePriority.UseBorders = False
         Me.XrLabel26.StylePriority.UseFont = False
         Me.XrLabel26.StylePriority.UseTextAlignment = False
@@ -583,7 +585,7 @@ Partial Public Class rptBaoCaoBienBanMauThuy
         Me.XrLabel25.LocationFloat = New DevExpress.Utils.PointFloat(349.3749!, 0.0!)
         Me.XrLabel25.Name = "XrLabel25"
         Me.XrLabel25.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel25.SizeF = New System.Drawing.SizeF(94.08356!, 30.29169!)
+        Me.XrLabel25.SizeF = New System.Drawing.SizeF(94.08356!, 42.70833!)
         Me.XrLabel25.StylePriority.UseBorders = False
         Me.XrLabel25.StylePriority.UseFont = False
         Me.XrLabel25.StylePriority.UseTextAlignment = False
@@ -605,7 +607,7 @@ Partial Public Class rptBaoCaoBienBanMauThuy
         Me.XrLabel24.LocationFloat = New DevExpress.Utils.PointFloat(0.0!, 0.0!)
         Me.XrLabel24.Name = "XrLabel24"
         Me.XrLabel24.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel24.SizeF = New System.Drawing.SizeF(349.3749!, 30.29169!)
+        Me.XrLabel24.SizeF = New System.Drawing.SizeF(349.3749!, 42.70833!)
         Me.XrLabel24.StylePriority.UseBorders = False
         Me.XrLabel24.StylePriority.UseFont = False
         Me.XrLabel24.StylePriority.UseTextAlignment = False
@@ -623,7 +625,7 @@ Partial Public Class rptBaoCaoBienBanMauThuy
         Me.DataMember = "DataTable1"
         Me.DataSource = Me.DtBienBanMau1
         Me.Landscape = True
-        Me.Margins = New System.Drawing.Printing.Margins(14, 18, 27, 6)
+        Me.Margins = New System.Drawing.Printing.Margins(14, 18, 27, 38)
         Me.PageHeight = 827
         Me.PageWidth = 1169
         Me.PaperKind = System.Drawing.Printing.PaperKind.A4

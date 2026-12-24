@@ -25,9 +25,10 @@ app.MapControllers();
 app.Run();
 */
 
-using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using static WebApi.Module;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,7 +37,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var jwtSecretKey = builder.Configuration["JwtSettings:SecretKey"]
-    ?? "2026!@#DayLaMotChuoiBiMatRatDaiVaAnToanChoJwt2026!@#";
+    ?? Globals.p_SecretKey;
 var issuer = builder.Configuration["JwtSettings:Issuer"] ?? "JwtAuthApi";
 var audience = builder.Configuration["JwtSettings:Audience"] ?? "JwtAuthUsers";
 
